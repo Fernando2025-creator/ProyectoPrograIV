@@ -1,0 +1,110 @@
+@model IEnumerable<Producto>
+@{
+    ViewData["Title"] = "Productos";
+    var total = Model.Count();
+    var disponibles = Model.Count(p => p.Disponible);
+}
+
+<div class="container admin-page">
+    <div class="page-head">
+        <div>
+            <span class="page-eyebrow">Administración</span>
+            <h1>Productos</h1>
+            <p>Gestiona precios, imágenes, disponibilidad y categoría de cada bebida.</p>
+        </div>
+        <div class="page-head-actions">
+            <a asp-controller="Home" asp-action="Index" class="btn btn-outline-cafe">
+                <i class="bi bi-eye me-1"></i>Ver catálogo
+            </a>
+            <a asp-action="Create" class="btn btn-cafe">
+                <i class="bi bi-plus-lg me-1"></i>Nuevo producto
+            </a>
+        </div>
+    </div>
+
+    @if (total == 0)
+    {
+        <div class="empty-state">
+            <div class="empty-state-icon"><i class="bi bi-cup-hot"></i></div>
+            <h3>Todavía no hay productos</h3>
+            <p>Crea tu primera bebida y aparecerá automáticamente en el catálogo público.</p>
+            <a asp-action="Create" class="btn btn-cafe">
+                <i class="bi bi-plus-lg me-1"></i>Crear producto
+            </a>
+        </div>
+    }
+    else
+    {
+        <div class="panel">
+            <div class="panel-header">
+                <h2>Listado de productos</h2>
+                <span class="badge-soft">
+                    <i class="bi bi-check2-circle"></i>@disponibles disponibles de @total
+                </span>
+            </div>
+            <div class="table-responsive">
+                <table class="table table-cafe align-middle">
+                    <thead>
+                        <tr>
+                            <th>Producto</th>
+                            <th>Categoría</th>
+                            <th>Precio</th>
+                            <th>Estado</th>
+                            <th class="text-end" style="width:170px">Acciones</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @foreach (var producto in Model)
+                        {
+                            <tr>
+                                <td>
+                                    <div class="d-flex align-items-center gap-2">
+                                        <img src="@producto.ImagenUrl" alt="@producto.Nombre" class="table-thumb js-product-img" />
+                                        <div>
+                                            <a asp-action="Details" asp-route-id="@producto.Id" class="table-product-name">
+                                                @producto.Nombre
+                                            </a>
+                                            <div class="table-muted text-truncate" style="max-width:260px">@producto.Descripcion</div>
+                                        </div>
+                                    </div>
+                                </td>
+                                <td>
+                                    <span class="badge-soft">
+                                        <i class="bi bi-tag"></i>@(producto.Categoria?.Nombre ?? "Sin categoría")
+                                    </span>
+                                </td>
+                                <td class="fw-bold">@Moneda.Formatear(producto.Precio)</td>
+                                <td>
+                                    @if (producto.Disponible)
+                                    {
+                                        <span class="badge-soft badge-soft-success">Disponible</span>
+                                    }
+                                    else
+                                    {
+                                        <span class="badge-soft badge-soft-danger">Agotado</span>
+                                    }
+                                </td>
+                                <td>
+                                    <div class="action-buttons">
+                                        <a asp-action="Details" asp-route-id="@producto.Id" class="btn-action"
+                                           title="Ver detalle" aria-label="Ver @producto.Nombre">
+                                            <i class="bi bi-eye"></i>
+                                        </a>
+                                        <a asp-action="Edit" asp-route-id="@producto.Id" class="btn-action"
+                                           title="Editar" aria-label="Editar @producto.Nombre">
+                                            <i class="bi bi-pencil"></i>
+                                        </a>
+                                        <a asp-action="Delete" asp-route-id="@producto.Id" class="btn-action danger"
+                                           title="Eliminar" aria-label="Eliminar @producto.Nombre">
+                                            <i class="bi bi-trash"></i>
+                                        </a>
+                                    </div>
+                                </td>
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    }
+</div>

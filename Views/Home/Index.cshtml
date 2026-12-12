@@ -1,0 +1,236 @@
+﻿@model CatalogoViewModel
+@{
+    ViewData["Title"] = "Catálogo";
+    var filtroActivo = Model.CategoriaId.HasValue || !string.IsNullOrWhiteSpace(Model.Busqueda);
+    var categoriaActual = Model.Categorias.FirstOrDefault(c => c.Id == Model.CategoriaId);
+}
+
+<section class="hero">
+    <div class="container">
+        <div class="row align-items-center g-5">
+            <div class="col-lg-7">
+                <span class="hero-eyebrow">
+                    <i class="bi bi-stars"></i>
+                    Tostado artesanal · Hecho al momento
+                </span>
+                <h1 class="hero-title">
+                    Cada taza cuenta
+                    <em>una historia.</em>
+                </h1>
+                <p class="hero-text">
+                    Café de origen boliviano, recetas de autor y un espacio pensado para quedarse.
+                    Explora nuestra carta y encuentra la bebida que acompaña tu momento.
+                </p>
+                <div class="hero-actions">
+                    <a href="#carta" class="btn btn-cafe btn-lg">
+                        Explorar la carta
+                        <i class="bi bi-arrow-down-right ms-1"></i>
+                    </a>
+                    @if (User.IsInRole("Admin"))
+                    {
+                        <a asp-controller="Productos" asp-action="Index" class="btn btn-outline-cafe btn-lg">
+                            <i class="bi bi-sliders me-1"></i>Administrar carta
+                        </a>
+                    }
+                    else if (User.Identity?.IsAuthenticated != true)
+                    {
+                        <a asp-controller="Account" asp-action="Login" class="btn btn-outline-cafe btn-lg">
+                            <i class="bi bi-person me-1"></i>Ya tengo cuenta
+                        </a>
+                    }
+                </div>
+                <div class="hero-stats">
+                    <div class="hero-stat">
+                        <strong>@Model.TotalProductos</strong>
+                        <span>recetas en la carta</span>
+                    </div>
+                    <div class="hero-stat">
+                        <strong>@Model.Categorias.Count</strong>
+                        <span>categorías para elegir</span>
+                    </div>
+                    <div class="hero-stat">
+                        <strong>100%</strong>
+                        <span>grano boliviano</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-lg-5">
+                <div class="hero-visual">
+                    <div class="hero-polaroid">
+                        <img src="~/images/productos/latte-vainilla.svg" alt="Latte Vainilla de Café Aurora" />
+                        <div class="hero-polaroid-caption">
+                            <strong>Latte Vainilla</strong>
+                            <span>El favorito de la casa</span>
+                        </div>
+                    </div>
+                    <div class="hero-floating featured">
+                        <span class="icon"><i class="bi bi-cup-hot-fill"></i></span>
+                        <div>
+                            <strong>Recién preparado</strong>
+                            <span>Espresso + leche vaporizada</span>
+                        </div>
+                    </div>
+                    <div class="hero-floating rating">
+                        <i class="bi bi-star-fill"></i> 4.9 / 5
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="container">
+    <div class="feature-strip">
+        <div class="feature-item">
+            <span class="feature-icon"><i class="bi bi-geo-alt"></i></span>
+            <div>
+                <strong>Grano de origen</strong>
+                <span>Cafés de fincas bolivianas seleccionadas.</span>
+            </div>
+        </div>
+        <div class="feature-item">
+            <span class="feature-icon"><i class="bi bi-fire"></i></span>
+            <div>
+                <strong>Tostado artesanal</strong>
+                <span>Lotes pequeños para conservar cada nota.</span>
+            </div>
+        </div>
+        <div class="feature-item">
+            <span class="feature-icon"><i class="bi bi-cup-straw"></i></span>
+            <div>
+                <strong>Hecho al momento</strong>
+                <span>Tu bebida se prepara cuando la pides.</span>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="catalog-section" id="carta">
+    <div class="container">
+        <div class="catalog-head">
+            <div>
+                <span class="section-eyebrow">Nuestra carta</span>
+                <h2 class="section-title">Encuentra tu bebida ideal</h2>
+                <p class="section-subtitle">Filtra por categoría o busca por nombre y descripción.</p>
+            </div>
+            <span class="results-count">
+                <i class="bi bi-cup-hot"></i>
+                @Model.Productos.Count @(Model.Productos.Count == 1 ? "resultado" : "resultados")
+            </span>
+        </div>
+
+        <div class="catalog-toolbar">
+            <div class="filter-pills" role="group" aria-label="Filtrar por categoría">
+                <a asp-controller="Home" asp-action="Index"
+                   asp-route-busqueda="@Model.Busqueda"
+                   class="filter-pill @(Model.CategoriaId is null ? "active" : "")">
+                    <i class="bi bi-grid"></i>Todos
+                </a>
+                @foreach (var categoria in Model.Categorias)
+                {
+                    var icono = categoria.Nombre.Contains("Frí", StringComparison.OrdinalIgnoreCase)
+                        ? "bi-cup-straw"
+                        : "bi-cup-hot";
+                    <a asp-controller="Home" asp-action="Index"
+                       asp-route-categoriaId="@categoria.Id"
+                       asp-route-busqueda="@Model.Busqueda"
+                       class="filter-pill @(Model.CategoriaId == categoria.Id ? "active" : "")">
+                        <i class="bi @icono"></i>@categoria.Nombre
+                    </a>
+                }
+            </div>
+
+            <form asp-controller="Home" asp-action="Index" method="get" class="search-form" role="search">
+                @if (Model.CategoriaId.HasValue)
+                {
+                    <input type="hidden" name="categoriaId" value="@Model.CategoriaId" />
+                }
+                <i class="bi bi-search"></i>
+                <label for="busqueda" class="visually-hidden">Buscar productos</label>
+                <input id="busqueda" type="search" name="busqueda" value="@Model.Busqueda"
+                       class="form-control" placeholder="Buscar por nombre..." autocomplete="off" />
+                <button type="submit" class="btn btn-cafe">Buscar</button>
+            </form>
+        </div>
+
+        @if (filtroActivo)
+        {
+            <div class="filter-summary">
+                <span>
+                    <i class="bi bi-funnel me-1"></i>
+                    @if (categoriaActual is not null)
+                    {
+                        <text>Categoría: <strong>@categoriaActual.Nombre</strong></text>
+                    }
+                    @if (categoriaActual is not null && !string.IsNullOrWhiteSpace(Model.Busqueda))
+                    {
+                        <text> · </text>
+                    }
+                    @if (!string.IsNullOrWhiteSpace(Model.Busqueda))
+                    {
+                        <text>Búsqueda: <strong>"@Model.Busqueda"</strong></text>
+                    }
+                </span>
+                <a asp-controller="Home" asp-action="Index">
+                    <i class="bi bi-x-circle me-1"></i>Limpiar filtros
+                </a>
+            </div>
+        }
+
+        @if (Model.Productos.Count > 0)
+        {
+            <div class="row g-4">
+                @foreach (var producto in Model.Productos)
+                {
+                    <div class="col-sm-6 col-lg-4 col-xl-3">
+                        <article class="product-card h-100 @(producto.Disponible ? "" : "is-soldout")">
+                            <a asp-controller="Home" asp-action="Details" asp-route-id="@producto.Id"
+                               class="product-media" aria-label="Ver detalle de @producto.Nombre">
+                                <img src="@producto.ImagenUrl" alt="@producto.Nombre" loading="lazy" class="js-product-img" />
+                                <span class="product-cat-badge">@(producto.Categoria?.Nombre ?? "Sin categoría")</span>
+                                @if (!producto.Disponible)
+                                {
+                                    <span class="product-soldout">Agotado</span>
+                                }
+                            </a>
+                            <div class="product-card-body">
+                                <span class="product-category">@(producto.Categoria?.Nombre ?? "Carta")</span>
+                                <h3 class="product-title">
+                                    <a asp-controller="Home" asp-action="Details" asp-route-id="@producto.Id">
+                                        @producto.Nombre
+                                    </a>
+                                </h3>
+                                <p class="product-desc">@producto.Descripcion</p>
+                                <div class="product-card-footer">
+                                    <span class="price">
+                                        @Moneda.Formatear(producto.Precio)
+                                        <small>IVA 3% incluido</small>
+                                    </span>
+                                    <a asp-controller="Home" asp-action="Details" asp-route-id="@producto.Id"
+                                       class="btn btn-icon-cafe" aria-label="Ver detalle de @producto.Nombre">
+                                        <i class="bi bi-arrow-right"></i>
+                                    </a>
+                                </div>
+                            </div>
+                        </article>
+                    </div>
+                }
+            </div>
+        }
+        else
+        {
+            <div class="empty-state">
+                <div class="empty-state-icon"><i class="bi bi-search"></i></div>
+                <h3>No encontramos esa bebida</h3>
+                <p>
+                    Prueba con otro nombre o cambia de categoría. Seguro hay algo en la carta
+                    que te va a encantar.
+                </p>
+                <a asp-controller="Home" asp-action="Index" class="btn btn-cafe">
+                    <i class="bi bi-arrow-counterclockwise me-1"></i>Ver toda la carta
+                </a>
+            </div>
+        }
+    </div>
+</section>

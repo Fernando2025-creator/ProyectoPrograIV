@@ -1,0 +1,101 @@
+@model Categoria
+@{
+    ViewData["Title"] = "Eliminar categoría";
+    var tieneProductos = Model.Productos.Count > 0;
+}
+
+<div class="container admin-page">
+    <div class="page-head">
+        <div>
+            <span class="page-eyebrow">Eliminar categoría</span>
+            <h1>@Model.Nombre</h1>
+            <p>Esta acción elimina la categoría de forma permanente.</p>
+        </div>
+        <div class="page-head-actions">
+            <a asp-action="Index" class="btn btn-outline-cafe">
+                <i class="bi bi-arrow-left me-1"></i>Volver al listado
+            </a>
+        </div>
+    </div>
+
+    <div class="row justify-content-center">
+        <div class="col-lg-8">
+            <div class="panel">
+                <div class="panel-header">
+                    <h2>Confirmación</h2>
+                    <span class="badge-soft">#@Model.Id</span>
+                </div>
+                <div class="panel-body">
+                    @if (tieneProductos)
+                    {
+                        <div class="delete-warning mb-4">
+                            <i class="bi bi-exclamation-triangle-fill"></i>
+                            <div>
+                                Esta categoría tiene <strong>@Model.Productos.Count producto(s)</strong> asociado(s)
+                                y no puede eliminarse mientras siga en uso. Mueve esos productos a otra categoría
+                                o elimínalos primero.
+                            </div>
+                        </div>
+
+                        <div class="summary-list mb-4">
+                            <div class="summary-row">
+                                <dt>Categoría</dt>
+                                <dd>@Model.Nombre</dd>
+                            </div>
+                            <div class="summary-row">
+                                <dt>Productos asociados</dt>
+                                <dd>@Model.Productos.Count</dd>
+                            </div>
+                            <div class="summary-row">
+                                <dt>Descripción</dt>
+                                <dd>@(string.IsNullOrWhiteSpace(Model.Descripcion) ? "Sin descripción" : Model.Descripcion)</dd>
+                            </div>
+                        </div>
+
+                        <div class="form-actions">
+                            <a asp-action="Index" class="btn btn-outline-cafe">Cancelar</a>
+                            <a asp-controller="Productos" asp-action="Index" class="btn btn-cafe">
+                                <i class="bi bi-cup-straw me-1"></i>Gestionar productos
+                            </a>
+                        </div>
+                    }
+                    else
+                    {
+                        <div class="delete-warning mb-4">
+                            <i class="bi bi-exclamation-triangle-fill"></i>
+                            <div>
+                                ¿Seguro que deseas eliminar la categoría <strong>@Model.Nombre</strong>?
+                                Esta acción no se puede deshacer.
+                            </div>
+                        </div>
+
+                        <div class="summary-list mb-4">
+                            <div class="summary-row">
+                                <dt>Categoría</dt>
+                                <dd>@Model.Nombre</dd>
+                            </div>
+                            <div class="summary-row">
+                                <dt>Productos asociados</dt>
+                                <dd>0</dd>
+                            </div>
+                            <div class="summary-row">
+                                <dt>Descripción</dt>
+                                <dd>@(string.IsNullOrWhiteSpace(Model.Descripcion) ? "Sin descripción" : Model.Descripcion)</dd>
+                            </div>
+                        </div>
+
+                        <form asp-action="Delete" method="post">
+                            <input type="hidden" asp-for="Id" />
+                            <div class="form-actions">
+                                <a asp-action="Index" class="btn btn-outline-cafe">Cancelar</a>
+                                <button type="submit" class="btn btn-danger">
+                                    <i class="bi bi-trash me-1"></i>Sí, eliminar categoría
+                                </button>
+                            </div>
+                        </form>
+                    }
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

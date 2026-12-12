@@ -1,0 +1,116 @@
+@model Producto
+@{
+    ViewData["Title"] = Model.Nombre;
+    var relacionados = ViewBag.Relacionados as List<Producto> ?? new List<Producto>();
+}
+
+<div class="container py-4 py-lg-5">
+    <nav aria-label="Ruta de navegación">
+        <ol class="breadcrumb">
+            <li class="breadcrumb-item"><a asp-controller="Home" asp-action="Index">Catálogo</a></li>
+            <li class="breadcrumb-item">
+                <a asp-controller="Home" asp-action="Index" asp-route-categoriaId="@Model.CategoriaId">
+                    @(Model.Categoria?.Nombre ?? "Categoría")
+                </a>
+            </li>
+            <li class="breadcrumb-item active" aria-current="page">@Model.Nombre</li>
+        </ol>
+    </nav>
+
+    <div class="detail-panel">
+        <div class="row align-items-center g-4 g-lg-5">
+            <div class="col-lg-6">
+                <div class="detail-media">
+                    <img src="@Model.ImagenUrl" alt="@Model.Nombre" class="js-product-img" />
+                </div>
+            </div>
+            <div class="col-lg-6">
+                <a class="detail-category" asp-controller="Home" asp-action="Index" asp-route-categoriaId="@Model.CategoriaId">
+                    <i class="bi bi-tag"></i>@(Model.Categoria?.Nombre ?? "Sin categoría")
+                </a>
+
+                <h1 class="detail-title">@Model.Nombre</h1>
+                <p class="detail-desc">@Model.Descripcion</p>
+
+                <div class="detail-price">
+                    @Moneda.Formatear(Model.Precio)
+                    <small>IVA 3% incluido</small>
+                </div>
+                <div class="detail-iva">
+                    <span>Subtotal: <strong>@Moneda.FormatearConCentavos(Moneda.Subtotal(Model.Precio))</strong></span>
+                    <span>IVA (3%): <strong>@Moneda.FormatearConCentavos(Moneda.Iva(Model.Precio))</strong></span>
+                </div>
+
+                <div class="detail-meta">
+                    @if (Model.Disponible)
+                    {
+                        <span class="badge-soft badge-soft-success"><i class="bi bi-check-circle"></i>Disponible hoy</span>
+                    }
+                    else
+                    {
+                        <span class="badge-soft badge-soft-danger"><i class="bi bi-x-circle"></i>Agotado por ahora</span>
+                    }
+                    <span class="badge-soft"><i class="bi bi-cup-hot"></i>Preparado al momento</span>
+                </div>
+
+                <div class="detail-actions">
+                    <a asp-controller="Home" asp-action="Index" class="btn btn-cafe">
+                        <i class="bi bi-arrow-left me-1"></i>Volver al catálogo
+                    </a>
+                    @if (User.IsInRole("Admin"))
+                    {
+                        <a asp-controller="Productos" asp-action="Edit" asp-route-id="@Model.Id" class="btn btn-outline-cafe">
+                            <i class="bi bi-pencil me-1"></i>Editar
+                        </a>
+                        <a asp-controller="Productos" asp-action="Delete" asp-route-id="@Model.Id" class="btn btn-outline-cafe">
+                            <i class="bi bi-trash me-1"></i>Eliminar
+                        </a>
+                    }
+                </div>
+            </div>
+        </div>
+    </div>
+
+    @if (relacionados.Count > 0)
+    {
+        <section class="related-section">
+            <div class="catalog-head">
+                <div>
+                    <span class="section-eyebrow">Sigue explorando</span>
+                    <h2 class="section-title">También te puede gustar</h2>
+                </div>
+                <a asp-controller="Home" asp-action="Index" asp-route-categoriaId="@Model.CategoriaId"
+                   class="btn btn-outline-cafe">
+                    Ver categoría <i class="bi bi-arrow-right ms-1"></i>
+                </a>
+            </div>
+
+            <div class="row g-4">
+                @foreach (var item in relacionados)
+                {
+                    <div class="col-md-6 col-lg-4">
+                        <article class="product-card h-100">
+                            <a asp-controller="Home" asp-action="Details" asp-route-id="@item.Id" class="product-media">
+                                <img src="@item.ImagenUrl" alt="@item.Nombre" loading="lazy" class="js-product-img" />
+                                <span class="product-cat-badge">@(item.Categoria?.Nombre ?? "Carta")</span>
+                            </a>
+                            <div class="product-card-body">
+                                <h3 class="product-title">
+                                    <a asp-controller="Home" asp-action="Details" asp-route-id="@item.Id">@item.Nombre</a>
+                                </h3>
+                                <p class="product-desc">@item.Descripcion</p>
+                                <div class="product-card-footer">
+                                    <span class="price">@Moneda.Formatear(item.Precio)</span>
+                                    <a asp-controller="Home" asp-action="Details" asp-route-id="@item.Id"
+                                       class="btn btn-icon-cafe" aria-label="Ver @item.Nombre">
+                                        <i class="bi bi-arrow-right"></i>
+                                    </a>
+                                </div>
+                            </div>
+                        </article>
+                    </div>
+                }
+            </div>
+        </section>
+    }
+</div>

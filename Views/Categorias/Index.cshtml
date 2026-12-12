@@ -1,0 +1,95 @@
+@model IEnumerable<Categoria>
+@{
+    ViewData["Title"] = "Categorías";
+    var total = Model.Count();
+}
+
+<div class="container admin-page">
+    <div class="page-head">
+        <div>
+            <span class="page-eyebrow">Administración</span>
+            <h1>Categorías</h1>
+            <p>Organiza la carta agrupando los productos por tipo de bebida.</p>
+        </div>
+        <div class="page-head-actions">
+            <a asp-controller="Home" asp-action="Index" class="btn btn-outline-cafe">
+                <i class="bi bi-eye me-1"></i>Ver catálogo
+            </a>
+            <a asp-action="Create" class="btn btn-cafe">
+                <i class="bi bi-plus-lg me-1"></i>Nueva categoría
+            </a>
+        </div>
+    </div>
+
+    @if (total == 0)
+    {
+        <div class="empty-state">
+            <div class="empty-state-icon"><i class="bi bi-tags"></i></div>
+            <h3>Todavía no hay categorías</h3>
+            <p>Crea la primera categoría para empezar a organizar los productos de la cafetería.</p>
+            <a asp-action="Create" class="btn btn-cafe">
+                <i class="bi bi-plus-lg me-1"></i>Crear categoría
+            </a>
+        </div>
+    }
+    else
+    {
+        <div class="panel">
+            <div class="panel-header">
+                <h2>Listado de categorías</h2>
+                <span class="badge-soft"><i class="bi bi-tags"></i>@total en total</span>
+            </div>
+            <div class="table-responsive">
+                <table class="table table-cafe align-middle">
+                    <thead>
+                        <tr>
+                            <th style="width:70px">ID</th>
+                            <th>Categoría</th>
+                            <th>Descripción</th>
+                            <th class="text-center" style="width:110px">Productos</th>
+                            <th class="text-end" style="width:160px">Acciones</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @foreach (var categoria in Model)
+                        {
+                            <tr>
+                                <td class="table-muted">#@categoria.Id</td>
+                                <td>
+                                    <a asp-action="Details" asp-route-id="@categoria.Id" class="table-product-name">
+                                        @categoria.Nombre
+                                    </a>
+                                </td>
+                                <td class="table-muted">
+                                    <div class="text-truncate" style="max-width:330px"
+                                         title="@(categoria.Descripcion ?? "Sin descripción")">
+                                        @(string.IsNullOrWhiteSpace(categoria.Descripcion) ? "Sin descripción" : categoria.Descripcion)
+                                    </div>
+                                </td>
+                                <td class="text-center">
+                                    <span class="badge-soft">@categoria.Productos.Count</span>
+                                </td>
+                                <td>
+                                    <div class="action-buttons">
+                                        <a asp-action="Details" asp-route-id="@categoria.Id" class="btn-action"
+                                           title="Ver detalle" aria-label="Ver @categoria.Nombre">
+                                            <i class="bi bi-eye"></i>
+                                        </a>
+                                        <a asp-action="Edit" asp-route-id="@categoria.Id" class="btn-action"
+                                           title="Editar" aria-label="Editar @categoria.Nombre">
+                                            <i class="bi bi-pencil"></i>
+                                        </a>
+                                        <a asp-action="Delete" asp-route-id="@categoria.Id" class="btn-action danger"
+                                           title="Eliminar" aria-label="Eliminar @categoria.Nombre">
+                                            <i class="bi bi-trash"></i>
+                                        </a>
+                                    </div>
+                                </td>
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    }
+</div>

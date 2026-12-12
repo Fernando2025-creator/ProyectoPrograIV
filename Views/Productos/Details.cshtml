@@ -1,0 +1,70 @@
+@model Producto
+@{
+    ViewData["Title"] = $"Producto · {Model.Nombre}";
+}
+
+<div class="container admin-page">
+    <div class="page-head">
+        <div>
+            <span class="page-eyebrow">Detalle de producto</span>
+            <h1>@Model.Nombre</h1>
+            <p>@Model.Categoria?.Nombre · @Moneda.Formatear(Model.Precio) (IVA 3% incluido)</p>
+        </div>
+        <div class="page-head-actions">
+            <a asp-action="Index" class="btn btn-outline-cafe">
+                <i class="bi bi-arrow-left me-1"></i>Volver
+            </a>
+            <a asp-action="Edit" asp-route-id="@Model.Id" class="btn btn-cafe">
+                <i class="bi bi-pencil me-1"></i>Editar
+            </a>
+        </div>
+    </div>
+
+    <div class="detail-panel">
+        <div class="row g-4 g-lg-5 align-items-center">
+            <div class="col-lg-6">
+                <div class="detail-media">
+                    <img src="@Model.ImagenUrl" alt="@Model.Nombre" class="js-product-img" />
+                </div>
+            </div>
+            <div class="col-lg-6">
+                <a class="detail-category" asp-controller="Categorias" asp-action="Details" asp-route-id="@Model.CategoriaId">
+                    <i class="bi bi-tag"></i>@(Model.Categoria?.Nombre ?? "Sin categoría")
+                </a>
+                <h2 class="detail-title">@Model.Nombre</h2>
+                <p class="detail-desc">@Model.Descripcion</p>
+
+                <div class="detail-price">
+                    @Moneda.Formatear(Model.Precio)
+                    <small>IVA 3% incluido</small>
+                </div>
+                <div class="detail-iva">
+                    <span>Subtotal: <strong>@Moneda.FormatearConCentavos(Moneda.Subtotal(Model.Precio))</strong></span>
+                    <span>IVA (3%): <strong>@Moneda.FormatearConCentavos(Moneda.Iva(Model.Precio))</strong></span>
+                </div>
+
+                <div class="detail-meta">
+                    @if (Model.Disponible)
+                    {
+                        <span class="badge-soft badge-soft-success"><i class="bi bi-check-circle"></i>Disponible</span>
+                    }
+                    else
+                    {
+                        <span class="badge-soft badge-soft-danger"><i class="bi bi-x-circle"></i>Agotado</span>
+                    }
+                    <span class="badge-soft"><i class="bi bi-hash"></i>Código @Model.Id</span>
+                </div>
+
+                <div class="detail-actions">
+                    <a asp-controller="Home" asp-action="Details" asp-route-id="@Model.Id"
+                       class="btn btn-cafe" target="_blank" rel="noopener">
+                        <i class="bi bi-box-arrow-up-right me-1"></i>Ver en el catálogo
+                    </a>
+                    <a asp-action="Delete" asp-route-id="@Model.Id" class="btn btn-outline-cafe">
+                        <i class="bi bi-trash me-1"></i>Eliminar
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

@@ -1,0 +1,90 @@
+@model LoginViewModel
+@{
+    ViewData["Title"] = "Iniciar sesión";
+    var returnUrl = ViewData["ReturnUrl"] as string;
+}
+
+<section class="auth-section">
+    <div class="container">
+        <div class="auth-card">
+            <aside class="auth-aside">
+                <div>
+                    <span class="auth-icon"><i class="bi bi-cup-hot-fill"></i></span>
+                    <h2 class="auth-quote mt-4">La pausa perfecta empieza con una buena taza.</h2>
+                    <p>
+                        Ingresa para gestionar la carta de Café Aurora o simplemente para
+                        disfrutar de tu bebida favorita.
+                    </p>
+                </div>
+
+                <div class="auth-demo">
+                    <div class="auth-demo-title">
+                        <span>Cuenta demo de administrador</span>
+                        <button type="button" id="usarCredenciales" class="btn btn-crema btn-sm py-1 px-2">
+                            Usar
+                        </button>
+                    </div>
+                    <code><i class="bi bi-envelope me-2"></i>admin@cafeteria.com</code>
+                    <code><i class="bi bi-key me-2"></i>Admin123*</code>
+                </div>
+            </aside>
+
+            <div class="auth-form">
+                <span class="section-eyebrow">Bienvenido de nuevo</span>
+                <h1>Inicia sesión</h1>
+                <p class="auth-lead">Accede con tu correo y contraseña para continuar.</p>
+
+                <form asp-controller="Account" asp-action="Login" asp-route-returnUrl="@returnUrl" method="post" novalidate>
+                    <div asp-validation-summary="ModelOnly" class="validation-summary-errors"></div>
+
+                    <div class="mb-3">
+                        <label asp-for="Email" class="form-label"></label>
+                        <input asp-for="Email" class="form-control" autocomplete="username"
+                               placeholder="tu@correo.com" />
+                        <span asp-validation-for="Email" class="field-validation-error"></span>
+                    </div>
+
+                    <div class="mb-2">
+                        <label asp-for="Password" class="form-label"></label>
+                        <input asp-for="Password" class="form-control" autocomplete="current-password"
+                               placeholder="Tu contraseña" />
+                        <span asp-validation-for="Password" class="field-validation-error"></span>
+                    </div>
+
+                    <div class="d-flex justify-content-between align-items-center mb-4">
+                        <div class="form-check">
+                            <input asp-for="RememberMe" class="form-check-input" />
+                            <label asp-for="RememberMe" class="form-check-label"></label>
+                        </div>
+                        <span class="auth-link text-muted">Sesión segura con cookies</span>
+                    </div>
+
+                    <button type="submit" class="btn btn-cafe w-100 btn-lg">
+                        <i class="bi bi-box-arrow-in-right me-1"></i>Entrar
+                    </button>
+                </form>
+
+                <p class="auth-switch">
+                    ¿Aún no tienes cuenta?
+                    <a asp-controller="Account" asp-action="Registro">Crear cuenta de cliente</a>
+                </p>
+                <div class="text-center">
+                    <a asp-controller="Home" asp-action="Index" class="auth-link">
+                        <i class="bi bi-arrow-left me-1"></i>Volver al catálogo
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+    <script>
+        document.getElementById("usarCredenciales").addEventListener("click", function () {
+            document.getElementById("Email").value = "admin@cafeteria.com";
+            document.getElementById("Password").value = "Admin123*";
+            document.getElementById("Password").focus();
+        });
+    </script>
+}

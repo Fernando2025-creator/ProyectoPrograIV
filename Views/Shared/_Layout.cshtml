@@ -1,0 +1,168 @@
+﻿@{
+    var controller = ViewContext.RouteData.Values["controller"]?.ToString();
+    var action = ViewContext.RouteData.Values["action"]?.ToString();
+    var title = ViewData["Title"] is not null
+        ? $"{ViewData["Title"]} · Café Aurora"
+        : "Café Aurora · Cafetería artesanal";
+}
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="Café Aurora: cafetería artesanal con cafés calientes, bebidas frías y sabores hechos al momento." />
+    <title>@title</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400..700;1,9..144,400..600&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
+    <link rel="stylesheet" href="~/lib/bootstrap-icons/font/bootstrap-icons.min.css" />
+    <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
+</head>
+<body>
+    <header class="site-header">
+        <nav class="navbar navbar-expand-lg navbar-dark" aria-label="Navegación principal">
+            <div class="container">
+                <a class="navbar-brand" asp-controller="Home" asp-action="Index" aria-label="Café Aurora, ir al inicio">
+                    <span class="brand-mark"><i class="bi bi-cup-hot-fill"></i></span>
+                    <span class="brand-text">
+                        Café <span class="accent">Aurora</span>
+                        <small>Cafetería artesanal</small>
+                    </span>
+                </a>
+
+                <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNav"
+                        aria-controls="mainNav" aria-expanded="false" aria-label="Abrir menú de navegación">
+                    <span class="navbar-toggler-icon"></span>
+                </button>
+
+                <div class="collapse navbar-collapse" id="mainNav">
+                    <ul class="navbar-nav mx-auto">
+                        <li class="nav-item">
+                            <a class="nav-link @(controller == "Home" && action == "Index" ? "active" : "")"
+                               asp-controller="Home" asp-action="Index">
+                                <i class="bi bi-grid me-1"></i>Catálogo
+                            </a>
+                        </li>
+                        @if (User.IsInRole("Admin"))
+                        {
+                            <li class="nav-item">
+                                <a class="nav-link @(controller == "Categorias" ? "active" : "")"
+                                   asp-controller="Categorias" asp-action="Index">
+                                    <i class="bi bi-tags me-1"></i>Categorías
+                                </a>
+                            </li>
+                            <li class="nav-item">
+                                <a class="nav-link @(controller == "Productos" ? "active" : "")"
+                                   asp-controller="Productos" asp-action="Index">
+                                    <i class="bi bi-cup-straw me-1"></i>Productos
+                                </a>
+                            </li>
+                        }
+                    </ul>
+
+                    <partial name="_LoginPartial" />
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    @{
+        var mensajeOk = TempData["Mensaje"] as string;
+        var mensajeError = TempData["Error"] as string;
+    }
+    @if (!string.IsNullOrEmpty(mensajeOk) || !string.IsNullOrEmpty(mensajeError))
+    {
+        <div class="container pt-3">
+            @if (!string.IsNullOrEmpty(mensajeOk))
+            {
+                <div class="alert alert-success alert-dismissible fade show alert-auto d-flex align-items-start gap-2" role="alert">
+                    <i class="bi bi-check-circle-fill mt-1"></i>
+                    <div>@mensajeOk</div>
+                    <button type="button" class="btn-close ms-auto" data-bs-dismiss="alert" aria-label="Cerrar"></button>
+                </div>
+            }
+            @if (!string.IsNullOrEmpty(mensajeError))
+            {
+                <div class="alert alert-danger alert-dismissible fade show alert-auto d-flex align-items-start gap-2" role="alert">
+                    <i class="bi bi-exclamation-triangle-fill mt-1"></i>
+                    <div>@mensajeError</div>
+                    <button type="button" class="btn-close ms-auto" data-bs-dismiss="alert" aria-label="Cerrar"></button>
+                </div>
+            }
+        </div>
+    }
+
+    <main role="main">
+        @RenderBody()
+    </main>
+
+    <footer class="site-footer">
+        <div class="container">
+            <div class="row g-4">
+                <div class="col-lg-4 col-md-6">
+                    <a class="footer-brand" asp-controller="Home" asp-action="Index">
+                        <span class="brand-mark"><i class="bi bi-cup-hot-fill"></i></span>
+                        Café Aurora
+                    </a>
+                    <p>
+                        Grano de origen, tostado artesanal y bebidas preparadas al momento.
+                        Un rincón cálido para cada pausa del día.
+                    </p>
+                    <div class="footer-social">
+                        <a href="#" aria-label="Instagram"><i class="bi bi-instagram"></i></a>
+                        <a href="#" aria-label="Facebook"><i class="bi bi-facebook"></i></a>
+                        <a href="#" aria-label="TikTok"><i class="bi bi-tiktok"></i></a>
+                    </div>
+                </div>
+
+                <div class="col-lg-2 col-md-3 col-6">
+                    <h5>Explorar</h5>
+                    <ul class="footer-links">
+                        <li><a asp-controller="Home" asp-action="Index">Catálogo completo</a></li>
+                        <li><a asp-controller="Home" asp-action="Index">Cafés calientes</a></li>
+                        <li><a asp-controller="Home" asp-action="Index">Bebidas frías</a></li>
+                        @if (User.IsInRole("Admin"))
+                        {
+                            <li><a asp-controller="Productos" asp-action="Index">Administración</a></li>
+                        }
+                        else if (User.Identity?.IsAuthenticated != true)
+                        {
+                            <li><a asp-controller="Account" asp-action="Login">Iniciar sesión</a></li>
+                        }
+                    </ul>
+                </div>
+
+                <div class="col-lg-3 col-md-3 col-6">
+                    <h5>Horario</h5>
+                    <ul class="footer-links">
+                        <li>Lunes a viernes · 7:00 – 20:00</li>
+                        <li>Sábados · 8:00 – 21:00</li>
+                        <li>Domingos · 9:00 – 18:00</li>
+                        <li class="mt-2"><span class="badge-soft"><i class="bi bi-wifi"></i> Wi-Fi gratis</span></li>
+                    </ul>
+                </div>
+
+                <div class="col-lg-3 col-md-6">
+                    <h5>Visítanos</h5>
+                    <div class="footer-contact">
+                        <span><i class="bi bi-geo-alt-fill"></i> Av. 16 de Julio # 1450, La Paz, Bolivia</span>
+                        <span><i class="bi bi-telephone-fill"></i> +591 2 555 0123</span>
+                        <span><i class="bi bi-envelope-fill"></i> hola@cafeaurora.com</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="footer-bottom">
+                <span>&copy; @DateTime.Now.Year Café Aurora. Todos los derechos reservados.</span>
+                <span>Hecho con <i class="bi bi-heart-fill" style="color:#e7bd8b"></i> y una buena taza de café.</span>
+            </div>
+        </div>
+    </footer>
+
+    <script src="~/lib/jquery/dist/jquery.min.js"></script>
+    <script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="~/js/site.js" asp-append-version="true"></script>
+    @await RenderSectionAsync("Scripts", required: false)
+</body>
+</html>

@@ -1,0 +1,55 @@
+@using Microsoft.AspNetCore.Identity
+@using CafeteriaMVC.Models
+@inject SignInManager<ApplicationUser> SignInManager
+
+<ul class="navbar-nav align-items-lg-center gap-lg-2">
+    @if (SignInManager.IsSignedIn(User))
+    {
+        var email = User.Identity?.Name ?? "usuario";
+        var inicial = email.Length > 0 ? email[0].ToString().ToUpperInvariant() : "U";
+        var esAdmin = User.IsInRole("Admin");
+
+        <li class="nav-item dropdown">
+            <button class="user-menu-btn dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false">
+                <span class="user-avatar">@inicial</span>
+                <span class="d-none d-xl-inline user-email">@email</span>
+            </button>
+            <ul class="dropdown-menu dropdown-menu-end">
+                <li class="px-3 pt-2 pb-1">
+                    <span class="badge-soft @(esAdmin ? "" : "badge-soft-success")">
+                        <i class="bi @(esAdmin ? "bi-shield-check" : "bi-person-check")"></i>
+                        @(esAdmin ? "Administrador" : "Cliente")
+                    </span>
+                </li>
+                <li><h6 class="dropdown-header text-truncate">@email</h6></li>
+                <li><a class="dropdown-item" asp-controller="Home" asp-action="Index"><i class="bi bi-grid me-2"></i>Ver catálogo</a></li>
+                @if (esAdmin)
+                {
+                    <li><a class="dropdown-item" asp-controller="Categorias" asp-action="Index"><i class="bi bi-tags me-2"></i>Gestionar categorías</a></li>
+                    <li><a class="dropdown-item" asp-controller="Productos" asp-action="Index"><i class="bi bi-cup-straw me-2"></i>Gestionar productos</a></li>
+                }
+                <li><hr class="dropdown-divider" /></li>
+                <li>
+                    <form asp-controller="Account" asp-action="Logout" method="post">
+                        <button type="submit" class="dropdown-item text-danger">
+                            <i class="bi bi-box-arrow-right me-2"></i>Cerrar sesión
+                        </button>
+                    </form>
+                </li>
+            </ul>
+        </li>
+    }
+    else
+    {
+        <li class="nav-item">
+            <a class="btn btn-crema btn-sm" asp-controller="Account" asp-action="Login">
+                <i class="bi bi-person me-1"></i>Iniciar sesión
+            </a>
+        </li>
+        <li class="nav-item">
+            <a class="btn btn-acento btn-sm" asp-controller="Account" asp-action="Registro">
+                <i class="bi bi-person-plus me-1"></i>Crear cuenta
+            </a>
+        </li>
+    }
+</ul>

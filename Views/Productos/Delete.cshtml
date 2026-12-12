@@ -1,0 +1,77 @@
+@model Producto
+@{
+    ViewData["Title"] = "Eliminar producto";
+}
+
+<div class="container admin-page">
+    <div class="page-head">
+        <div>
+            <span class="page-eyebrow">Eliminar producto</span>
+            <h1>@Model.Nombre</h1>
+            <p>Revisa la información antes de confirmar. Esta acción es permanente.</p>
+        </div>
+        <div class="page-head-actions">
+            <a asp-action="Index" class="btn btn-outline-cafe">
+                <i class="bi bi-arrow-left me-1"></i>Volver al listado
+            </a>
+        </div>
+    </div>
+
+    <div class="row justify-content-center">
+        <div class="col-lg-8">
+            <div class="panel">
+                <div class="panel-header">
+                    <h2>Confirmación</h2>
+                    <span class="badge-soft">#@Model.Id</span>
+                </div>
+                <div class="panel-body">
+                    <div class="delete-warning mb-4">
+                        <i class="bi bi-exclamation-triangle-fill"></i>
+                        <div>
+                            ¿Seguro que deseas eliminar <strong>@Model.Nombre</strong> de la carta?
+                            Esta acción no se puede deshacer.
+                        </div>
+                    </div>
+
+                    <div class="row g-4 align-items-center mb-4">
+                        <div class="col-sm-5">
+                            <div class="detail-media">
+                                <img src="@Model.ImagenUrl" alt="@Model.Nombre" class="js-product-img" />
+                            </div>
+                        </div>
+                        <div class="col-sm-7">
+                            <div class="summary-list">
+                                <div class="summary-row">
+                                    <dt>Producto</dt>
+                                    <dd>@Model.Nombre</dd>
+                                </div>
+                                <div class="summary-row">
+                                    <dt>Categoría</dt>
+                                    <dd>@(Model.Categoria?.Nombre ?? "Sin categoría")</dd>
+                                </div>
+                                <div class="summary-row">
+                                    <dt>Precio</dt>
+                                    <dd>@Moneda.Formatear(Model.Precio) (IVA 3% incluido)</dd>
+                                </div>
+                                <div class="summary-row">
+                                    <dt>Estado</dt>
+                                    <dd>@(Model.Disponible ? "Disponible" : "Agotado")</dd>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <form asp-action="Delete" method="post">
+                        <input type="hidden" asp-for="Id" />
+                        <div class="form-actions">
+                            <a asp-action="Index" class="btn btn-outline-cafe">Cancelar</a>
+                            <button type="submit" class="btn btn-danger">
+                                <i class="bi bi-trash me-1"></i>Sí, eliminar producto
+                            </button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

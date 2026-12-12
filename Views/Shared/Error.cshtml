@@ -1,0 +1,26 @@
+﻿@model ErrorViewModel
+@{
+    ViewData["Title"] = "Algo salió mal";
+}
+
+<div class="container py-5">
+    <div class="denied-card">
+        <div class="denied-icon"><i class="bi bi-cup-hot"></i></div>
+        <span class="section-eyebrow">Error inesperado</span>
+        <h1>Se nos derramó el café</h1>
+        <p>
+            Ocurrió un error mientras preparábamos esta página. Intenta de nuevo en unos segundos
+            o vuelve al catálogo para seguir explorando.
+        </p>
+        @if (Model.ShowRequestId)
+        {
+            <p class="small mb-4"><strong>Referencia:</strong> <code>@Model.RequestId</code></p>
+        }
+        <div class="d-flex flex-wrap justify-content-center gap-2">
+            <a asp-controller="Home" asp-action="Index" class="btn btn-cafe">
+                <i class="bi bi-arrow-left me-1"></i>Volver al catálogo
+            </a>
+            <a href="javascript:history.back()" class="btn btn-outline-cafe">Regresar</a>
+        </div>
+    </div>
+</div>
