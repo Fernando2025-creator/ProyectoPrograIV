@@ -1,0 +1,633 @@
+\documentclass[12pt,letterpaper]{article}
+
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[spanish,es-nodecimaldot,es-tabla,es-noshorthands]{babel}
+\usepackage{mathptmx}
+\usepackage[margin=2.54cm]{geometry}
+\usepackage{setspace}
+\usepackage{indentfirst}
+\usepackage{etoolbox}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{longtable}
+\usepackage{array}
+\usepackage{xcolor}
+\usepackage{enumitem}
+\usepackage{listings}
+\usepackage{fancyhdr}
+\usepackage{titlesec}
+\usepackage{caption}
+\usepackage{seqsplit}
+\usepackage{float}
+\usepackage{tikz}
+\usetikzlibrary{babel}
+\usepackage[hidelinks]{hyperref}
+
+\graphicspath{{imagenes/}}
+\setlength{\headheight}{15pt}
+\setlength{\parindent}{1.27cm}
+\setlength{\emergencystretch}{3em}
+\setcounter{secnumdepth}{0}
+\doublespacing
+\AtBeginEnvironment{longtable}{\singlespacing\small}
+
+\renewcommand{\texttt}[1]{{\ttfamily\seqsplit{#1}}}
+
+\hypersetup{
+  pdftitle={Plan de Calidad del Sistema - Cafetería Aurora},
+  pdfsubject={Plan de calidad ISO/IEC 25010}
+}
+
+% Formato APA 7
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[R]{\thepage}
+\renewcommand{\headrulewidth}{0pt}
+\titleformat{\section}{\normalfont\normalsize\bfseries\centering}{}{0pt}{}
+\titleformat{\subsection}{\normalfont\normalsize\bfseries}{}{0pt}{}
+\titleformat{\subsubsection}{\normalfont\normalsize\bfseries\itshape}{}{0pt}{}
+\captionsetup{labelfont=bf,textfont=it,labelsep=newline,
+  justification=raggedright,singlelinecheck=false,position=top}
+
+\lstset{
+  basicstyle=\ttfamily\footnotesize\singlespacing,
+  frame=single,
+  rulecolor=\color{black!30},
+  breaklines=true,
+  columns=fullflexible,
+  keepspaces=true,
+  showstringspaces=false,
+  keywordstyle=\bfseries,
+  commentstyle=\itshape,
+  stringstyle=\ttfamily,
+  extendedchars=true,
+  inputencoding=utf8,
+  literate={á}{{\'a}}1 {é}{{\'e}}1 {í}{{\'i}}1 {ó}{{\'o}}1 {ú}{{\'u}}1
+           {Á}{{\'A}}1 {É}{{\'E}}1 {Í}{{\'I}}1 {Ó}{{\'O}}1 {Ú}{{\'U}}1
+           {ñ}{{\~n}}1 {Ñ}{{\~N}}1 {¿}{{?`}}1 {¡}{{!`}}1
+}
+
+\newcommand{\ok}{\textbf{Aprobado}}
+\newcommand{\bs}{\textsc{Bs}}
+% Inserta la imagen; si aún no se subió, deja un recuadro para no frenar la compilación
+\newcommand{\captura}[2][\linewidth]{%
+  \IfFileExists{imagenes/#2}%
+    {\includegraphics[width=#1,height=0.55\textheight,keepaspectratio]{imagenes/#2}}%
+    {\fbox{\parbox[c][3cm][c]{0.9\linewidth}{\centering Falta la imagen \detokenize{#2}}}}}
+\newcommand{\diagrama}[3]{%
+  \begin{figure}[H]
+    \caption{#2}\label{fig:#1}
+    \centering
+    \captura{#1.png}
+  \end{figure}
+  #3\par}
+
+\begin{document}
+
+\tableofcontents
+\newpage
+\listoftables
+\listoffigures
+\newpage
+
+% ---------------------------------------------------------------------
+\section{Introducción y alcance}
+% ---------------------------------------------------------------------
+El presente documento define el \textbf{plan de calidad} aplicado al sistema
+\textbf{Cafetería Aurora}, una aplicación web desarrollada con ASP.NET Core MVC
+sobre .NET 8, Entity Framework Core 8 y SQL Server LocalDB. El sistema permite
+consultar un catálogo público de bebidas, filtrar y buscar productos, y
+administrar categorías y productos mediante autenticación con roles
+\textbf{Admin} y \textbf{Cliente}.
+
+El plan cubre cinco frentes exigidos por la consigna:
+\begin{enumerate}[label=\arabic*.]
+  \item Definición de atributos de calidad y su forma de medición.
+  \item Diseño de al menos diez diagramas de casos de uso de las funciones principales.
+  \item Implementación y ejecución de al menos cinco pruebas automatizadas.
+  \item Registro de defectos, su corrección y el resultado de la re-prueba.
+  \item Identificación de los controles de calidad aplicados en cada etapa del ciclo de desarrollo.
+\end{enumerate}
+
+\subsection*{Alcance}
+Quedan dentro del alcance el catálogo público, la búsqueda y el filtro, el
+detalle de producto con desglose de IVA, el inicio y cierre de sesión, la
+autorización por roles y el CRUD de productos y categorías. Quedan fuera del
+alcance la pasarela de pagos, la gestión de pedidos y el despliegue en
+producción, que no forman parte de la versión evaluada.
+
+\subsection*{Enlace del repositorio}
+\url{https://github.com/Fernando2025-creator/ProyectoPrograIV}
+
+\subsection*{Entorno de prueba}
+\begin{itemize}[nosep]
+  \item Sistema operativo: Windows (equipo de desarrollo).
+  \item SDK: .NET SDK 11.0.101; ejecución sobre runtime .NET 8.0.34.
+  \item Motor de base de datos: SQL Server 2025 Express LocalDB 17.0.4025.3.
+  \item Base de prueba aislada: \texttt{CafeteriaAuroraDb\_Test\_<guid>}.
+  \item Herramientas: \texttt{dotnet build}, \texttt{dotnet test}, xUnit 2.5.3,
+        \texttt{Microsoft.AspNetCore.Mvc.Testing} 8.0.34 y coverlet 6.0.0.
+\end{itemize}
+
+% ---------------------------------------------------------------------
+\section{Atributos de calidad y métricas}
+% ---------------------------------------------------------------------
+Los atributos se seleccionaron a partir de la norma \textbf{ISO/IEC 25010}.
+Cada uno se asoció a una métrica verificable, una meta y un instrumento de
+medición concreto.
+
+\begin{longtable}{@{}p{2.7cm}p{3.4cm}p{1.7cm}p{3.4cm}p{2.0cm}@{}}
+\caption{Atributos de calidad, métricas y resultados}\label{tab:atributos}\\
+\toprule
+\textbf{Atributo} & \textbf{Métrica} & \textbf{Meta} & \textbf{Verificación} & \textbf{Resultado} \\
+\midrule
+\endfirsthead
+\toprule
+\textbf{Atributo} & \textbf{Métrica} & \textbf{Meta} & \textbf{Verificación} & \textbf{Resultado} \\
+\midrule
+\endhead
+\bottomrule
+\endfoot
+
+Funcionalidad &
+Casos de prueba aprobados / total &
+100\,\% &
+Ejecución de los 12 casos manuales y de la suite automatizada. &
+12/12 y 17/17 \ok \\
+
+Usabilidad &
+Desbordamiento horizontal en 390, 768, 1024 y 1440\,px &
+0 casos &
+Revisión visual y navegación real en los cuatro anchos. &
+0 casos \ok \\
+
+Seguridad &
+Rutas administrativas protegidas y vulnerabilidades críticas &
+100\,\% y 0 &
+Pruebas de autorización con y sin sesión; \texttt{dotnet list package --vulnerable}. &
+100\,\% y 0 \ok \\
+
+Mantenibilidad &
+Errores y advertencias de compilación; cobertura de líneas &
+0 y 0; $\geq$ 60\,\% &
+\texttt{dotnet build} y \texttt{dotnet test --collect:"XPlat Code Coverage"}. &
+0 y 0; 62{,}1\,\% \ok \\
+
+Rendimiento &
+Tiempo de carga del catálogo local &
+$<$ 1\,s &
+Medición con cronómetro y con las pruebas de integración. &
+$\approx$ 0{,}4\,s \ok \\
+
+Compatibilidad &
+Navegadores y resoluciones soportadas &
+Chrome, Edge y Firefox; 390--1440\,px &
+Pruebas manuales de navegación y responsive. &
+Cumple \ok \\
+
+\end{longtable}
+
+\noindent\textbf{Observación.} La cobertura se calculó sobre el ensamblado
+\texttt{CafeteriaMVC} con 1131 líneas cubiertas de 1821 válidas (62{,}1\,\%),
+valor que supera la meta definida del 60\,\%.
+
+% ---------------------------------------------------------------------
+\section{Diagramas de casos de uso}
+% ---------------------------------------------------------------------
+Los diagramas emplean la notación UML (Object Management Group [OMG], 2017) y se elaboraron a partir de los controladores del sistema. La relación \guillemotleft include\guillemotright{} indica un comportamiento obligatorio y \guillemotleft extend\guillemotright{} uno opcional o condicional.
+
+\diagrama{cu00-general}{CU-00. Vista general del sistema}{Muestra los actores y sus funciones. Visitante, Cliente y Administrador especializan al usuario del catálogo; Cliente y Administrador son además usuarios autenticados.}
+
+\diagrama{cu01-catalogo}{CU-01. Consultar el catálogo}{El listado se ordena con los productos disponibles primero y luego por nombre; el filtro por categoría es opcional.}
+
+\diagrama{cu02-busqueda}{CU-02. Buscar productos}{La búsqueda revisa nombre y descripción y puede combinarse con el filtro de categoría.}
+
+\diagrama{cu03-detalle}{CU-03. Ver el detalle de un producto}{El detalle desglosa el IVA incluido en el precio y muestra hasta tres productos disponibles de la misma categoría.}
+
+\diagrama{cu04-registro}{CU-04. Registrar una cuenta de cliente}{Todo registro público recibe el rol Cliente e inicia sesión automáticamente.}
+
+\diagrama{cu05-login}{CU-05. Iniciar sesión}{Tras cinco intentos fallidos la cuenta se bloquea durante 15 minutos.}
+
+\diagrama{cu06-sesion-acceso}{CU-06. Controlar el acceso y cerrar sesión}{Un visitante es enviado al inicio de sesión y un cliente autenticado recibe acceso denegado; solo el Administrador accede al recurso.}
+
+\diagrama{cu07-consultar-admin}{CU-07. Consultar el panel de administración}{El Administrador lista categorías y productos y puede abrir el detalle de cada registro.}
+
+\diagrama{cu08-guardar-categoria}{CU-08. Crear y editar categorías}{Ambas operaciones validan los datos e impiden nombres repetidos.}
+
+\diagrama{cu09-eliminar-categoria}{CU-09. Eliminar una categoría}{La eliminación se bloquea si la categoría tiene productos asociados.}
+
+\diagrama{cu10-guardar-producto}{CU-10. Crear y editar productos}{Si no existe ninguna categoría, el alta solicita crear una; si no se indica imagen, se asigna una por defecto.}
+
+\diagrama{cu11-eliminar-producto}{CU-11. Eliminar un producto}{La eliminación requiere confirmación previa.}
+
+\subsection{Especificación resumida}
+\begin{longtable}{@{}p{2.7cm}p{2.4cm}p{2.5cm}p{4.1cm}p{3.1cm}@{}}
+\caption{Especificación de los casos de uso}\label{tab:especificacion}\\
+\toprule
+\textbf{Caso de uso} & \textbf{Actor} & \textbf{Precondición} & \textbf{Flujo principal} & \textbf{Alternativo} \\
+\midrule
+\endhead
+\bottomrule
+\endfoot
+CU-01 Consultar catálogo & Usuario del catálogo & Aplicación disponible & Abre el inicio y revisa los productos; filtra por categoría. & Sin resultados: estado vacío. \\
+\addlinespace
+CU-02 Buscar productos & Usuario del catálogo & Aplicación disponible & Escribe un término y envía la búsqueda. & Sin coincidencias: estado vacío. \\
+\addlinespace
+CU-03 Ver detalle & Usuario del catálogo & Producto registrado & Selecciona un producto; ve precio, subtotal, IVA y relacionados. & Id inexistente: error 404. \\
+\addlinespace
+CU-04 Registrar cuenta & Visitante & Sin sesión iniciada & Completa el formulario y acepta los términos. & Datos inválidos o correo repetido: errores. \\
+\addlinespace
+CU-05 Iniciar sesión & Visitante & Cuenta existente & Ingresa correo y contraseña. & Credenciales incorrectas o cuenta bloqueada. \\
+\addlinespace
+CU-06 Acceso y cierre & Visitante, usuario autenticado & Ruta protegida o sesión activa & Se verifica el rol; el usuario puede cerrar sesión. & Redirección al login o acceso denegado. \\
+\addlinespace
+CU-07 Consultar panel & Administrador & Sesión con rol Admin & Lista registros y abre su detalle. & Id inexistente: error 404. \\
+\addlinespace
+CU-08 Guardar categoría & Administrador & Sesión con rol Admin & Completa nombre y descripción y guarda. & Datos inválidos o nombre repetido. \\
+\addlinespace
+CU-09 Eliminar categoría & Administrador & Categoría existente & Solicita eliminar y confirma. & Con productos asociados: se bloquea. \\
+\addlinespace
+CU-10 Guardar producto & Administrador & Sesión con rol Admin & Completa los datos, elige categoría y guarda. & Sin categorías o datos inválidos. \\
+\addlinespace
+CU-11 Eliminar producto & Administrador & Producto existente & Solicita eliminar y confirma. & Id inexistente: error 404. \\
+\end{longtable}
+
+% ---------------------------------------------------------------------
+\section{Diseño y ejecución de casos de prueba}
+% ---------------------------------------------------------------------
+Se diseñaron doce casos funcionales que cubren el catálogo, la búsqueda, el
+filtro, el detalle, la autenticación, la autorización y el CRUD. La
+Tabla~\ref{tab:casos-diseno} presenta el diseño y la
+Tabla~\ref{tab:casos-resultado} los resultados obtenidos.
+
+\subsection{Diseño de los casos}
+\begin{longtable}{@{}p{1.1cm}p{2.3cm}p{4.5cm}p{5.6cm}@{}}
+\caption{Diseño de los doce casos de prueba}\label{tab:casos-diseno}\\
+\toprule
+\textbf{ID} & \textbf{Módulo} & \textbf{Caso / entrada} & \textbf{Resultado esperado} \\
+\midrule
+\endfirsthead
+\toprule
+\textbf{ID} & \textbf{Módulo} & \textbf{Caso / entrada} & \textbf{Resultado esperado} \\
+\midrule
+\endhead
+\bottomrule
+\endfoot
+
+CP-01 & Catálogo & Abrir \texttt{/} sin sesión. & HTTP 200 y los 8 productos sembrados visibles. \\
+CP-02 & Búsqueda & Buscar el término \texttt{matcha}. & Solo aparece «Iced Matcha». \\
+CP-03 & Filtro & Filtrar por categoría «Bebidas Frías». & Se muestran 4 productos de esa categoría. \\
+CP-04 & Detalle & Abrir el detalle de un producto existente. & HTTP 200, datos correctos, subtotal e IVA 3\,\%. \\
+CP-05 & Detalle & Abrir \texttt{/Home/Details/999999}. & HTTP 404. \\
+CP-06 & Seguridad & Abrir \texttt{/Productos} sin sesión. & Redirección a \texttt{/Account/Login}. \\
+CP-07 & Sesión & Iniciar sesión con el administrador. & Acceso al panel y a los enlaces de administración. \\
+CP-08 & CRUD & Crear un producto con datos válidos. & Se guarda y aparece en el catálogo. \\
+CP-09 & Validación & Enviar el formulario de producto vacío. & Errores en español; no se guarda. \\
+CP-10 & Categorías & Crear una categoría con nombre duplicado. & Se rechaza con mensaje claro. \\
+CP-11 & Categorías & Eliminar una categoría que tiene productos. & Se bloquea la operación. \\
+CP-12 & Autorización & Cliente autenticado abre una ruta de administración. & Acceso denegado. \\
+
+\end{longtable}
+
+\subsection{Resultados obtenidos}
+\begin{longtable}{@{}p{1.1cm}p{6.2cm}p{4.5cm}p{2.1cm}@{}}
+\caption{Resultado de la ejecución de los casos de prueba}\label{tab:casos-resultado}\\
+\toprule
+\textbf{ID} & \textbf{Resultado obtenido} & \textbf{Evidencia} & \textbf{Estado} \\
+\midrule
+\endfirsthead
+\toprule
+\textbf{ID} & \textbf{Resultado obtenido} & \textbf{Evidencia} & \textbf{Estado} \\
+\midrule
+\endhead
+\bottomrule
+\endfoot
+
+CP-01 & Se muestran los 8 productos: Espresso, Capuchino, Latte Vainilla, Mocha, Cold Brew, Frappé de Caramelo, Iced Matcha y Americano Helado. & Prueba automatizada \texttt{Catalogo\_MuestraLosProductosSembrados}. & \ok \\
+CP-02 & Se devuelve exactamente 1 tarjeta: «Iced Matcha». & Prueba \texttt{BusquedaPorNombre\_DevuelveSoloMatcha}. & \ok \\
+CP-03 & Se devuelven 4 tarjetas de «Bebidas Frías». & Prueba \texttt{FiltroPorCategoria\_DevuelveCuatroBebidasFrias}. & \ok \\
+CP-04 & HTTP 200; se muestran «Subtotal», «IVA (3\%)» y precios en \bs. & Prueba \texttt{DetalleProducto\_MuestraPrecioConIva}. & \ok \\
+CP-05 & HTTP 404. & Prueba \texttt{DetalleProductoInexistente\_Devuelve404}. & \ok \\
+CP-06 & Redirección 302 a \texttt{/Account/Login}. & Prueba \texttt{Productos\_SinSesion\_RedirigeAlLogin}. & \ok \\
+CP-07 & Acceso correcto al panel; se muestra «Nuevo producto». & Prueba \texttt{LoginAdmin\_PermiteAccederAlPanel}. & \ok \\
+CP-08 & Producto persistido con precio \bs\,19 y categoría correcta. & Prueba \texttt{CrearProducto\_ConDatosValidos\_LoGuarda}. & \ok \\
+CP-09 & Se muestran los mensajes de validación en español y no se guarda. & Prueba \texttt{CrearProducto\_Vacio\_MuestraValidacionesEnEspanol}. & \ok \\
+CP-10 & Se muestra «Ya existe una categoría con este nombre». & Prueba \texttt{CategoriaDuplicada\_SeRechaza}. & \ok \\
+CP-11 & La operación se bloquea, se informa el motivo y la categoría permanece. & Prueba \texttt{EliminarCategoriaConProductos\_SeBloquea}. & \ok \\
+CP-12 & Redirección 302 a \texttt{/Account/AccesoDenegado}. & Prueba \texttt{ClienteAutenticado\_NoPuedeAccederAlPanelAdmin}. & \ok \\
+
+\end{longtable}
+
+% ---------------------------------------------------------------------
+\section{Pruebas automatizadas}
+% ---------------------------------------------------------------------
+Se creó el proyecto \texttt{CafeteriaMVC.Tests} con xUnit y
+\texttt{Microsoft.AspNetCore.Mvc.Testing}. Las pruebas de integración usan una
+base de datos LocalDB aislada por ejecución (\texttt{CafeteriaAuroraDb\_Test\_<guid>}),
+lo que evita tocar la base real y permite repetir la suite de forma
+determinista. Al finalizar, la fábrica elimina la base de prueba.
+
+\subsection{Composición de la suite}
+La suite contiene \textbf{17 ejecuciones de prueba} distribuidas en 15 métodos
+(una teoría con tres conjuntos de datos y catorce hechos).
+
+\begin{longtable}{@{}p{0.9cm}p{4.9cm}p{2.1cm}p{5.9cm}@{}}
+\caption{Pruebas automatizadas implementadas}\label{tab:pruebas}\\
+\toprule
+\textbf{N.º} & \textbf{Prueba} & \textbf{Tipo} & \textbf{Qué verifica} \\
+\midrule
+\endfirsthead
+\toprule
+\textbf{N.º} & \textbf{Prueba} & \textbf{Tipo} & \textbf{Qué verifica} \\
+\midrule
+\endhead
+\bottomrule
+\endfoot
+
+1 & \texttt{CalculaSubtotalEIvaDelTresPorCiento} & Unitaria & Cálculo de subtotal e IVA para \bs\,12, 15 y 100. \\
+2 & \texttt{FormateaElPrecioEnBolivianos} & Unitaria & Formato monetario «\bs\,15» y «\bs\,28». \\
+3 & \texttt{ProductoVacio\_GeneraErroresDeValidacionEnEspanol} & Unitaria & DataAnnotations y mensajes en español. \\
+4 & \texttt{Catalogo\_MuestraLosProductosSembrados} & Integración & Catálogo público con los 8 productos. \\
+5 & \texttt{BusquedaPorNombre\_DevuelveSoloMatcha} & Integración & Búsqueda por nombre. \\
+6 & \texttt{FiltroPorCategoria\_DevuelveCuatroBebidasFrias} & Integración & Filtro por categoría. \\
+7 & \texttt{DetalleProducto\_MuestraPrecioConIva} & Integración & Detalle con subtotal e IVA. \\
+8 & \texttt{DetalleProductoInexistente\_Devuelve404} & Integración & Manejo de recurso inexistente. \\
+9 & \texttt{Productos\_SinSesion\_RedirigeAlLogin} & Integración & Protección de rutas. \\
+10 & \texttt{LoginAdmin\_PermiteAccederAlPanel} & Integración & Inicio de sesión y rol Admin. \\
+11 & \texttt{ClienteAutenticado\_NoPuedeAccederAlPanelAdmin} & Integración & Autorización por rol. \\
+12 & \texttt{CrearProducto\_ConDatosValidos\_LoGuarda} & Integración & Alta de producto y persistencia. \\
+13 & \texttt{CrearProducto\_Vacio\_MuestraValidacionesEnEspanol} & Integración & Validación del formulario. \\
+14 & \texttt{CategoriaDuplicada\_SeRechaza} & Integración & Regla de nombre único. \\
+15 & \texttt{EliminarCategoriaConProductos\_SeBloquea} & Integración & Integridad referencial. \\
+
+\end{longtable}
+
+\subsection{Ejecución}
+El comando utilizado y el resultado resumido son:
+
+\begin{lstlisting}[language=bash]
+dotnet build CafeteriaMVC.sln
+dotnet test CafeteriaMVC.sln --collect:"XPlat Code Coverage"
+\end{lstlisting}
+
+\begin{lstlisting}
+Compilacion correcta.
+    0 Advertencia(s)
+    0 Errores
+
+Correcto! - Con error: 0, Superado: 17, Omitido: 0, Total: 17
+Duracion: 9,76 s
+Line-rate global: 62,1 %   (1131 de 1821 lineas)
+Branch-rate global: 50,8 %
+\end{lstlisting}
+
+La salida completa de la ejecución se conserva en
+\texttt{docs/calidad/evidencias/dotnet-test.txt} y el archivo TRX en
+\texttt{docs/calidad/evidencias/resultados.trx}.
+
+\subsection{Cobertura de las pruebas}
+La Figura~\ref{fig:cobertura} compara la cobertura obtenida con la meta
+definida en el plan de calidad. La cobertura de líneas supera la meta,
+mientras que la de ramas queda por debajo y se propone como mejora futura.
+
+\begin{figure}[H]
+  \centering
+  \caption{Cobertura de líneas y ramas frente a la meta del 60\,\%.}
+  \label{fig:cobertura}
+  \begin{tikzpicture}[x=0.1cm,y=0.8cm]
+    \draw[->, thick] (0,0) -- (10.8,0);
+    \foreach \x in {0,20,40,60,80,100} {
+      \draw (\x,0.06) -- (\x,-0.06) node[below, font=\scriptsize] {\x\,\%};
+    }
+    \fill[black!75] (0,0.35) rectangle (6.21,0.95);
+    \node[right, font=\small] at (6.25,0.65) {62,1\,\%};
+    \fill[black!40] (0,1.35) rectangle (5.08,1.95);
+    \node[right, font=\small] at (5.12,1.65) {50,8\,\%};
+    \node[left, font=\small] at (-0.15,0.65) {Líneas};
+    \node[left, font=\small] at (-0.15,1.65) {Ramas};
+    \draw[dashed, thick] (6,0.15) -- (6,2.25);
+    \node[above, font=\scriptsize] at (6,2.25) {meta 60\,\%};
+  \end{tikzpicture}
+\end{figure}
+
+\subsection{Evidencia visual de la aplicación bajo prueba}
+Las siguientes capturas se obtuvieron ejecutando la aplicación y navegando por
+los mismos flujos que cubre la suite automatizada.
+
+\begin{figure}[H]
+  \centering
+  \begin{minipage}{0.48\textwidth}
+    \centering
+    \caption{Catálogo público con los ocho productos (CP-01).}
+    \label{fig:catalogo}
+    \captura{catalogo.png}
+  \end{minipage}\hfill
+  \begin{minipage}{0.48\textwidth}
+    \centering
+    \caption{Detalle de producto con subtotal e IVA del 3\,\% (CP-04).}
+    \label{fig:detalle}
+    \captura{detalle-iva.png}
+  \end{minipage}
+\end{figure}
+
+\begin{figure}[H]
+  \centering
+  \begin{minipage}{0.48\textwidth}
+    \centering
+    \caption{Formulario de inicio de sesión (CP-07).}
+    \label{fig:login}
+    \captura{login.png}
+  \end{minipage}\hfill
+  \begin{minipage}{0.48\textwidth}
+    \centering
+    \caption{Panel de administración accesible solo con rol Admin (CP-07, CP-08 y CP-12).}
+    \label{fig:admin}
+    \captura{admin-productos.png}
+  \end{minipage}
+\end{figure}
+
+\begin{figure}[H]
+  \centering
+  \caption{Catálogo a 390\,px de ancho, sin desbordamiento horizontal (atributo de usabilidad).}
+  \label{fig:responsive}
+  \captura[0.34\textwidth]{responsive-movil.png}
+\end{figure}
+
+\subsection{Ejemplo de prueba de integración}
+\begin{lstlisting}[language={[Sharp]C}]
+[Fact]
+public async Task BusquedaPorNombre_DevuelveSoloMatcha()
+{
+    var client = CreateClient();
+    var html = Decode(await client.GetStringAsync("/Home/Index?busqueda=matcha"));
+
+    Assert.Equal(1, CountProductCards(html));
+    Assert.Contains("Iced Matcha", html);
+}
+\end{lstlisting}
+
+\subsection{Aislamiento de la base de datos}
+\begin{lstlisting}[language={[Sharp]C}]
+private readonly string _databaseName = $"CafeteriaAuroraDb_Test_{Guid.NewGuid():N}";
+
+protected override void ConfigureWebHost(IWebHostBuilder builder)
+{
+    builder.UseEnvironment("Development");
+    builder.ConfigureServices(services =>
+    {
+        // Se reemplaza el DbContext real por uno apuntando a la base de prueba.
+        services.AddDbContext<ApplicationDbContext>(options =>
+            options.UseSqlServer(ConnectionString));
+    });
+}
+\end{lstlisting}
+
+% ---------------------------------------------------------------------
+\section{Registro de defectos}
+% ---------------------------------------------------------------------
+Durante el desarrollo y las pruebas se detectaron y corrigieron los defectos
+que se listan a continuación. Cada uno fue re-probado después de la corrección.
+
+\begin{longtable}{@{}p{0.9cm}p{2.0cm}p{3.2cm}p{1.8cm}p{3.0cm}p{2.0cm}@{}}
+\caption{Registro de defectos, corrección y re-prueba}\label{tab:defectos}\\
+\toprule
+\textbf{ID} & \textbf{Módulo} & \textbf{Defecto} & \textbf{Severidad} & \textbf{Corrección} & \textbf{Retest} \\
+\midrule
+\endfirsthead
+\toprule
+\textbf{ID} & \textbf{Módulo} & \textbf{Defecto} & \textbf{Severidad} & \textbf{Corrección} & \textbf{Retest} \\
+\midrule
+\endhead
+\bottomrule
+\endfoot
+
+DEF-01 & Productos & Al no elegir categoría, el mensaje de validación aparecía en inglés. & Media & Opción \texttt{value="0"} y mensaje en español con DataAnnotations. & \ok \\
+DEF-02 & Categorías & Se permitían categorías con nombre duplicado. & Alta & Validación de nombre único e índice único en la base. & \ok \\
+DEF-03 & Categorías & Error al eliminar una categoría con productos asociados. & Alta & Validación previa, bloqueo seguro y mensaje explicativo. & \ok \\
+DEF-04 & Precios & Precios en pesos colombianos y sin IVA. & Alta & Cambio a bolivianos, cultura \texttt{es-BO}, helper \texttt{Moneda} e IVA del 3\,\%. & \ok \\
+DEF-05 & Catálogo & Imagen rota cuando la URL no existe. & Baja & Imagen de respaldo y \emph{fallback} en JavaScript. & \ok \\
+DEF-06 & Usabilidad & Desbordamiento del navbar en pantallas móviles. & Media & Ajustes de CSS responsive y menú colapsable. & \ok \\
+
+\end{longtable}
+
+\noindent\textbf{Conclusión del registro.} Los seis defectos fueron corregidos y
+re-probados con resultado aprobado. No quedan defectos abiertos de severidad
+alta o media al cierre de la iteración.
+
+% ---------------------------------------------------------------------
+\section{Controles de calidad por etapa del ciclo}
+% ---------------------------------------------------------------------
+\begin{longtable}{@{}p{2.5cm}p{4.4cm}p{4.1cm}p{2.3cm}@{}}
+\caption{Controles de calidad aplicados en cada etapa}\label{tab:etapas}\\
+\toprule
+\textbf{Etapa} & \textbf{Control aplicado} & \textbf{Evidencia / herramienta} & \textbf{Responsable} \\
+\midrule
+\endfirsthead
+\toprule
+\textbf{Etapa} & \textbf{Control aplicado} & \textbf{Evidencia / herramienta} & \textbf{Responsable} \\
+\midrule
+\endhead
+\bottomrule
+\endfoot
+
+Requisitos & Revisión de la consigna, criterios de aceptación, atributos de calidad, casos de uso y diseño de casos de prueba. & Este documento y la matriz de trazabilidad. & Equipo \\
+Diseño & Revisión del modelo de datos, roles de Identity, arquitectura MVC y diseño responsive. & Diagramas de casos de uso, diagrama del modelo y revisión entre pares. & Equipo \\
+Construcción & Revisión de código, DataAnnotations, compilación sin advertencias y pruebas unitarias. & \texttt{dotnet build} con 0 errores y 0 advertencias. & Desarrollo \\
+Pruebas & Casos funcionales, integración, autorización, regresión, usabilidad y rendimiento. & \texttt{dotnet test}: 17/17 y cobertura 62{,}1\,\%. & QA \\
+Despliegue & Verificación de migraciones, semilla, cadena de conexión y prueba de humo. & \texttt{dotnet ef database update} y arranque de la aplicación. & Desarrollo \\
+Mantenimiento & Suite de regresión, registro de defectos y actualización controlada de dependencias. & \texttt{dotnet test} en cada cambio y este registro. & Equipo \\
+
+\end{longtable}
+
+% ---------------------------------------------------------------------
+\section{Matriz de trazabilidad}
+% ---------------------------------------------------------------------
+\begin{longtable}{@{}p{5.6cm}p{2.2cm}p{3.4cm}p{3.4cm}@{}}
+\caption{Trazabilidad entre requisitos, casos de uso y pruebas}\label{tab:trazabilidad}\\
+\toprule
+\textbf{Requisito} & \textbf{CU} & \textbf{Caso de prueba} & \textbf{Prueba N.º} \\
+\midrule
+\endhead
+\bottomrule
+\endfoot
+Catálogo público de productos & 01 & CP-01 & 4 \\
+Búsqueda por nombre & 02 & CP-02 & 5 \\
+Filtro por categoría & 01 & CP-03 & 6 \\
+Detalle con IVA del 3\,\% & 03 & CP-04 & 1, 2 y 7 \\
+Manejo de recurso inexistente & 03 & CP-05 & 8 \\
+Protección de rutas & 06 & CP-06, CP-12 & 9 y 11 \\
+Inicio de sesión & 05 & CP-07 & 10 \\
+Alta de productos & 10 & CP-08, CP-09 & 3, 12 y 13 \\
+Reglas de categoría & 08, 09 & CP-10, CP-11 & 14 y 15 \\
+Registro de clientes & 04 & Pendiente & Pendiente \\
+Cierre de sesión & 06 & Pendiente & Pendiente \\
+Edición de registros & 08, 10 & Pendiente & Pendiente \\
+Eliminación de productos & 11 & Pendiente & Pendiente \\
+Consulta del panel & 07 & CP-07 (parcial) & 10 (parcial) \\
+\end{longtable}
+
+% ---------------------------------------------------------------------
+\section{Conclusiones}
+% ---------------------------------------------------------------------
+\begin{enumerate}[label=\arabic*.]
+  \item El sistema cumple los cinco puntos de la consigna: atributos y métricas
+        definidos, doce diagramas de casos de uso, doce casos de prueba ejecutados, diecisiete
+        ejecuciones automatizadas aprobadas, defectos registrados con su
+        corrección y re-prueba, y controles de calidad asociados a cada etapa.
+  \item La compilación finaliza con \textbf{0 errores y 0 advertencias}, y la
+        suite automatizada se ejecuta con \textbf{17/17 pruebas correctas}.
+  \item La cobertura de líneas alcanza el \textbf{62{,}1\,\%}, por encima de la
+        meta del 60\,\% definida para el proyecto.
+  \item La separación entre la base real y la base de prueba permite repetir la
+        suite sin riesgo para los datos de la aplicación.
+  \item Como mejora futura se propone ampliar la cobertura de los controladores
+        de edición y eliminación, probar el registro y el cierre de sesión, y agregar
+        pruebas de rendimiento sostenido.
+\end{enumerate}
+
+% ---------------------------------------------------------------------
+\section{Referencias}
+\begin{list}{}{\setlength{\leftmargin}{1.27cm}\setlength{\itemindent}{-1.27cm}}
+  \item International Organization for Standardization. (2011). \textit{Systems and software engineering --- Systems and software Quality Requirements and Evaluation (SQuaRE) --- System and software quality models} (ISO/IEC 25010:2011).
+  \item Object Management Group. (2017). \textit{OMG Unified Modeling Language} (Versión 2.5.1). \url{https://www.omg.org/spec/UML/2.5.1}
+\end{list}
+
+% ---------------------------------------------------------------------
+\newpage
+\appendix
+\section{Anexo: evidencia de ejecución}
+% ---------------------------------------------------------------------
+Reproducción de la salida resumida de \texttt{dotnet test}:
+
+\begin{lstlisting}
+Serie de pruebas para CafeteriaMVC.Tests.dll (net8.0)
+Correctas! - Con error: 0, Superado: 17, Omitido: 0, Total: 17
+Duracion: 9,76 s
+
+CafeteriaMVC.Tests.MonedaTests.ProductoVacio_GeneraErroresDeValidacionEnEspanol
+CafeteriaMVC.Tests.MonedaTests.FormateaElPrecioEnBolivianos
+CafeteriaMVC.Tests.MonedaTests.CalculaSubtotalEIvaDelTresPorCiento (x3)
+CafeteriaMVC.Tests.IntegrationTests.Catalogo_MuestraLosProductosSembrados
+CafeteriaMVC.Tests.IntegrationTests.BusquedaPorNombre_DevuelveSoloMatcha
+CafeteriaMVC.Tests.IntegrationTests.FiltroPorCategoria_DevuelveCuatroBebidasFrias
+CafeteriaMVC.Tests.IntegrationTests.DetalleProducto_MuestraPrecioConIva
+CafeteriaMVC.Tests.IntegrationTests.DetalleProductoInexistente_Devuelve404
+CafeteriaMVC.Tests.IntegrationTests.Productos_SinSesion_RedirigeAlLogin
+CafeteriaMVC.Tests.IntegrationTests.LoginAdmin_PermiteAccederAlPanel
+CafeteriaMVC.Tests.IntegrationTests.ClienteAutenticado_NoPuedeAccederAlPanelAdmin
+CafeteriaMVC.Tests.IntegrationTests.CrearProducto_ConDatosValidos_LoGuarda
+CafeteriaMVC.Tests.IntegrationTests.CrearProducto_Vacio_MuestraValidacionesEnEspanol
+CafeteriaMVC.Tests.IntegrationTests.CategoriaDuplicada_SeRechaza
+CafeteriaMVC.Tests.IntegrationTests.EliminarCategoriaConProductos_SeBloquea
+\end{lstlisting}
+
+\section*{Archivos de evidencia}
+\begin{itemize}[nosep]
+  \item \texttt{docs/calidad/evidencias/dotnet-test.txt}: salida completa de la ejecución.
+  \item \texttt{docs/calidad/evidencias/resultados.trx}: resultados en formato TRX.
+  \item \texttt{docs/calidad/evidencias/coverage.cobertura.xml}: reporte de cobertura.
+  \item \texttt{CafeteriaMVC.Tests/}: código fuente de las pruebas automatizadas.
+\end{itemize}
+
+\end{document}

@@ -157,6 +157,9 @@ coverage*.json
 coverage*.xml
 coverage*.info
 
+# La evidencia de cobertura del plan de calidad sí se versiona
+!docs/calidad/evidencias/coverage*.xml
+
 # Visual Studio code coverage results
 *.coverage
 *.coveragexml

@@ -6,6 +6,15 @@
     <ImplicitUsings>enable</ImplicitUsings>
   </PropertyGroup>
 
+  <!-- El proyecto de pruebas vive en una subcarpeta del repositorio y no forma
+       parte del compilado de la aplicación web. -->
+  <ItemGroup>
+    <Compile Remove="CafeteriaMVC.Tests\**" />
+    <Content Remove="CafeteriaMVC.Tests\**" />
+    <EmbeddedResource Remove="CafeteriaMVC.Tests\**" />
+    <None Remove="CafeteriaMVC.Tests\**" />
+  </ItemGroup>
+
   <ItemGroup>
     <PackageReference Include="Microsoft.AspNetCore.Identity.EntityFrameworkCore" Version="8.0.34" />
     <PackageReference Include="Microsoft.EntityFrameworkCore.Design" Version="8.0.34">

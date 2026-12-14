@@ -29,6 +29,8 @@ El sistema resuelve dos necesidades:
 - [Detalle de los controladores](#detalle-de-los-controladores)
 - [Capa de presentación](#capa-de-presentación)
 - [Configuración](#configuración)
+- [Pruebas automatizadas](#pruebas-automatizadas)
+- [Plan de calidad](#plan-de-calidad)
 - [Comandos útiles](#comandos-útiles)
 - [Solución de problemas](#solución-de-problemas)
 - [Alcance y limitaciones](#alcance-y-limitaciones)
@@ -92,6 +94,7 @@ El sistema resuelve dos necesidades:
 | Proveedor EF | `Microsoft.EntityFrameworkCore.SqlServer` |
 | Herramientas | `dotnet-ef` 8.0.34 (herramienta local) |
 | Frontend | Bootstrap 5, Bootstrap Icons, jQuery, jQuery Validation |
+| Pruebas | xUnit 2.5.3, `Microsoft.AspNetCore.Mvc.Testing` 8.0.34, coverlet.collector 6.0.0 |
 | Lenguaje | C# 12 (nullable e *implicit usings* habilitados) |
 | Zona horaria/cultura | `es-BO` |
 
@@ -109,7 +112,7 @@ Dependencias declaradas en `CafeteriaMVC.csproj`:
 ## Requisitos previos
 
 - [.NET SDK 8.0](https://dotnet.microsoft.com/download/dotnet/8.0) o superior (el proyecto apunta a `net8.0`).
-- **SQL Server LocalDB** (incluido con Visual Studio) o una instancia de SQL Server accesible.
+- **SQL Server LocalDB** (incluido con Visual Studio) o una instancia de SQL Server accesible. LocalDB también es necesario para las pruebas de integración.
 - Visual Studio 2022 (recomendado), VS Code o JetBrains Rider.
 - Git.
 
@@ -140,6 +143,9 @@ dotnet ef database update
 
 # 5. Ejecutar
 dotnet run
+
+# 6. Ejecutar las pruebas automatizadas (opcional)
+dotnet test CafeteriaMVC.sln
 ```
 
 La aplicación queda disponible en:
@@ -172,7 +178,7 @@ Los usuarios registrados desde la interfaz se crean con rol **Cliente**, que sol
 ## Estructura del proyecto
 
 ```
-CafeteriaMVC/
+ProyectoPrograIV/
 ├── .config/
 │   └── dotnet-tools.json          # Herramienta local dotnet-ef 8.0.34
 ├── Controllers/
@@ -216,9 +222,21 @@ CafeteriaMVC/
 │   ├── images/productos/*.svg     # 9 ilustraciones SVG
 │   ├── lib/                       # Bootstrap, Bootstrap Icons, jQuery, validation
 │   └── favicon.ico
+├── CafeteriaMVC.Tests/            # Suite de pruebas (xUnit)
+│   ├── CafeteriaMVC.Tests.csproj
+│   ├── CafeteriaWebApplicationFactory.cs   # LocalDB aislada por ejecución
+│   ├── IntegrationTests.cs        # 12 pruebas de integración
+│   └── MonedaTests.cs             # 5 pruebas unitarias
+├── docs/
+│   └── calidad/
+│       ├── LEEME.md               # Guía del plan de calidad
+│       ├── PlanCalidad.tex        # Documento fuente LaTeX
+│       ├── evidencias/            # Salida de dotnet test, TRX y cobertura
+│       └── imagenes/              # Capturas de la app y diagramas CU-00 a CU-11
 ├── appsettings.json
 ├── appsettings.Development.json
 ├── CafeteriaMVC.csproj
+├── CafeteriaMVC.sln               # Solución con la app y las pruebas
 ├── Program.cs
 └── README.md
 ```
@@ -722,6 +740,80 @@ CreateBuilder → ConnectionString → AddDbContext
 
 ---
 
+## Pruebas automatizadas
+
+El repositorio incluye la solución `CafeteriaMVC.sln` con dos proyectos: la aplicación web y `CafeteriaMVC.Tests`.
+
+### Composición de la suite
+
+La suite suma **17 pruebas** —todas correctas en la última ejecución—:
+
+| Archivo | Tipo | Casos |
+|---|---|---|
+| `CafeteriaMVC.Tests/IntegrationTests.cs` | Integración con `WebApplicationFactory<Program>` | 12 |
+| `CafeteriaMVC.Tests/MonedaTests.cs` | Unitarias (xUnit) | 5 |
+
+**Pruebas de integración** (levantan la aplicación en memoria contra LocalDB):
+
+- Catálogo con los 8 productos sembrados.
+- Búsqueda `?busqueda=matcha` → solo *Iced Matcha*.
+- Filtro `?categoriaId=` → 4 bebidas frías.
+- Detalle con subtotal e IVA 3 %.
+- Producto inexistente → `404`.
+- Ruta `Admin` sin sesión → redirección al login.
+- Login del administrador → acceso al panel.
+- Cliente autenticado → `/Account/AccesoDenegado`.
+- Alta de producto válida → persiste en la base de datos.
+- Alta vacía → mensajes de validación en español.
+- Categoría duplicada → rechazada.
+- Borrado de categoría con productos → bloqueado.
+
+**Pruebas unitarias**: cálculo de subtotal/IVA para tres precios, formato `Bs` y validaciones de `Producto`.
+
+### Aislamiento de la base de datos
+
+`CafeteriaWebApplicationFactory` reemplaza el `ApplicationDbContext` por uno apuntando a una base LocalDB única por ejecución (`CafeteriaAuroraDb_Test_{guid}`), usa el entorno `Development` y elimina la base al liberar la fábrica. Requiere **SQL Server LocalDB** instalado.
+
+### Ejecución
+
+```bash
+# Todas las pruebas
+dotnet test CafeteriaMVC.sln
+
+# Con reporte de cobertura (coverlet)
+dotnet test CafeteriaMVC.sln --collect:"XPlat Code Coverage"
+```
+
+Resultado esperado: **17 pruebas correctas, 0 errores**. La cobertura de líneas del ensamblado `CafeteriaMVC` es **62,1 %** (1.131 de 1.821 líneas), por encima de la meta del 60 %.
+
+Las evidencias quedan versionadas en:
+
+| Archivo | Contenido |
+|---|---|
+| `docs/calidad/evidencias/dotnet-test.txt` | Salida completa de `dotnet test` |
+| `docs/calidad/evidencias/resultados.trx` | Resultados en formato TRX |
+| `docs/calidad/evidencias/coverage.cobertura.xml` | Reporte de cobertura (Cobertura) |
+
+---
+
+## Plan de calidad
+
+La carpeta `docs/calidad` reúne el plan de calidad del proyecto:
+
+- `PlanCalidad.tex`: documento fuente (atributos ISO/IEC 25010, casos de uso, diseño y ejecución de casos de prueba, cobertura, registro de defectos, controles por etapa, matriz de trazabilidad y conclusiones).
+- `LEEME.md`: instrucciones para compilar el documento y ejecutar las pruebas.
+- `imagenes/`: capturas de la aplicación y diagramas de casos de uso (CU-00 a CU-11).
+- `evidencias/`: resultados de la suite y cobertura.
+
+Para generar el PDF (requiere una distribución LaTeX con `latexmk`):
+
+```bash
+cd docs/calidad
+latexmk -pdf -interaction=nonstopmode PlanCalidad.tex
+```
+
+---
+
 ## Comandos útiles
 
 ```bash
@@ -733,6 +825,12 @@ dotnet build
 
 # Ejecutar
 dotnet run
+
+# Ejecutar la suite de pruebas
+dotnet test CafeteriaMVC.sln
+
+# Pruebas con reporte de cobertura
+dotnet test CafeteriaMVC.sln --collect:"XPlat Code Coverage"
 
 # Aplicar migraciones
 dotnet ef database update
@@ -774,6 +872,7 @@ Add-Migration NombreDeLaMigracion
 | Las imágenes no cargan | URL inválida en `ImagenUrl`. | El JS muestra el placeholder; corregir la URL desde el panel. |
 | Error al compilar por archivo bloqueado | La app está en ejecución. | Detener la app (`Ctrl+C`) y volver a compilar. |
 | Se aplican migraciones en cada arranque | `SeedData` llama a `MigrateAsync()`. | Comportamiento esperado en este proyecto. |
+| Las pruebas de integración fallan al conectar | LocalDB no está iniciado. | `sqllocaldb start MSSQLLocalDB` y volver a ejecutar `dotnet test`. |
 
 ---
 
@@ -786,7 +885,7 @@ Este proyecto es un **catálogo + panel de administración**. No incluye:
 - Paginación del catálogo (adecuado para el volumen actual).
 - Recuperación de contraseña, confirmación de email ni doble factor (Identity está configurado para no exigirlos).
 - Gestión de usuarios desde la interfaz (los usuarios se crean por registro o por *seed*).
-- Pruebas automatizadas: `Program` expone `public partial class Program { }` para pruebas de integración con `WebApplicationFactory`, pero aún no existe un proyecto de tests.
+- Cobertura de pruebas completa: los tests cubren los flujos principales (catálogo, autenticación, CRUD y moneda), pero no todos los casos borde ni la interfaz en navegador.
 - API REST / endpoints JSON.
 - Registro de auditoría de cambios.
 
@@ -794,7 +893,7 @@ Este proyecto es un **catálogo + panel de administración**. No incluye:
 
 ## Mejoras futuras
 
-1. Añadir un proyecto `CafeteriaMVC.Tests` (xUnit + `WebApplicationFactory` + EF InMemory/SQLite).
+1. Ampliar la cobertura de pruebas a los flujos de cuenta y a los casos borde del CRUD.
 2. Implementar paginación y ordenamiento configurable en el catálogo.
 3. Subida de imágenes con `IFormFile` y almacenamiento en `wwwroot/uploads`.
 4. Mover la cadena de conexión a *User Secrets* y variables de entorno.

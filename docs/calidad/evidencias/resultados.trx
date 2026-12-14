@@ -1,0 +1,865 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<TestRun id="3875013d-6d3d-4e3f-b68f-1233bcbc9beb" name="PC@FERNANDOPEÑAROD 2026-12-11 15:02:38" runUser="FERNANDOPEÑAROD\PC" xmlns="http://microsoft.com/schemas/VisualStudio/TeamTest/2010">
+  <Times creation="2026-12-11T15:02:38.9029976-04:00" queuing="2026-12-11T15:02:38.9029978-04:00" start="2026-12-11T15:02:35.2399578-04:00" finish="2026-12-11T15:02:45.0062789-04:00" />
+  <TestSettings name="default" id="ba03f7bb-03f5-4365-8911-78447cb23f74">
+    <Deployment runDeploymentRoot="PC_FERNANDOPEÑAROD_2026-12-11_15_02_38" />
+  </TestSettings>
+  <Results>
+    <UnitTestResult executionId="b49f2b6f-5dd7-4200-8afd-2fed4eb2a85d" testId="f45a0dc8-32c6-0259-ea2c-e1b3ceb5b627" testName="CafeteriaMVC.Tests.MonedaTests.FormateaElPrecioEnBolivianos" computerName="FERNANDOPEÑAROD" duration="00:00:00.0010673" startTime="2026-12-11T15:02:37.6131297-04:00" endTime="2026-12-11T15:02:37.6131297-04:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="b49f2b6f-5dd7-4200-8afd-2fed4eb2a85d" />
+    <UnitTestResult executionId="6f79a1db-38d8-4f89-8b93-2b5497ec58b8" testId="882ed8aa-088d-46b2-db20-0e566fb866cf" testName="CafeteriaMVC.Tests.IntegrationTests.BusquedaPorNombre_DevuelveSoloMatcha" computerName="FERNANDOPEÑAROD" duration="00:00:04.5428966" startTime="2026-12-11T15:02:42.1410735-04:00" endTime="2026-12-11T15:02:42.1410736-04:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="6f79a1db-38d8-4f89-8b93-2b5497ec58b8" />
+    <UnitTestResult executionId="1b411692-75fc-4e32-aa2a-501fb9e72b2e" testId="a3f9be1f-f1be-ca45-c129-1078cd250c00" testName="CafeteriaMVC.Tests.IntegrationTests.LoginAdmin_PermiteAccederAlPanel" computerName="FERNANDOPEÑAROD" duration="00:00:00.0756454" startTime="2026-12-11T15:02:42.4734369-04:00" endTime="2026-12-11T15:02:42.4734371-04:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="1b411692-75fc-4e32-aa2a-501fb9e72b2e" />
+    <UnitTestResult executionId="88e751e9-652b-4bb0-928f-16564845f80f" testId="ebc5ba5a-0650-ec26-0f02-fe080fd587e2" testName="CafeteriaMVC.Tests.IntegrationTests.Productos_SinSesion_RedirigeAlLogin" computerName="FERNANDOPEÑAROD" duration="00:00:00.0023262" startTime="2026-12-11T15:02:42.3976592-04:00" endTime="2026-12-11T15:02:42.3976593-04:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="88e751e9-652b-4bb0-928f-16564845f80f" />
+    <UnitTestResult executionId="1b724cc8-b7a3-4308-bda3-3e71d27dae85" testId="c0a8bf0c-b820-682b-ac8a-d68498580792" testName="CafeteriaMVC.Tests.MonedaTests.CalculaSubtotalEIvaDelTresPorCiento(precioConIva: 15, subtotalEsperado: 14,56, ivaEsperado: 0,44)" computerName="FERNANDOPEÑAROD" duration="00:00:00.0000048" startTime="2026-12-11T15:02:37.6140738-04:00" endTime="2026-12-11T15:02:37.6140739-04:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="1b724cc8-b7a3-4308-bda3-3e71d27dae85" />
+    <UnitTestResult executionId="a93dee17-c84b-4172-ac7d-32a1c5781623" testId="b9f10695-4d0f-234f-0acf-da1a08213857" testName="CafeteriaMVC.Tests.MonedaTests.ProductoVacio_GeneraErroresDeValidacionEnEspanol" computerName="FERNANDOPEÑAROD" duration="00:00:00.0078960" startTime="2026-12-11T15:02:37.6071583-04:00" endTime="2026-12-11T15:02:37.6071770-04:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="a93dee17-c84b-4172-ac7d-32a1c5781623" />
+    <UnitTestResult executionId="2658ce61-9526-436f-ae2f-b316136cda1e" testId="5e82376b-1d66-c03f-dd53-38b75080b87a" testName="CafeteriaMVC.Tests.IntegrationTests.FiltroPorCategoria_DevuelveCuatroBebidasFrias" computerName="FERNANDOPEÑAROD" duration="00:00:00.0236511" startTime="2026-12-11T15:02:42.8691406-04:00" endTime="2026-12-11T15:02:42.8691408-04:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="2658ce61-9526-436f-ae2f-b316136cda1e" />
+    <UnitTestResult executionId="0022c3b7-7b36-43b2-b569-4c8384df6e3c" testId="b2a8aaf6-843d-23c1-8c52-b65ec98bf78f" testName="CafeteriaMVC.Tests.MonedaTests.CalculaSubtotalEIvaDelTresPorCiento(precioConIva: 100, subtotalEsperado: 97,09, ivaEsperado: 2,91)" computerName="FERNANDOPEÑAROD" duration="00:00:00.0016329" startTime="2026-12-11T15:02:37.6136763-04:00" endTime="2026-12-11T15:02:37.6136763-04:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="0022c3b7-7b36-43b2-b569-4c8384df6e3c" />
+    <UnitTestResult executionId="b677c3bb-3a90-48fc-8b55-e9266dee5cab" testId="db72a457-40cf-c522-33da-8cd7f14fbce5" testName="CafeteriaMVC.Tests.IntegrationTests.CrearProducto_ConDatosValidos_LoGuarda" computerName="FERNANDOPEÑAROD" duration="00:00:00.0749565" startTime="2026-12-11T15:02:42.8453649-04:00" endTime="2026-12-11T15:02:42.8453649-04:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="b677c3bb-3a90-48fc-8b55-e9266dee5cab" />
+    <UnitTestResult executionId="dda740e7-5dcf-43fe-a964-ba64ddf1efd5" testId="96fba17e-4842-b913-bac0-6a3441aedce0" testName="CafeteriaMVC.Tests.IntegrationTests.EliminarCategoriaConProductos_SeBloquea" computerName="FERNANDOPEÑAROD" duration="00:00:00.1064156" startTime="2026-12-11T15:02:42.5799514-04:00" endTime="2026-12-11T15:02:42.5799515-04:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="dda740e7-5dcf-43fe-a964-ba64ddf1efd5" />
+    <UnitTestResult executionId="d1549c44-1912-41df-94cb-444492cd1ca6" testId="f002decb-da08-5e75-0ddf-f0a20fbf1ade" testName="CafeteriaMVC.Tests.MonedaTests.CalculaSubtotalEIvaDelTresPorCiento(precioConIva: 12, subtotalEsperado: 11,65, ivaEsperado: 0,35)" computerName="FERNANDOPEÑAROD" duration="00:00:00.0001834" startTime="2026-12-11T15:02:37.6138855-04:00" endTime="2026-12-11T15:02:37.6138856-04:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="d1549c44-1912-41df-94cb-444492cd1ca6" />
+    <UnitTestResult executionId="3858c808-fe83-4b68-9a1e-91638b4148b1" testId="297e9930-5c98-295f-e2cf-0c0adf933270" testName="CafeteriaMVC.Tests.IntegrationTests.DetalleProducto_MuestraPrecioConIva" computerName="FERNANDOPEÑAROD" duration="00:00:00.0553933" startTime="2026-12-11T15:02:42.3833176-04:00" endTime="2026-12-11T15:02:42.3833177-04:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="3858c808-fe83-4b68-9a1e-91638b4148b1" />
+    <UnitTestResult executionId="713e62a1-e286-4a68-b493-047c2b5f6f5c" testId="1a9ba017-93ac-daff-4fab-199929fb6e28" testName="CafeteriaMVC.Tests.IntegrationTests.Catalogo_MuestraLosProductosSembrados" computerName="FERNANDOPEÑAROD" duration="00:00:00.0117707" startTime="2026-12-11T15:02:42.3952828-04:00" endTime="2026-12-11T15:02:42.3952830-04:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="713e62a1-e286-4a68-b493-047c2b5f6f5c" />
+    <UnitTestResult executionId="c2f7f8e9-65fe-4988-b0c2-5090533cfa26" testId="2c5ce469-8d69-b620-0bab-c13dcb527622" testName="CafeteriaMVC.Tests.IntegrationTests.DetalleProductoInexistente_Devuelve404" computerName="FERNANDOPEÑAROD" duration="00:00:00.0022609" startTime="2026-12-11T15:02:42.7703019-04:00" endTime="2026-12-11T15:02:42.7703020-04:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="c2f7f8e9-65fe-4988-b0c2-5090533cfa26" />
+    <UnitTestResult executionId="aea3cefc-1a09-4b3b-8cdd-e60cd21346b3" testId="3ccfc02c-5e0b-7570-b0d9-2147bd5a3c26" testName="CafeteriaMVC.Tests.IntegrationTests.CrearProducto_Vacio_MuestraValidacionesEnEspanol" computerName="FERNANDOPEÑAROD" duration="00:00:00.0886081" startTime="2026-12-11T15:02:42.7679560-04:00" endTime="2026-12-11T15:02:42.7679561-04:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="aea3cefc-1a09-4b3b-8cdd-e60cd21346b3" />
+    <UnitTestResult executionId="ee485568-59c0-4d42-bbde-b78e55f12b63" testId="826f96f5-9984-4edd-2322-4487d654d2e7" testName="CafeteriaMVC.Tests.IntegrationTests.ClienteAutenticado_NoPuedeAccederAlPanelAdmin" computerName="FERNANDOPEÑAROD" duration="00:00:00.0991870" startTime="2026-12-11T15:02:42.6792541-04:00" endTime="2026-12-11T15:02:42.6792542-04:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="ee485568-59c0-4d42-bbde-b78e55f12b63" />
+    <UnitTestResult executionId="82a5141d-a75b-41e1-9060-43a9f1493a3b" testId="3c2316bf-dc9c-3b3a-b90b-d85afbea83d5" testName="CafeteriaMVC.Tests.IntegrationTests.CategoriaDuplicada_SeRechaza" computerName="FERNANDOPEÑAROD" duration="00:00:00.1856167" startTime="2026-12-11T15:02:42.3278584-04:00" endTime="2026-12-11T15:02:42.3278585-04:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="82a5141d-a75b-41e1-9060-43a9f1493a3b" />
+  </Results>
+  <TestDefinitions>
+    <UnitTest name="CafeteriaMVC.Tests.IntegrationTests.CrearProducto_Vacio_MuestraValidacionesEnEspanol" storage="c:\users\pc\documents\programacion 4\actividad3\cafeteriamvc.tests\bin\debug\net8.0\cafeteriamvc.tests.dll" id="3ccfc02c-5e0b-7570-b0d9-2147bd5a3c26">
+      <Execution id="aea3cefc-1a09-4b3b-8cdd-e60cd21346b3" />
+      <TestMethod codeBase="C:\Users\PC\Documents\Programacion 4\Actividad3\CafeteriaMVC.Tests\bin\Debug\net8.0\CafeteriaMVC.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner2/netcoreapp" className="CafeteriaMVC.Tests.IntegrationTests" name="CrearProducto_Vacio_MuestraValidacionesEnEspanol" />
+    </UnitTest>
+    <UnitTest name="CafeteriaMVC.Tests.IntegrationTests.ClienteAutenticado_NoPuedeAccederAlPanelAdmin" storage="c:\users\pc\documents\programacion 4\actividad3\cafeteriamvc.tests\bin\debug\net8.0\cafeteriamvc.tests.dll" id="826f96f5-9984-4edd-2322-4487d654d2e7">
+      <Execution id="ee485568-59c0-4d42-bbde-b78e55f12b63" />
+      <TestMethod codeBase="C:\Users\PC\Documents\Programacion 4\Actividad3\CafeteriaMVC.Tests\bin\Debug\net8.0\CafeteriaMVC.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner2/netcoreapp" className="CafeteriaMVC.Tests.IntegrationTests" name="ClienteAutenticado_NoPuedeAccederAlPanelAdmin" />
+    </UnitTest>
+    <UnitTest name="CafeteriaMVC.Tests.IntegrationTests.BusquedaPorNombre_DevuelveSoloMatcha" storage="c:\users\pc\documents\programacion 4\actividad3\cafeteriamvc.tests\bin\debug\net8.0\cafeteriamvc.tests.dll" id="882ed8aa-088d-46b2-db20-0e566fb866cf">
+      <Execution id="6f79a1db-38d8-4f89-8b93-2b5497ec58b8" />
+      <TestMethod codeBase="C:\Users\PC\Documents\Programacion 4\Actividad3\CafeteriaMVC.Tests\bin\Debug\net8.0\CafeteriaMVC.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner2/netcoreapp" className="CafeteriaMVC.Tests.IntegrationTests" name="BusquedaPorNombre_DevuelveSoloMatcha" />
+    </UnitTest>
+    <UnitTest name="CafeteriaMVC.Tests.MonedaTests.CalculaSubtotalEIvaDelTresPorCiento(precioConIva: 12, subtotalEsperado: 11,65, ivaEsperado: 0,35)" storage="c:\users\pc\documents\programacion 4\actividad3\cafeteriamvc.tests\bin\debug\net8.0\cafeteriamvc.tests.dll" id="f002decb-da08-5e75-0ddf-f0a20fbf1ade">
+      <Execution id="d1549c44-1912-41df-94cb-444492cd1ca6" />
+      <TestMethod codeBase="C:\Users\PC\Documents\Programacion 4\Actividad3\CafeteriaMVC.Tests\bin\Debug\net8.0\CafeteriaMVC.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner2/netcoreapp" className="CafeteriaMVC.Tests.MonedaTests" name="CalculaSubtotalEIvaDelTresPorCiento" />
+    </UnitTest>
+    <UnitTest name="CafeteriaMVC.Tests.IntegrationTests.Productos_SinSesion_RedirigeAlLogin" storage="c:\users\pc\documents\programacion 4\actividad3\cafeteriamvc.tests\bin\debug\net8.0\cafeteriamvc.tests.dll" id="ebc5ba5a-0650-ec26-0f02-fe080fd587e2">
+      <Execution id="88e751e9-652b-4bb0-928f-16564845f80f" />
+      <TestMethod codeBase="C:\Users\PC\Documents\Programacion 4\Actividad3\CafeteriaMVC.Tests\bin\Debug\net8.0\CafeteriaMVC.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner2/netcoreapp" className="CafeteriaMVC.Tests.IntegrationTests" name="Productos_SinSesion_RedirigeAlLogin" />
+    </UnitTest>
+    <UnitTest name="CafeteriaMVC.Tests.IntegrationTests.Catalogo_MuestraLosProductosSembrados" storage="c:\users\pc\documents\programacion 4\actividad3\cafeteriamvc.tests\bin\debug\net8.0\cafeteriamvc.tests.dll" id="1a9ba017-93ac-daff-4fab-199929fb6e28">
+      <Execution id="713e62a1-e286-4a68-b493-047c2b5f6f5c" />
+      <TestMethod codeBase="C:\Users\PC\Documents\Programacion 4\Actividad3\CafeteriaMVC.Tests\bin\Debug\net8.0\CafeteriaMVC.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner2/netcoreapp" className="CafeteriaMVC.Tests.IntegrationTests" name="Catalogo_MuestraLosProductosSembrados" />
+    </UnitTest>
+    <UnitTest name="CafeteriaMVC.Tests.IntegrationTests.EliminarCategoriaConProductos_SeBloquea" storage="c:\users\pc\documents\programacion 4\actividad3\cafeteriamvc.tests\bin\debug\net8.0\cafeteriamvc.tests.dll" id="96fba17e-4842-b913-bac0-6a3441aedce0">
+      <Execution id="dda740e7-5dcf-43fe-a964-ba64ddf1efd5" />
+      <TestMethod codeBase="C:\Users\PC\Documents\Programacion 4\Actividad3\CafeteriaMVC.Tests\bin\Debug\net8.0\CafeteriaMVC.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner2/netcoreapp" className="CafeteriaMVC.Tests.IntegrationTests" name="EliminarCategoriaConProductos_SeBloquea" />
+    </UnitTest>
+    <UnitTest name="CafeteriaMVC.Tests.IntegrationTests.DetalleProducto_MuestraPrecioConIva" storage="c:\users\pc\documents\programacion 4\actividad3\cafeteriamvc.tests\bin\debug\net8.0\cafeteriamvc.tests.dll" id="297e9930-5c98-295f-e2cf-0c0adf933270">
+      <Execution id="3858c808-fe83-4b68-9a1e-91638b4148b1" />
+      <TestMethod codeBase="C:\Users\PC\Documents\Programacion 4\Actividad3\CafeteriaMVC.Tests\bin\Debug\net8.0\CafeteriaMVC.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner2/netcoreapp" className="CafeteriaMVC.Tests.IntegrationTests" name="DetalleProducto_MuestraPrecioConIva" />
+    </UnitTest>
+    <UnitTest name="CafeteriaMVC.Tests.MonedaTests.ProductoVacio_GeneraErroresDeValidacionEnEspanol" storage="c:\users\pc\documents\programacion 4\actividad3\cafeteriamvc.tests\bin\debug\net8.0\cafeteriamvc.tests.dll" id="b9f10695-4d0f-234f-0acf-da1a08213857">
+      <Execution id="a93dee17-c84b-4172-ac7d-32a1c5781623" />
+      <TestMethod codeBase="C:\Users\PC\Documents\Programacion 4\Actividad3\CafeteriaMVC.Tests\bin\Debug\net8.0\CafeteriaMVC.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner2/netcoreapp" className="CafeteriaMVC.Tests.MonedaTests" name="ProductoVacio_GeneraErroresDeValidacionEnEspanol" />
+    </UnitTest>
+    <UnitTest name="CafeteriaMVC.Tests.IntegrationTests.CrearProducto_ConDatosValidos_LoGuarda" storage="c:\users\pc\documents\programacion 4\actividad3\cafeteriamvc.tests\bin\debug\net8.0\cafeteriamvc.tests.dll" id="db72a457-40cf-c522-33da-8cd7f14fbce5">
+      <Execution id="b677c3bb-3a90-48fc-8b55-e9266dee5cab" />
+      <TestMethod codeBase="C:\Users\PC\Documents\Programacion 4\Actividad3\CafeteriaMVC.Tests\bin\Debug\net8.0\CafeteriaMVC.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner2/netcoreapp" className="CafeteriaMVC.Tests.IntegrationTests" name="CrearProducto_ConDatosValidos_LoGuarda" />
+    </UnitTest>
+    <UnitTest name="CafeteriaMVC.Tests.IntegrationTests.FiltroPorCategoria_DevuelveCuatroBebidasFrias" storage="c:\users\pc\documents\programacion 4\actividad3\cafeteriamvc.tests\bin\debug\net8.0\cafeteriamvc.tests.dll" id="5e82376b-1d66-c03f-dd53-38b75080b87a">
+      <Execution id="2658ce61-9526-436f-ae2f-b316136cda1e" />
+      <TestMethod codeBase="C:\Users\PC\Documents\Programacion 4\Actividad3\CafeteriaMVC.Tests\bin\Debug\net8.0\CafeteriaMVC.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner2/netcoreapp" className="CafeteriaMVC.Tests.IntegrationTests" name="FiltroPorCategoria_DevuelveCuatroBebidasFrias" />
+    </UnitTest>
+    <UnitTest name="CafeteriaMVC.Tests.MonedaTests.FormateaElPrecioEnBolivianos" storage="c:\users\pc\documents\programacion 4\actividad3\cafeteriamvc.tests\bin\debug\net8.0\cafeteriamvc.tests.dll" id="f45a0dc8-32c6-0259-ea2c-e1b3ceb5b627">
+      <Execution id="b49f2b6f-5dd7-4200-8afd-2fed4eb2a85d" />
+      <TestMethod codeBase="C:\Users\PC\Documents\Programacion 4\Actividad3\CafeteriaMVC.Tests\bin\Debug\net8.0\CafeteriaMVC.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner2/netcoreapp" className="CafeteriaMVC.Tests.MonedaTests" name="FormateaElPrecioEnBolivianos" />
+    </UnitTest>
+    <UnitTest name="CafeteriaMVC.Tests.MonedaTests.CalculaSubtotalEIvaDelTresPorCiento(precioConIva: 15, subtotalEsperado: 14,56, ivaEsperado: 0,44)" storage="c:\users\pc\documents\programacion 4\actividad3\cafeteriamvc.tests\bin\debug\net8.0\cafeteriamvc.tests.dll" id="c0a8bf0c-b820-682b-ac8a-d68498580792">
+      <Execution id="1b724cc8-b7a3-4308-bda3-3e71d27dae85" />
+      <TestMethod codeBase="C:\Users\PC\Documents\Programacion 4\Actividad3\CafeteriaMVC.Tests\bin\Debug\net8.0\CafeteriaMVC.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner2/netcoreapp" className="CafeteriaMVC.Tests.MonedaTests" name="CalculaSubtotalEIvaDelTresPorCiento" />
+    </UnitTest>
+    <UnitTest name="CafeteriaMVC.Tests.IntegrationTests.LoginAdmin_PermiteAccederAlPanel" storage="c:\users\pc\documents\programacion 4\actividad3\cafeteriamvc.tests\bin\debug\net8.0\cafeteriamvc.tests.dll" id="a3f9be1f-f1be-ca45-c129-1078cd250c00">
+      <Execution id="1b411692-75fc-4e32-aa2a-501fb9e72b2e" />
+      <TestMethod codeBase="C:\Users\PC\Documents\Programacion 4\Actividad3\CafeteriaMVC.Tests\bin\Debug\net8.0\CafeteriaMVC.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner2/netcoreapp" className="CafeteriaMVC.Tests.IntegrationTests" name="LoginAdmin_PermiteAccederAlPanel" />
+    </UnitTest>
+    <UnitTest name="CafeteriaMVC.Tests.IntegrationTests.DetalleProductoInexistente_Devuelve404" storage="c:\users\pc\documents\programacion 4\actividad3\cafeteriamvc.tests\bin\debug\net8.0\cafeteriamvc.tests.dll" id="2c5ce469-8d69-b620-0bab-c13dcb527622">
+      <Execution id="c2f7f8e9-65fe-4988-b0c2-5090533cfa26" />
+      <TestMethod codeBase="C:\Users\PC\Documents\Programacion 4\Actividad3\CafeteriaMVC.Tests\bin\Debug\net8.0\CafeteriaMVC.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner2/netcoreapp" className="CafeteriaMVC.Tests.IntegrationTests" name="DetalleProductoInexistente_Devuelve404" />
+    </UnitTest>
+    <UnitTest name="CafeteriaMVC.Tests.MonedaTests.CalculaSubtotalEIvaDelTresPorCiento(precioConIva: 100, subtotalEsperado: 97,09, ivaEsperado: 2,91)" storage="c:\users\pc\documents\programacion 4\actividad3\cafeteriamvc.tests\bin\debug\net8.0\cafeteriamvc.tests.dll" id="b2a8aaf6-843d-23c1-8c52-b65ec98bf78f">
+      <Execution id="0022c3b7-7b36-43b2-b569-4c8384df6e3c" />
+      <TestMethod codeBase="C:\Users\PC\Documents\Programacion 4\Actividad3\CafeteriaMVC.Tests\bin\Debug\net8.0\CafeteriaMVC.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner2/netcoreapp" className="CafeteriaMVC.Tests.MonedaTests" name="CalculaSubtotalEIvaDelTresPorCiento" />
+    </UnitTest>
+    <UnitTest name="CafeteriaMVC.Tests.IntegrationTests.CategoriaDuplicada_SeRechaza" storage="c:\users\pc\documents\programacion 4\actividad3\cafeteriamvc.tests\bin\debug\net8.0\cafeteriamvc.tests.dll" id="3c2316bf-dc9c-3b3a-b90b-d85afbea83d5">
+      <Execution id="82a5141d-a75b-41e1-9060-43a9f1493a3b" />
+      <TestMethod codeBase="C:\Users\PC\Documents\Programacion 4\Actividad3\CafeteriaMVC.Tests\bin\Debug\net8.0\CafeteriaMVC.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner2/netcoreapp" className="CafeteriaMVC.Tests.IntegrationTests" name="CategoriaDuplicada_SeRechaza" />
+    </UnitTest>
+  </TestDefinitions>
+  <TestEntries>
+    <TestEntry testId="f45a0dc8-32c6-0259-ea2c-e1b3ceb5b627" executionId="b49f2b6f-5dd7-4200-8afd-2fed4eb2a85d" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="882ed8aa-088d-46b2-db20-0e566fb866cf" executionId="6f79a1db-38d8-4f89-8b93-2b5497ec58b8" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="a3f9be1f-f1be-ca45-c129-1078cd250c00" executionId="1b411692-75fc-4e32-aa2a-501fb9e72b2e" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="ebc5ba5a-0650-ec26-0f02-fe080fd587e2" executionId="88e751e9-652b-4bb0-928f-16564845f80f" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="c0a8bf0c-b820-682b-ac8a-d68498580792" executionId="1b724cc8-b7a3-4308-bda3-3e71d27dae85" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="b9f10695-4d0f-234f-0acf-da1a08213857" executionId="a93dee17-c84b-4172-ac7d-32a1c5781623" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="5e82376b-1d66-c03f-dd53-38b75080b87a" executionId="2658ce61-9526-436f-ae2f-b316136cda1e" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="b2a8aaf6-843d-23c1-8c52-b65ec98bf78f" executionId="0022c3b7-7b36-43b2-b569-4c8384df6e3c" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="db72a457-40cf-c522-33da-8cd7f14fbce5" executionId="b677c3bb-3a90-48fc-8b55-e9266dee5cab" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="96fba17e-4842-b913-bac0-6a3441aedce0" executionId="dda740e7-5dcf-43fe-a964-ba64ddf1efd5" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="f002decb-da08-5e75-0ddf-f0a20fbf1ade" executionId="d1549c44-1912-41df-94cb-444492cd1ca6" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="297e9930-5c98-295f-e2cf-0c0adf933270" executionId="3858c808-fe83-4b68-9a1e-91638b4148b1" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="1a9ba017-93ac-daff-4fab-199929fb6e28" executionId="713e62a1-e286-4a68-b493-047c2b5f6f5c" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="2c5ce469-8d69-b620-0bab-c13dcb527622" executionId="c2f7f8e9-65fe-4988-b0c2-5090533cfa26" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="3ccfc02c-5e0b-7570-b0d9-2147bd5a3c26" executionId="aea3cefc-1a09-4b3b-8cdd-e60cd21346b3" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="826f96f5-9984-4edd-2322-4487d654d2e7" executionId="ee485568-59c0-4d42-bbde-b78e55f12b63" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="3c2316bf-dc9c-3b3a-b90b-d85afbea83d5" executionId="82a5141d-a75b-41e1-9060-43a9f1493a3b" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+  </TestEntries>
+  <TestLists>
+    <TestList name="Resultados sin formato de lista" id="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestList name="Todos los resultados cargados" id="19431567-8539-422a-85d7-44ee4e166bda" />
+  </TestLists>
+  <ResultSummary outcome="Completed">
+    <Counters total="17" executed="17" passed="17" failed="0" error="0" timeout="0" aborted="0" inconclusive="0" passedButRunAborted="0" notRunnable="0" notExecuted="0" disconnected="0" warning="0" completed="0" inProgress="0" pending="0" />
+    <Output>
+      <StdOut>[xUnit.net 00:00:00.00] xUnit.net VSTest Adapter v2.5.3.1+6b60a9e56a (64-bit .NET 8.0.34)&#xD;
+[xUnit.net 00:00:00.12]   Discovering: CafeteriaMVC.Tests&#xD;
+[xUnit.net 00:00:00.16]   Discovered:  CafeteriaMVC.Tests&#xD;
+[xUnit.net 00:00:00.16]   Starting:    CafeteriaMVC.Tests&#xD;
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]&#xD;
+      Executed DbCommand (94ms) [Parameters=[], CommandType='Text', CommandTimeout='60']&#xD;
+      CREATE DATABASE [CafeteriaAuroraDb_Test_1ef4057dbdbc465fa9eca5740da2c016];&#xD;
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]&#xD;
+      Executed DbCommand (29ms) [Parameters=[], CommandType='Text', CommandTimeout='60']&#xD;
+      IF SERVERPROPERTY('EngineEdition') &lt;&gt; 5&#xD;
+      BEGIN&#xD;
+          ALTER DATABASE [CafeteriaAuroraDb_Test_1ef4057dbdbc465fa9eca5740da2c016] SET READ_COMMITTED_SNAPSHOT ON;&#xD;
+      END;&#xD;
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]&#xD;
+      Executed DbCommand (3ms) [Parameters=[], CommandType='Text', CommandTimeout='30']&#xD;
+      SELECT 1&#xD;
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]&#xD;
+      Executed DbCommand (3ms) [Parameters=[], CommandType='Text', CommandTimeout='30']&#xD;
+      CREATE TABLE [__EFMigrationsHistory] (&#xD;
+          [MigrationId] nvarchar(150) NOT NULL,&#xD;
+          [ProductVersion] nvarchar(32) NOT NULL,&#xD;
+          CONSTRAINT [PK___EFMigrationsHistory] PRIMARY KEY ([MigrationId])&#xD;
+      );&#xD;
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]&#xD;
+      Executed DbCommand (0ms) [Parameters=[], CommandType='Text', CommandTimeout='30']&#xD;
+      SELECT 1&#xD;
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]&#xD;
+      Executed DbCommand (11ms) [Parameters=[], CommandType='Text', CommandTimeout='30']&#xD;
+      SELECT OBJECT_ID(N'[__EFMigrationsHistory]');&#xD;
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]&#xD;
+      Executed DbCommand (4ms) [Parameters=[], CommandType='Text', CommandTimeout='30']&#xD;
+      SELECT [MigrationId], [ProductVersion]&#xD;
+      FROM [__EFMigrationsHistory]&#xD;
+      ORDER BY [MigrationId];&#xD;
+info: Microsoft.EntityFrameworkCore.Migrations[20402]&#xD;
+      Applying migration '20261211164945_InitialCreate'.&#xD;
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]&#xD;
+      Executed DbCommand (1ms) [Parameters=[], CommandType='Text', CommandTimeout='30']&#xD;
+      CREATE TABLE [AspNetRoles] (&#xD;
+          [Id] nvarchar(450) NOT NULL,&#xD;
+          [Name] nvarchar(256) NULL,&#xD;
+          [NormalizedName] nvarchar(256) NULL,&#xD;
+          [ConcurrencyStamp] nvarchar(max) NULL,&#xD;
+          CONSTRAINT [PK_AspNetRoles] PRIMARY KEY ([Id])&#xD;
+      );&#xD;
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]&#xD;
+      Executed DbCommand (1ms) [Parameters=[], CommandType='Text', CommandTimeout='30']&#xD;
+      CREATE TABLE [AspNetUsers] (&#xD;
+          [Id] nvarchar(450) NOT NULL,&#xD;
+          [NombreCompleto] nvarchar(80) NOT NULL,&#xD;
+          [UserName] nvarchar(256) NULL,&#xD;
+          [NormalizedUserName] nvarchar(256) NULL,&#xD;
+          [Email] nvarchar(256) NULL,&#xD;
+          [NormalizedEmail] nvarchar(256) NULL,&#xD;
+          [EmailConfirmed] bit NOT NULL,&#xD;
+          [PasswordHash] nvarchar(max) NULL,&#xD;
+          [SecurityStamp] nvarchar(max) NULL,&#xD;
+          [ConcurrencyStamp] nvarchar(max) NULL,&#xD;
+          [PhoneNumber] nvarchar(max) NULL,&#xD;
+          [PhoneNumberConfirmed] bit NOT NULL,&#xD;
+          [TwoFactorEnabled] bit NOT NULL,&#xD;
+          [LockoutEnd] datetimeoffset NULL,&#xD;
+          [LockoutEnabled] bit NOT NULL,&#xD;
+          [AccessFailedCount] int NOT NULL,&#xD;
+          CONSTRAINT [PK_AspNetUsers] PRIMARY KEY ([Id])&#xD;
+      );&#xD;
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]&#xD;
+      Executed DbCommand (1ms) [Parameters=[], CommandType='Text', CommandTimeout='30']&#xD;
+      CREATE TABLE [Categorias] (&#xD;
+          [Id] int NOT NULL IDENTITY,&#xD;
+          [Nombre] nvarchar(60) NOT NULL,&#xD;
+          [Descripcion] nvarchar(250) NULL,&#xD;
+          CONSTRAINT [PK_Categorias] PRIMARY KEY ([Id])&#xD;
+      );&#xD;
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]&#xD;
+      Executed DbCommand (1ms) [Parameters=[], CommandType='Text', CommandTimeout='30']&#xD;
+      CREATE TABLE [AspNetRoleClaims] (&#xD;
+          [Id] int NOT NULL IDENTITY,&#xD;
+          [RoleId] nvarchar(450) NOT NULL,&#xD;
+          [ClaimType] nvarchar(max) NULL,&#xD;
+          [ClaimValue] nvarchar(max) NULL,&#xD;
+          CONSTRAINT [PK_AspNetRoleClaims] PRIMARY KEY ([Id]),&#xD;
+          CONSTRAINT [FK_AspNetRoleClaims_AspNetRoles_RoleId] FOREIGN KEY ([RoleId]) REFERENCES [AspNetRoles] ([Id]) ON DELETE CASCADE&#xD;
+      );&#xD;
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]&#xD;
+      Executed DbCommand (1ms) [Parameters=[], CommandType='Text', CommandTimeout='30']&#xD;
+      CREATE TABLE [AspNetUserClaims] (&#xD;
+          [Id] int NOT NULL IDENTITY,&#xD;
+          [UserId] nvarchar(450) NOT NULL,&#xD;
+          [ClaimType] nvarchar(max) NULL,&#xD;
+          [ClaimValue] nvarchar(max) NULL,&#xD;
+          CONSTRAINT [PK_AspNetUserClaims] PRIMARY KEY ([Id]),&#xD;
+          CONSTRAINT [FK_AspNetUserClaims_AspNetUsers_UserId] FOREIGN KEY ([UserId]) REFERENCES [AspNetUsers] ([Id]) ON DELETE CASCADE&#xD;
+      );&#xD;
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]&#xD;
+      Executed DbCommand (1ms) [Parameters=[], CommandType='Text', CommandTimeout='30']&#xD;
+      CREATE TABLE [AspNetUserLogins] (&#xD;
+          [LoginProvider] nvarchar(450) NOT NULL,&#xD;
+          [ProviderKey] nvarchar(450) NOT NULL,&#xD;
+          [ProviderDisplayName] nvarchar(max) NULL,&#xD;
+          [UserId] nvarchar(450) NOT NULL,&#xD;
+          CONSTRAINT [PK_AspNetUserLogins] PRIMARY KEY ([LoginProvider], [ProviderKey]),&#xD;
+          CONSTRAINT [FK_AspNetUserLogins_AspNetUsers_UserId] FOREIGN KEY ([UserId]) REFERENCES [AspNetUsers] ([Id]) ON DELETE CASCADE&#xD;
+      );&#xD;
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]&#xD;
+      Executed DbCommand (1ms) [Parameters=[], CommandType='Text', CommandTimeout='30']&#xD;
+      CREATE TABLE [AspNetUserRoles] (&#xD;
+          [UserId] nvarchar(450) NOT NULL,&#xD;
+          [RoleId] nvarchar(450) NOT NULL,&#xD;
+          CONSTRAINT [PK_AspNetUserRoles] PRIMARY KEY ([UserId], [RoleId]),&#xD;
+          CONSTRAINT [FK_AspNetUserRoles_AspNetRoles_RoleId] FOREIGN KEY ([RoleId]) REFERENCES [AspNetRoles] ([Id]) ON DELETE CASCADE,&#xD;
+          CONSTRAINT [FK_AspNetUserRoles_AspNetUsers_UserId] FOREIGN KEY ([UserId]) REFERENCES [AspNetUsers] ([Id]) ON DELETE CASCADE&#xD;
+      );&#xD;
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]&#xD;
+      Executed DbCommand (1ms) [Parameters=[], CommandType='Text', CommandTimeout='30']&#xD;
+      CREATE TABLE [AspNetUserTokens] (&#xD;
+          [UserId] nvarchar(450) NOT NULL,&#xD;
+          [LoginProvider] nvarchar(450) NOT NULL,&#xD;
+          [Name] nvarchar(450) NOT NULL,&#xD;
+          [Value] nvarchar(max) NULL,&#xD;
+          CONSTRAINT [PK_AspNetUserTokens] PRIMARY KEY ([UserId], [LoginProvider], [Name]),&#xD;
+          CONSTRAINT [FK_AspNetUserTokens_AspNetUsers_UserId] FOREIGN KEY ([UserId]) REFERENCES [AspNetUsers] ([Id]) ON DELETE CASCADE&#xD;
+      );&#xD;
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]&#xD;
+      Executed DbCommand (1ms) [Parameters=[], CommandType='Text', CommandTimeout='30']&#xD;
+      CREATE TABLE [Productos] (&#xD;
+          [Id] int NOT NULL IDENTITY,&#xD;
+          [Nombre] nvarchar(80) NOT NULL,&#xD;
+          [Descripcion] nvarchar(300) NOT NULL,&#xD;
+          [Precio] decimal(10,2) NOT NULL,&#xD;
+          [ImagenUrl] nvarchar(300) NOT NULL,&#xD;
+          [Disponible] bit NOT NULL,&#xD;
+          [CategoriaId] int NOT NULL,&#xD;
+          CONSTRAINT [PK_Productos] PRIMARY KEY ([Id]),&#xD;
+          CONSTRAINT [FK_Productos_Categorias_CategoriaId] FOREIGN KEY ([CategoriaId]) REFERENCES [Categorias] ([Id]) ON DELETE NO ACTION&#xD;
+      );&#xD;
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]&#xD;
+      Executed DbCommand (1ms) [Parameters=[], CommandType='Text', CommandTimeout='30']&#xD;
+      CREATE INDEX [IX_AspNetRoleClaims_RoleId] ON [AspNetRoleClaims] ([RoleId]);&#xD;
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]&#xD;
+      Executed DbCommand (1ms) [Parameters=[], CommandType='Text', CommandTimeout='30']&#xD;
+      CREATE UNIQUE INDEX [RoleNameIndex] ON [AspNetRoles] ([NormalizedName]) WHERE [NormalizedName] IS NOT NULL;&#xD;
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]&#xD;
+      Executed DbCommand (0ms) [Parameters=[], CommandType='Text', CommandTimeout='30']&#xD;
+      CREATE INDEX [IX_AspNetUserClaims_UserId] ON [AspNetUserClaims] ([UserId]);&#xD;
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]&#xD;
+      Executed DbCommand (0ms) [Parameters=[], CommandType='Text', CommandTimeout='30']&#xD;
+      CREATE INDEX [IX_AspNetUserLogins_UserId] ON [AspNetUserLogins] ([UserId]);&#xD;
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]&#xD;
+      Executed DbCommand (0ms) [Parameters=[], CommandType='Text', CommandTimeout='30']&#xD;
+      CREATE INDEX [IX_AspNetUserRoles_RoleId] ON [AspNetUserRoles] ([RoleId]);&#xD;
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]&#xD;
+      Executed DbCommand (0ms) [Parameters=[], CommandType='Text', CommandTimeout='30']&#xD;
+      CREATE INDEX [EmailIndex] ON [AspNetUsers] ([NormalizedEmail]);&#xD;
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]&#xD;
+      Executed DbCommand (1ms) [Parameters=[], CommandType='Text', CommandTimeout='30']&#xD;
+      CREATE UNIQUE INDEX [UserNameIndex] ON [AspNetUsers] ([NormalizedUserName]) WHERE [NormalizedUserName] IS NOT NULL;&#xD;
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]&#xD;
+      Executed DbCommand (0ms) [Parameters=[], CommandType='Text', CommandTimeout='30']&#xD;
+      CREATE UNIQUE INDEX [IX_Categorias_Nombre] ON [Categorias] ([Nombre]);&#xD;
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]&#xD;
+      Executed DbCommand (0ms) [Parameters=[], CommandType='Text', CommandTimeout='30']&#xD;
+      CREATE INDEX [IX_Productos_CategoriaId] ON [Productos] ([CategoriaId]);&#xD;
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]&#xD;
+      Executed DbCommand (1ms) [Parameters=[], CommandType='Text', CommandTimeout='30']&#xD;
+      INSERT INTO [__EFMigrationsHistory] ([MigrationId], [ProductVersion])&#xD;
+      VALUES (N'20261211164945_InitialCreate', N'8.0.34');&#xD;
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]&#xD;
+      Executed DbCommand (8ms) [Parameters=[@__normalizedName_0='?' (Size = 256)], CommandType='Text', CommandTimeout='30']&#xD;
+      SELECT TOP(1) [a].[Id], [a].[ConcurrencyStamp], [a].[Name], [a].[NormalizedName]&#xD;
+      FROM [AspNetRoles] AS [a]&#xD;
+      WHERE [a].[NormalizedName] = @__normalizedName_0&#xD;
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]&#xD;
+      Executed DbCommand (0ms) [Parameters=[@__normalizedName_0='?' (Size = 256)], CommandType='Text', CommandTimeout='30']&#xD;
+      SELECT TOP(1) [a].[Id], [a].[ConcurrencyStamp], [a].[Name], [a].[NormalizedName]&#xD;
+      FROM [AspNetRoles] AS [a]&#xD;
+      WHERE [a].[NormalizedName] = @__normalizedName_0&#xD;
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]&#xD;
+      Executed DbCommand (2ms) [Parameters=[@p0='?' (Size = 450), @p1='?' (Size = 4000), @p2='?' (Size = 256), @p3='?' (Size = 256)], CommandType='Text', CommandTimeout='30']&#xD;
+      SET IMPLICIT_TRANSACTIONS OFF;&#xD;
+      SET NOCOUNT ON;&#xD;
+      INSERT INTO [AspNetRoles] ([Id], [ConcurrencyStamp], [Name], [NormalizedName])&#xD;
+      VALUES (@p0, @p1, @p2, @p3);&#xD;
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]&#xD;
+      Executed DbCommand (4ms) [Parameters=[@__normalizedName_0='?' (Size = 256)], CommandType='Text', CommandTimeout='30']&#xD;
+      SELECT TOP(1) [a].[Id], [a].[ConcurrencyStamp], [a].[Name], [a].[NormalizedName]&#xD;
+      FROM [AspNetRoles] AS [a]&#xD;
+      WHERE [a].[NormalizedName] = @__normalizedName_0&#xD;
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]&#xD;
+      Executed DbCommand (0ms) [Parameters=[@__normalizedName_0='?' (Size = 256)], CommandType='Text', CommandTimeout='30']&#xD;
+      SELECT TOP(1) [a].[Id], [a].[ConcurrencyStamp], [a].[Name], [a].[NormalizedName]&#xD;
+      FROM [AspNetRoles] AS [a]&#xD;
+      WHERE [a].[NormalizedName] = @__normalizedName_0&#xD;
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]&#xD;
+      Executed DbCommand (0ms) [Parameters=[@p0='?' (Size = 450), @p1='?' (Size = 4000), @p2='?' (Size = 256), @p3='?' (Size = 256)], CommandType='Text', CommandTimeout='30']&#xD;
+      SET IMPLICIT_TRANSACTIONS OFF;&#xD;
+      SET NOCOUNT ON;&#xD;
+      INSERT INTO [AspNetRoles] ([Id], [ConcurrencyStamp], [Name], [NormalizedName])&#xD;
+      VALUES (@p0, @p1, @p2, @p3);&#xD;
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]&#xD;
+      Executed DbCommand (1ms) [Parameters=[@__normalizedEmail_0='?' (Size = 256)], CommandType='Text', CommandTimeout='30']&#xD;
+      SELECT TOP(2) [a].[Id], [a].[AccessFailedCount], [a].[ConcurrencyStamp], [a].[Email], [a].[EmailConfirmed], [a].[LockoutEnabled], [a].[LockoutEnd], [a].[NombreCompleto], [a].[NormalizedEmail], [a].[NormalizedUserName], [a].[PasswordHash], [a].[PhoneNumber], [a].[PhoneNumberConfirmed], [a].[SecurityStamp], [a].[TwoFactorEnabled], [a].[UserName]&#xD;
+      FROM [AspNetUsers] AS [a]&#xD;
+      WHERE [a].[NormalizedEmail] = @__normalizedEmail_0&#xD;
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]&#xD;
+      Executed DbCommand (2ms) [Parameters=[@__normalizedUserName_0='?' (Size = 256)], CommandType='Text', CommandTimeout='30']&#xD;
+      SELECT TOP(1) [a].[Id], [a].[AccessFailedCount], [a].[ConcurrencyStamp], [a].[Email], [a].[EmailConfirmed], [a].[LockoutEnabled], [a].[LockoutEnd], [a].[NombreCompleto], [a].[NormalizedEmail], [a].[NormalizedUserName], [a].[PasswordHash], [a].[PhoneNumber], [a].[PhoneNumberConfirmed], [a].[SecurityStamp], [a].[TwoFactorEnabled], [a].[UserName]&#xD;
+      FROM [AspNetUsers] AS [a]&#xD;
+      WHERE [a].[NormalizedUserName] = @__normalizedUserName_0&#xD;
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]&#xD;
+      Executed DbCommand (0ms) [Parameters=[@__normalizedEmail_0='?' (Size = 256)], CommandType='Text', CommandTimeout='30']&#xD;
+      SELECT TOP(2) [a].[Id], [a].[AccessFailedCount], [a].[ConcurrencyStamp], [a].[Email], [a].[EmailConfirmed], [a].[LockoutEnabled], [a].[LockoutEnd], [a].[NombreCompleto], [a].[NormalizedEmail], [a].[NormalizedUserName], [a].[PasswordHash], [a].[PhoneNumber], [a].[PhoneNumberConfirmed], [a].[SecurityStamp], [a].[TwoFactorEnabled], [a].[UserName]&#xD;
+      FROM [AspNetUsers] AS [a]&#xD;
+      WHERE [a].[NormalizedEmail] = @__normalizedEmail_0&#xD;
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]&#xD;
+      Executed DbCommand (2ms) [Parameters=[@p0='?' (Size = 450), @p1='?' (DbType = Int32), @p2='?' (Size = 4000), @p3='?' (Size = 256), @p4='?' (DbType = Boolean), @p5='?' (DbType = Boolean), @p6='?' (DbType = DateTimeOffset), @p7='?' (Size = 80), @p8='?' (Size = 256), @p9='?' (Size = 256), @p10='?' (Size = 4000), @p11='?' (Size = 4000), @p12='?' (DbType = Boolean), @p13='?' (Size = 4000), @p14='?' (DbType = Boolean), @p15='?' (Size = 256)], CommandType='Text', CommandTimeout='30']&#xD;
+      SET IMPLICIT_TRANSACTIONS OFF;&#xD;
+      SET NOCOUNT ON;&#xD;
+      INSERT INTO [AspNetUsers] ([Id], [AccessFailedCount], [ConcurrencyStamp], [Email], [EmailConfirmed], [LockoutEnabled], [LockoutEnd], [NombreCompleto], [NormalizedEmail], [NormalizedUserName], [PasswordHash], [PhoneNumber], [PhoneNumberConfirmed], [SecurityStamp], [TwoFactorEnabled], [UserName])&#xD;
+      VALUES (@p0, @p1, @p2, @p3, @p4, @p5, @p6, @p7, @p8, @p9, @p10, @p11, @p12, @p13, @p14, @p15);&#xD;
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]&#xD;
+      Executed DbCommand (1ms) [Parameters=[@__normalizedRoleName_0='?' (Size = 256)], CommandType='Text', CommandTimeout='30']&#xD;
+      SELECT TOP(2) [a].[Id], [a].[ConcurrencyStamp], [a].[Name], [a].[NormalizedName]&#xD;
+      FROM [AspNetRoles] AS [a]&#xD;
+      WHERE [a].[NormalizedName] = @__normalizedRoleName_0&#xD;
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]&#xD;
+      Executed DbCommand (1ms) [Parameters=[@__p_0='?' (Size = 450), @__p_1='?' (Size = 450)], CommandType='Text', CommandTimeout='30']&#xD;
+      SELECT TOP(1) [a].[UserId], [a].[RoleId]&#xD;
+      FROM [AspNetUserRoles] AS [a]&#xD;
+      WHERE [a].[UserId] = @__p_0 AND [a].[RoleId] = @__p_1&#xD;
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]&#xD;
+      Executed DbCommand (0ms) [Parameters=[@__normalizedRoleName_0='?' (Size = 256)], CommandType='Text', CommandTimeout='30']&#xD;
+      SELECT TOP(2) [a].[Id], [a].[ConcurrencyStamp], [a].[Name], [a].[NormalizedName]&#xD;
+      FROM [AspNetRoles] AS [a]&#xD;
+      WHERE [a].[NormalizedName] = @__normalizedRoleName_0&#xD;
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]&#xD;
+      Executed DbCommand (0ms) [Parameters=[@__p_0='?' (Size = 450), @__p_1='?' (Size = 450)], CommandType='Text', CommandTimeout='30']&#xD;
+      SELECT TOP(1) [a].[UserId], [a].[RoleId]&#xD;
+      FROM [AspNetUserRoles] AS [a]&#xD;
+      WHERE [a].[UserId] = @__p_0 AND [a].[RoleId] = @__p_1&#xD;
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]&#xD;
+      Executed DbCommand (0ms) [Parameters=[@__normalizedRoleName_0='?' (Size = 256)], CommandType='Text', CommandTimeout='30']&#xD;
+      SELECT TOP(2) [a].[Id], [a].[ConcurrencyStamp], [a].[Name], [a].[NormalizedName]&#xD;
+      FROM [AspNetRoles] AS [a]&#xD;
+      WHERE [a].[NormalizedName] = @__normalizedRoleName_0&#xD;
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]&#xD;
+      Executed DbCommand (4ms) [Parameters=[@__normalizedUserName_0='?' (Size = 256)], CommandType='Text', CommandTimeout='30']&#xD;
+      SELECT TOP(1) [a].[Id], [a].[AccessFailedCount], [a].[ConcurrencyStamp], [a].[Email], [a].[EmailConfirmed], [a].[LockoutEnabled], [a].[LockoutEnd], [a].[NombreCompleto], [a].[NormalizedEmail], [a].[NormalizedUserName], [a].[PasswordHash], [a].[PhoneNumber], [a].[PhoneNumberConfirmed], [a].[SecurityStamp], [a].[TwoFactorEnabled], [a].[UserName]&#xD;
+      FROM [AspNetUsers] AS [a]&#xD;
+      WHERE [a].[NormalizedUserName] = @__normalizedUserName_0&#xD;
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]&#xD;
+      Executed DbCommand (2ms) [Parameters=[@__normalizedEmail_0='?' (Size = 256)], CommandType='Text', CommandTimeout='30']&#xD;
+      SELECT TOP(2) [a].[Id], [a].[AccessFailedCount], [a].[ConcurrencyStamp], [a].[Email], [a].[EmailConfirmed], [a].[LockoutEnabled], [a].[LockoutEnd], [a].[NombreCompleto], [a].[NormalizedEmail], [a].[NormalizedUserName], [a].[PasswordHash], [a].[PhoneNumber], [a].[PhoneNumberConfirmed], [a].[SecurityStamp], [a].[TwoFactorEnabled], [a].[UserName]&#xD;
+      FROM [AspNetUsers] AS [a]&#xD;
+      WHERE [a].[NormalizedEmail] = @__normalizedEmail_0&#xD;
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]&#xD;
+      Executed DbCommand (6ms) [Parameters=[@p0='?' (Size = 450), @p1='?' (Size = 450), @p17='?' (Size = 450), @p2='?' (DbType = Int32), @p3='?' (Size = 4000), @p18='?' (Size = 4000), @p4='?' (Size = 256), @p5='?' (DbType = Boolean), @p6='?' (DbType = Boolean), @p7='?' (DbType = DateTimeOffset), @p8='?' (Size = 80), @p9='?' (Size = 256), @p10='?' (Size = 256), @p11='?' (Size = 4000), @p12='?' (Size = 4000), @p13='?' (DbType = Boolean), @p14='?' (Size = 4000), @p15='?' (DbType = Boolean), @p16='?' (Size = 256)], CommandType='Text', CommandTimeout='30']&#xD;
+      SET NOCOUNT ON;&#xD;
+      INSERT INTO [AspNetUserRoles] ([RoleId], [UserId])&#xD;
+      VALUES (@p0, @p1);&#xD;
+      UPDATE [AspNetUsers] SET [AccessFailedCount] = @p2, [ConcurrencyStamp] = @p3, [Email] = @p4, [EmailConfirmed] = @p5, [LockoutEnabled] = @p6, [LockoutEnd] = @p7, [NombreCompleto] = @p8, [NormalizedEmail] = @p9, [NormalizedUserName] = @p10, [PasswordHash] = @p11, [PhoneNumber] = @p12, [PhoneNumberConfirmed] = @p13, [SecurityStamp] = @p14, [TwoFactorEnabled] = @p15, [UserName] = @p16&#xD;
+      OUTPUT 1&#xD;
+      WHERE [Id] = @p17 AND [ConcurrencyStamp] = @p18;&#xD;
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]&#xD;
+      Executed DbCommand (1ms) [Parameters=[], CommandType='Text', CommandTimeout='30']&#xD;
+      SELECT CASE&#xD;
+          WHEN EXISTS (&#xD;
+              SELECT 1&#xD;
+              FROM [Categorias] AS [c]) THEN CAST(1 AS bit)&#xD;
+          ELSE CAST(0 AS bit)&#xD;
+      END&#xD;
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]&#xD;
+      Executed DbCommand (3ms) [Parameters=[@p0='?' (Size = 250), @p1='?' (Size = 60), @p2='?' (Size = 250), @p3='?' (Size = 60)], CommandType='Text', CommandTimeout='30']&#xD;
+      SET IMPLICIT_TRANSACTIONS OFF;&#xD;
+      SET NOCOUNT ON;&#xD;
+      MERGE [Categorias] USING (&#xD;
+      VALUES (@p0, @p1, 0),&#xD;
+      (@p2, @p3, 1)) AS i ([Descripcion], [Nombre], _Position) ON 1=0&#xD;
+      WHEN NOT MATCHED THEN&#xD;
+      INSERT ([Descripcion], [Nombre])&#xD;
+      VALUES (i.[Descripcion], i.[Nombre])&#xD;
+      OUTPUT INSERTED.[Id], i._Position;&#xD;
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]&#xD;
+      Executed DbCommand (1ms) [Parameters=[], CommandType='Text', CommandTimeout='30']&#xD;
+      SELECT CASE&#xD;
+          WHEN EXISTS (&#xD;
+              SELECT 1&#xD;
+              FROM [Productos] AS [p]) THEN CAST(1 AS bit)&#xD;
+          ELSE CAST(0 AS bit)&#xD;
+      END&#xD;
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]&#xD;
+      Executed DbCommand (2ms) [Parameters=[], CommandType='Text', CommandTimeout='30']&#xD;
+      SELECT TOP(1) [c].[Id], [c].[Descripcion], [c].[Nombre]&#xD;
+      FROM [Categorias] AS [c]&#xD;
+      WHERE [c].[Nombre] = N'Caf�s Calientes'&#xD;
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]&#xD;
+      Executed DbCommand (1ms) [Parameters=[], CommandType='Text', CommandTimeout='30']&#xD;
+      SELECT TOP(1) [c].[Id], [c].[Descripcion], [c].[Nombre]&#xD;
+      FROM [Categorias] AS [c]&#xD;
+      WHERE [c].[Nombre] = N'Bebidas Fr�as'&#xD;
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]&#xD;
+      Executed DbCommand (7ms) [Parameters=[@p0='?' (DbType = Int32), @p1='?' (Size = 300), @p2='?' (DbType = Boolean), @p3='?' (Size = 300), @p4='?' (Size = 80), @p5='?' (Precision = 10) (Scale = 2) (DbType = Decimal), @p6='?' (DbType = Int32), @p7='?' (Size = 300), @p8='?' (DbType = Boolean), @p9='?' (Size = 300), @p10='?' (Size = 80), @p11='?' (Precision = 10) (Scale = 2) (DbType = Decimal), @p12='?' (DbType = Int32), @p13='?' (Size = 300), @p14='?' (DbType = Boolean), @p15='?' (Size = 300), @p16='?' (Size = 80), @p17='?' (Precision = 10) (Scale = 2) (DbType = Decimal), @p18='?' (DbType = Int32), @p19='?' (Size = 300), @p20='?' (DbType = Boolean), @p21='?' (Size = 300), @p22='?' (Size = 80), @p23='?' (Precision = 10) (Scale = 2) (DbType = Decimal), @p24='?' (DbType = Int32), @p25='?' (Size = 300), @p26='?' (DbType = Boolean), @p27='?' (Size = 300), @p28='?' (Size = 80), @p29='?' (Precision = 10) (Scale = 2) (DbType = Decimal), @p30='?' (DbType = Int32), @p31='?' (Size = 300), @p32='?' (DbType = Boolean), @p33='?' (Size = 300), @p34='?' (Size = 80), @p35='?' (Precision = 10) (Scale = 2) (DbType = Decimal), @p36='?' (DbType = Int32), @p37='?' (Size = 300), @p38='?' (DbType = Boolean), @p39='?' (Size = 300), @p40='?' (Size = 80), @p41='?' (Precision = 10) (Scale = 2) (DbType = Decimal), @p42='?' (DbType = Int32), @p43='?' (Size = 300), @p44='?' (DbType = Boolean), @p45='?' (Size = 300), @p46='?' (Size = 80), @p47='?' (Precision = 10) (Scale = 2) (DbType = Decimal)], CommandType='Text', CommandTimeout='30']&#xD;
+      SET IMPLICIT_TRANSACTIONS OFF;&#xD;
+      SET NOCOUNT ON;&#xD;
+      MERGE [Productos] USING (&#xD;
+      VALUES (@p0, @p1, @p2, @p3, @p4, @p5, 0),&#xD;
+      (@p6, @p7, @p8, @p9, @p10, @p11, 1),&#xD;
+      (@p12, @p13, @p14, @p15, @p16, @p17, 2),&#xD;
+      (@p18, @p19, @p20, @p21, @p22, @p23, 3),&#xD;
+      (@p24, @p25, @p26, @p27, @p28, @p29, 4),&#xD;
+      (@p30, @p31, @p32, @p33, @p34, @p35, 5),&#xD;
+      (@p36, @p37, @p38, @p39, @p40, @p41, 6),&#xD;
+      (@p42, @p43, @p44, @p45, @p46, @p47, 7)) AS i ([CategoriaId], [Descripcion], [Disponible], [ImagenUrl], [Nombre], [Precio], _Position) ON 1=0&#xD;
+      WHEN NOT MATCHED THEN&#xD;
+      INSERT ([CategoriaId], [Descripcion], [Disponible], [ImagenUrl], [Nombre], [Precio])&#xD;
+      VALUES (i.[CategoriaId], i.[Descripcion], i.[Disponible], i.[ImagenUrl], i.[Nombre], i.[Precio])&#xD;
+      OUTPUT INSERTED.[Id], i._Position;&#xD;
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]&#xD;
+      Executed DbCommand (5ms) [Parameters=[@__termino_0_contains='?' (Size = 80), @__termino_0_contains_1='?' (Size = 300)], CommandType='Text', CommandTimeout='30']&#xD;
+      SELECT [p].[Id], [p].[CategoriaId], [p].[Descripcion], [p].[Disponible], [p].[ImagenUrl], [p].[Nombre], [p].[Precio], [c].[Id], [c].[Descripcion], [c].[Nombre]&#xD;
+      FROM [Productos] AS [p]&#xD;
+      INNER JOIN [Categorias] AS [c] ON [p].[CategoriaId] = [c].[Id]&#xD;
+      WHERE [p].[Nombre] LIKE @__termino_0_contains ESCAPE N'\' OR [p].[Descripcion] LIKE @__termino_0_contains_1 ESCAPE N'\'&#xD;
+      ORDER BY [p].[Disponible] DESC, [p].[Nombre]&#xD;
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]&#xD;
+      Executed DbCommand (1ms) [Parameters=[], CommandType='Text', CommandTimeout='30']&#xD;
+      SELECT [c].[Id], [c].[Descripcion], [c].[Nombre]&#xD;
+      FROM [Categorias] AS [c]&#xD;
+      ORDER BY [c].[Nombre]&#xD;
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]&#xD;
+      Executed DbCommand (1ms) [Parameters=[], CommandType='Text', CommandTimeout='30']&#xD;
+      SELECT COUNT(*)&#xD;
+      FROM [Productos] AS [p]&#xD;
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]&#xD;
+      Executed DbCommand (0ms) [Parameters=[@__normalizedUserName_0='?' (Size = 256)], CommandType='Text', CommandTimeout='30']&#xD;
+      SELECT TOP(1) [a].[Id], [a].[AccessFailedCount], [a].[ConcurrencyStamp], [a].[Email], [a].[EmailConfirmed], [a].[LockoutEnabled], [a].[LockoutEnd], [a].[NombreCompleto], [a].[NormalizedEmail], [a].[NormalizedUserName], [a].[PasswordHash], [a].[PhoneNumber], [a].[PhoneNumberConfirmed], [a].[SecurityStamp], [a].[TwoFactorEnabled], [a].[UserName]&#xD;
+      FROM [AspNetUsers] AS [a]&#xD;
+      WHERE [a].[NormalizedUserName] = @__normalizedUserName_0&#xD;
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]&#xD;
+      Executed DbCommand (1ms) [Parameters=[@__user_Id_0='?' (Size = 450)], CommandType='Text', CommandTimeout='30']&#xD;
+      SELECT [a].[Id], [a].[ClaimType], [a].[ClaimValue], [a].[UserId]&#xD;
+      FROM [AspNetUserClaims] AS [a]&#xD;
+      WHERE [a].[UserId] = @__user_Id_0&#xD;
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]&#xD;
+      Executed DbCommand (5ms) [Parameters=[@__userId_0='?' (Size = 450)], CommandType='Text', CommandTimeout='30']&#xD;
+      SELECT [a0].[Name]&#xD;
+      FROM [AspNetUserRoles] AS [a]&#xD;
+      INNER JOIN [AspNetRoles] AS [a0] ON [a].[RoleId] = [a0].[Id]&#xD;
+      WHERE [a].[UserId] = @__userId_0&#xD;
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]&#xD;
+      Executed DbCommand (0ms) [Parameters=[@__normalizedName_0='?' (Size = 256)], CommandType='Text', CommandTimeout='30']&#xD;
+      SELECT TOP(1) [a].[Id], [a].[ConcurrencyStamp], [a].[Name], [a].[NormalizedName]&#xD;
+      FROM [AspNetRoles] AS [a]&#xD;
+      WHERE [a].[NormalizedName] = @__normalizedName_0&#xD;
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]&#xD;
+      Executed DbCommand (1ms) [Parameters=[@__role_Id_0='?' (Size = 450)], CommandType='Text', CommandTimeout='30']&#xD;
+      SELECT [a].[ClaimType], [a].[ClaimValue]&#xD;
+      FROM [AspNetRoleClaims] AS [a]&#xD;
+      WHERE [a].[RoleId] = @__role_Id_0&#xD;
+info: CafeteriaMVC.Controllers.AccountController[0]&#xD;
+      El usuario admin@cafeteria.com inici� sesi�n.&#xD;
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]&#xD;
+      Executed DbCommand (1ms) [Parameters=[@__nombre_0='?' (Size = 60), @__categoria_Id_1='?' (DbType = Int32)], CommandType='Text', CommandTimeout='30']&#xD;
+      SELECT CASE&#xD;
+          WHEN EXISTS (&#xD;
+              SELECT 1&#xD;
+              FROM [Categorias] AS [c]&#xD;
+              WHERE [c].[Nombre] = @__nombre_0 AND [c].[Id] &lt;&gt; @__categoria_Id_1) THEN CAST(1 AS bit)&#xD;
+          ELSE CAST(0 AS bit)&#xD;
+      END&#xD;
+warn: Microsoft.EntityFrameworkCore.Query[10103]&#xD;
+      The query uses the 'First'/'FirstOrDefault' operator without 'OrderBy' and filter operators. This may lead to unpredictable results.&#xD;
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]&#xD;
+      Executed DbCommand (1ms) [Parameters=[], CommandType='Text', CommandTimeout='30']&#xD;
+      SELECT TOP(1) [p].[Id]&#xD;
+      FROM [Productos] AS [p]&#xD;
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]&#xD;
+      Executed DbCommand (2ms) [Parameters=[@__id_0='?' (DbType = Int32)], CommandType='Text', CommandTimeout='30']&#xD;
+      SELECT TOP(1) [p].[Id], [p].[CategoriaId], [p].[Descripcion], [p].[Disponible], [p].[ImagenUrl], [p].[Nombre], [p].[Precio], [c].[Id], [c].[Descripcion], [c].[Nombre]&#xD;
+      FROM [Productos] AS [p]&#xD;
+      INNER JOIN [Categorias] AS [c] ON [p].[CategoriaId] = [c].[Id]&#xD;
+      WHERE [p].[Id] = @__id_0&#xD;
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]&#xD;
+      Executed DbCommand (3ms) [Parameters=[@__p_2='?' (DbType = Int32), @__producto_CategoriaId_0='?' (DbType = Int32), @__producto_Id_1='?' (DbType = Int32)], CommandType='Text', CommandTimeout='30']&#xD;
+      SELECT [t].[Id], [t].[CategoriaId], [t].[Descripcion], [t].[Disponible], [t].[ImagenUrl], [t].[Nombre], [t].[Precio], [c].[Id], [c].[Descripcion], [c].[Nombre]&#xD;
+      FROM (&#xD;
+          SELECT TOP(@__p_2) [p].[Id], [p].[CategoriaId], [p].[Descripcion], [p].[Disponible], [p].[ImagenUrl], [p].[Nombre], [p].[Precio]&#xD;
+          FROM [Productos] AS [p]&#xD;
+          WHERE [p].[CategoriaId] = @__producto_CategoriaId_0 AND [p].[Id] &lt;&gt; @__producto_Id_1 AND [p].[Disponible] = CAST(1 AS bit)&#xD;
+          ORDER BY [p].[Nombre]&#xD;
+      ) AS [t]&#xD;
+      INNER JOIN [Categorias] AS [c] ON [t].[CategoriaId] = [c].[Id]&#xD;
+      ORDER BY [t].[Nombre]&#xD;
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]&#xD;
+      Executed DbCommand (3ms) [Parameters=[], CommandType='Text', CommandTimeout='30']&#xD;
+      SELECT [p].[Id], [p].[CategoriaId], [p].[Descripcion], [p].[Disponible], [p].[ImagenUrl], [p].[Nombre], [p].[Precio], [c].[Id], [c].[Descripcion], [c].[Nombre]&#xD;
+      FROM [Productos] AS [p]&#xD;
+      INNER JOIN [Categorias] AS [c] ON [p].[CategoriaId] = [c].[Id]&#xD;
+      ORDER BY [p].[Disponible] DESC, [p].[Nombre]&#xD;
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]&#xD;
+      Executed DbCommand (0ms) [Parameters=[], CommandType='Text', CommandTimeout='30']&#xD;
+      SELECT [c].[Id], [c].[Descripcion], [c].[Nombre]&#xD;
+      FROM [Categorias] AS [c]&#xD;
+      ORDER BY [c].[Nombre]&#xD;
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]&#xD;
+      Executed DbCommand (0ms) [Parameters=[], CommandType='Text', CommandTimeout='30']&#xD;
+      SELECT COUNT(*)&#xD;
+      FROM [Productos] AS [p]&#xD;
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]&#xD;
+      Executed DbCommand (0ms) [Parameters=[@__normalizedUserName_0='?' (Size = 256)], CommandType='Text', CommandTimeout='30']&#xD;
+      SELECT TOP(1) [a].[Id], [a].[AccessFailedCount], [a].[ConcurrencyStamp], [a].[Email], [a].[EmailConfirmed], [a].[LockoutEnabled], [a].[LockoutEnd], [a].[NombreCompleto], [a].[NormalizedEmail], [a].[NormalizedUserName], [a].[PasswordHash], [a].[PhoneNumber], [a].[PhoneNumberConfirmed], [a].[SecurityStamp], [a].[TwoFactorEnabled], [a].[UserName]&#xD;
+      FROM [AspNetUsers] AS [a]&#xD;
+      WHERE [a].[NormalizedUserName] = @__normalizedUserName_0&#xD;
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]&#xD;
+      Executed DbCommand (1ms) [Parameters=[@__user_Id_0='?' (Size = 450)], CommandType='Text', CommandTimeout='30']&#xD;
+      SELECT [a].[Id], [a].[ClaimType], [a].[ClaimValue], [a].[UserId]&#xD;
+      FROM [AspNetUserClaims] AS [a]&#xD;
+      WHERE [a].[UserId] = @__user_Id_0&#xD;
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]&#xD;
+      Executed DbCommand (0ms) [Parameters=[@__userId_0='?' (Size = 450)], CommandType='Text', CommandTimeout='30']&#xD;
+      SELECT [a0].[Name]&#xD;
+      FROM [AspNetUserRoles] AS [a]&#xD;
+      INNER JOIN [AspNetRoles] AS [a0] ON [a].[RoleId] = [a0].[Id]&#xD;
+      WHERE [a].[UserId] = @__userId_0&#xD;
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]&#xD;
+      Executed DbCommand (0ms) [Parameters=[@__normalizedName_0='?' (Size = 256)], CommandType='Text', CommandTimeout='30']&#xD;
+      SELECT TOP(1) [a].[Id], [a].[ConcurrencyStamp], [a].[Name], [a].[NormalizedName]&#xD;
+      FROM [AspNetRoles] AS [a]&#xD;
+      WHERE [a].[NormalizedName] = @__normalizedName_0&#xD;
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]&#xD;
+      Executed DbCommand (0ms) [Parameters=[@__role_Id_0='?' (Size = 450)], CommandType='Text', CommandTimeout='30']&#xD;
+      SELECT [a].[ClaimType], [a].[ClaimValue]&#xD;
+      FROM [AspNetRoleClaims] AS [a]&#xD;
+      WHERE [a].[RoleId] = @__role_Id_0&#xD;
+info: CafeteriaMVC.Controllers.AccountController[0]&#xD;
+      El usuario admin@cafeteria.com inici� sesi�n.&#xD;
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]&#xD;
+      Executed DbCommand (2ms) [Parameters=[], CommandType='Text', CommandTimeout='30']&#xD;
+      SELECT [p].[Id], [p].[CategoriaId], [p].[Descripcion], [p].[Disponible], [p].[ImagenUrl], [p].[Nombre], [p].[Precio], [c].[Id], [c].[Descripcion], [c].[Nombre]&#xD;
+      FROM [Productos] AS [p]&#xD;
+      INNER JOIN [Categorias] AS [c] ON [p].[CategoriaId] = [c].[Id]&#xD;
+      ORDER BY [c].[Nombre], [p].[Nombre]&#xD;
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]&#xD;
+      Executed DbCommand (0ms) [Parameters=[@__normalizedUserName_0='?' (Size = 256)], CommandType='Text', CommandTimeout='30']&#xD;
+      SELECT TOP(1) [a].[Id], [a].[AccessFailedCount], [a].[ConcurrencyStamp], [a].[Email], [a].[EmailConfirmed], [a].[LockoutEnabled], [a].[LockoutEnd], [a].[NombreCompleto], [a].[NormalizedEmail], [a].[NormalizedUserName], [a].[PasswordHash], [a].[PhoneNumber], [a].[PhoneNumberConfirmed], [a].[SecurityStamp], [a].[TwoFactorEnabled], [a].[UserName]&#xD;
+      FROM [AspNetUsers] AS [a]&#xD;
+      WHERE [a].[NormalizedUserName] = @__normalizedUserName_0&#xD;
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]&#xD;
+      Executed DbCommand (1ms) [Parameters=[@__user_Id_0='?' (Size = 450)], CommandType='Text', CommandTimeout='30']&#xD;
+      SELECT [a].[Id], [a].[ClaimType], [a].[ClaimValue], [a].[UserId]&#xD;
+      FROM [AspNetUserClaims] AS [a]&#xD;
+      WHERE [a].[UserId] = @__user_Id_0&#xD;
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]&#xD;
+      Executed DbCommand (0ms) [Parameters=[@__userId_0='?' (Size = 450)], CommandType='Text', CommandTimeout='30']&#xD;
+      SELECT [a0].[Name]&#xD;
+      FROM [AspNetUserRoles] AS [a]&#xD;
+      INNER JOIN [AspNetRoles] AS [a0] ON [a].[RoleId] = [a0].[Id]&#xD;
+      WHERE [a].[UserId] = @__userId_0&#xD;
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]&#xD;
+      Executed DbCommand (0ms) [Parameters=[@__normalizedName_0='?' (Size = 256)], CommandType='Text', CommandTimeout='30']&#xD;
+      SELECT TOP(1) [a].[Id], [a].[ConcurrencyStamp], [a].[Name], [a].[NormalizedName]&#xD;
+      FROM [AspNetRoles] AS [a]&#xD;
+      WHERE [a].[NormalizedName] = @__normalizedName_0&#xD;
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]&#xD;
+      Executed DbCommand (0ms) [Parameters=[@__role_Id_0='?' (Size = 450)], CommandType='Text', CommandTimeout='30']&#xD;
+      SELECT [a].[ClaimType], [a].[ClaimValue]&#xD;
+      FROM [AspNetRoleClaims] AS [a]&#xD;
+      WHERE [a].[RoleId] = @__role_Id_0&#xD;
+info: CafeteriaMVC.Controllers.AccountController[0]&#xD;
+      El usuario admin@cafeteria.com inici� sesi�n.&#xD;
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]&#xD;
+      Executed DbCommand (2ms) [Parameters=[], CommandType='Text', CommandTimeout='30']&#xD;
+      SELECT TOP(1) [c].[Id]&#xD;
+      FROM [Categorias] AS [c]&#xD;
+      WHERE EXISTS (&#xD;
+          SELECT 1&#xD;
+          FROM [Productos] AS [p]&#xD;
+          WHERE [c].[Id] = [p].[CategoriaId])&#xD;
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]&#xD;
+      Executed DbCommand (2ms) [Parameters=[@__id_0='?' (DbType = Int32)], CommandType='Text', CommandTimeout='30']&#xD;
+      SELECT [t].[Id], [t].[Descripcion], [t].[Nombre], [p].[Id], [p].[CategoriaId], [p].[Descripcion], [p].[Disponible], [p].[ImagenUrl], [p].[Nombre], [p].[Precio]&#xD;
+      FROM (&#xD;
+          SELECT TOP(1) [c].[Id], [c].[Descripcion], [c].[Nombre]&#xD;
+          FROM [Categorias] AS [c]&#xD;
+          WHERE [c].[Id] = @__id_0&#xD;
+      ) AS [t]&#xD;
+      LEFT JOIN [Productos] AS [p] ON [t].[Id] = [p].[CategoriaId]&#xD;
+      ORDER BY [t].[Id]&#xD;
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]&#xD;
+      Executed DbCommand (0ms) [Parameters=[@__id_0='?' (DbType = Int32)], CommandType='Text', CommandTimeout='30']&#xD;
+      SELECT [t].[Id], [t].[Descripcion], [t].[Nombre], [p].[Id], [p].[CategoriaId], [p].[Descripcion], [p].[Disponible], [p].[ImagenUrl], [p].[Nombre], [p].[Precio]&#xD;
+      FROM (&#xD;
+          SELECT TOP(1) [c].[Id], [c].[Descripcion], [c].[Nombre]&#xD;
+          FROM [Categorias] AS [c]&#xD;
+          WHERE [c].[Id] = @__id_0&#xD;
+      ) AS [t]&#xD;
+      LEFT JOIN [Productos] AS [p] ON [t].[Id] = [p].[CategoriaId]&#xD;
+      ORDER BY [t].[Id]&#xD;
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]&#xD;
+      Executed DbCommand (2ms) [Parameters=[], CommandType='Text', CommandTimeout='30']&#xD;
+      SELECT [c].[Id], [c].[Descripcion], [c].[Nombre], [p].[Id], [p].[CategoriaId], [p].[Descripcion], [p].[Disponible], [p].[ImagenUrl], [p].[Nombre], [p].[Precio]&#xD;
+      FROM [Categorias] AS [c]&#xD;
+      LEFT JOIN [Productos] AS [p] ON [c].[Id] = [p].[CategoriaId]&#xD;
+      ORDER BY [c].[Nombre], [c].[Id]&#xD;
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]&#xD;
+      Executed DbCommand (1ms) [Parameters=[@__categoriaId_0='?' (DbType = Int32)], CommandType='Text', CommandTimeout='30']&#xD;
+      SELECT CASE&#xD;
+          WHEN EXISTS (&#xD;
+              SELECT 1&#xD;
+              FROM [Categorias] AS [c]&#xD;
+              WHERE [c].[Id] = @__categoriaId_0) THEN CAST(1 AS bit)&#xD;
+          ELSE CAST(0 AS bit)&#xD;
+      END&#xD;
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]&#xD;
+      Executed DbCommand (0ms) [Parameters=[@__normalizedUserName_0='?' (Size = 256)], CommandType='Text', CommandTimeout='30']&#xD;
+      SELECT TOP(1) [a].[Id], [a].[AccessFailedCount], [a].[ConcurrencyStamp], [a].[Email], [a].[EmailConfirmed], [a].[LockoutEnabled], [a].[LockoutEnd], [a].[NombreCompleto], [a].[NormalizedEmail], [a].[NormalizedUserName], [a].[PasswordHash], [a].[PhoneNumber], [a].[PhoneNumberConfirmed], [a].[SecurityStamp], [a].[TwoFactorEnabled], [a].[UserName]&#xD;
+      FROM [AspNetUsers] AS [a]&#xD;
+      WHERE [a].[NormalizedUserName] = @__normalizedUserName_0&#xD;
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]&#xD;
+      Executed DbCommand (0ms) [Parameters=[@__normalizedEmail_0='?' (Size = 256)], CommandType='Text', CommandTimeout='30']&#xD;
+      SELECT TOP(2) [a].[Id], [a].[AccessFailedCount], [a].[ConcurrencyStamp], [a].[Email], [a].[EmailConfirmed], [a].[LockoutEnabled], [a].[LockoutEnd], [a].[NombreCompleto], [a].[NormalizedEmail], [a].[NormalizedUserName], [a].[PasswordHash], [a].[PhoneNumber], [a].[PhoneNumberConfirmed], [a].[SecurityStamp], [a].[TwoFactorEnabled], [a].[UserName]&#xD;
+      FROM [AspNetUsers] AS [a]&#xD;
+      WHERE [a].[NormalizedEmail] = @__normalizedEmail_0&#xD;
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]&#xD;
+      Executed DbCommand (1ms) [Parameters=[@p0='?' (Size = 450), @p1='?' (DbType = Int32), @p2='?' (Size = 4000), @p3='?' (Size = 256), @p4='?' (DbType = Boolean), @p5='?' (DbType = Boolean), @p6='?' (DbType = DateTimeOffset), @p7='?' (Size = 80), @p8='?' (Size = 256), @p9='?' (Size = 256), @p10='?' (Size = 4000), @p11='?' (Size = 4000), @p12='?' (DbType = Boolean), @p13='?' (Size = 4000), @p14='?' (DbType = Boolean), @p15='?' (Size = 256)], CommandType='Text', CommandTimeout='30']&#xD;
+      SET IMPLICIT_TRANSACTIONS OFF;&#xD;
+      SET NOCOUNT ON;&#xD;
+      INSERT INTO [AspNetUsers] ([Id], [AccessFailedCount], [ConcurrencyStamp], [Email], [EmailConfirmed], [LockoutEnabled], [LockoutEnd], [NombreCompleto], [NormalizedEmail], [NormalizedUserName], [PasswordHash], [PhoneNumber], [PhoneNumberConfirmed], [SecurityStamp], [TwoFactorEnabled], [UserName])&#xD;
+      VALUES (@p0, @p1, @p2, @p3, @p4, @p5, @p6, @p7, @p8, @p9, @p10, @p11, @p12, @p13, @p14, @p15);&#xD;
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]&#xD;
+      Executed DbCommand (0ms) [Parameters=[@__normalizedRoleName_0='?' (Size = 256)], CommandType='Text', CommandTimeout='30']&#xD;
+      SELECT TOP(2) [a].[Id], [a].[ConcurrencyStamp], [a].[Name], [a].[NormalizedName]&#xD;
+      FROM [AspNetRoles] AS [a]&#xD;
+      WHERE [a].[NormalizedName] = @__normalizedRoleName_0&#xD;
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]&#xD;
+      Executed DbCommand (0ms) [Parameters=[@__p_0='?' (Size = 450), @__p_1='?' (Size = 450)], CommandType='Text', CommandTimeout='30']&#xD;
+      SELECT TOP(1) [a].[UserId], [a].[RoleId]&#xD;
+      FROM [AspNetUserRoles] AS [a]&#xD;
+      WHERE [a].[UserId] = @__p_0 AND [a].[RoleId] = @__p_1&#xD;
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]&#xD;
+      Executed DbCommand (0ms) [Parameters=[@__normalizedRoleName_0='?' (Size = 256)], CommandType='Text', CommandTimeout='30']&#xD;
+      SELECT TOP(2) [a].[Id], [a].[ConcurrencyStamp], [a].[Name], [a].[NormalizedName]&#xD;
+      FROM [AspNetRoles] AS [a]&#xD;
+      WHERE [a].[NormalizedName] = @__normalizedRoleName_0&#xD;
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]&#xD;
+      Executed DbCommand (0ms) [Parameters=[@__normalizedUserName_0='?' (Size = 256)], CommandType='Text', CommandTimeout='30']&#xD;
+      SELECT TOP(1) [a].[Id], [a].[AccessFailedCount], [a].[ConcurrencyStamp], [a].[Email], [a].[EmailConfirmed], [a].[LockoutEnabled], [a].[LockoutEnd], [a].[NombreCompleto], [a].[NormalizedEmail], [a].[NormalizedUserName], [a].[PasswordHash], [a].[PhoneNumber], [a].[PhoneNumberConfirmed], [a].[SecurityStamp], [a].[TwoFactorEnabled], [a].[UserName]&#xD;
+      FROM [AspNetUsers] AS [a]&#xD;
+      WHERE [a].[NormalizedUserName] = @__normalizedUserName_0&#xD;
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]&#xD;
+      Executed DbCommand (0ms) [Parameters=[@__normalizedEmail_0='?' (Size = 256)], CommandType='Text', CommandTimeout='30']&#xD;
+      SELECT TOP(2) [a].[Id], [a].[AccessFailedCount], [a].[ConcurrencyStamp], [a].[Email], [a].[EmailConfirmed], [a].[LockoutEnabled], [a].[LockoutEnd], [a].[NombreCompleto], [a].[NormalizedEmail], [a].[NormalizedUserName], [a].[PasswordHash], [a].[PhoneNumber], [a].[PhoneNumberConfirmed], [a].[SecurityStamp], [a].[TwoFactorEnabled], [a].[UserName]&#xD;
+      FROM [AspNetUsers] AS [a]&#xD;
+      WHERE [a].[NormalizedEmail] = @__normalizedEmail_0&#xD;
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]&#xD;
+      Executed DbCommand (0ms) [Parameters=[@p0='?' (Size = 450), @p1='?' (Size = 450), @p17='?' (Size = 450), @p2='?' (DbType = Int32), @p3='?' (Size = 4000), @p18='?' (Size = 4000), @p4='?' (Size = 256), @p5='?' (DbType = Boolean), @p6='?' (DbType = Boolean), @p7='?' (DbType = DateTimeOffset), @p8='?' (Size = 80), @p9='?' (Size = 256), @p10='?' (Size = 256), @p11='?' (Size = 4000), @p12='?' (Size = 4000), @p13='?' (DbType = Boolean), @p14='?' (Size = 4000), @p15='?' (DbType = Boolean), @p16='?' (Size = 256)], CommandType='Text', CommandTimeout='30']&#xD;
+      SET NOCOUNT ON;&#xD;
+      INSERT INTO [AspNetUserRoles] ([RoleId], [UserId])&#xD;
+      VALUES (@p0, @p1);&#xD;
+      UPDATE [AspNetUsers] SET [AccessFailedCount] = @p2, [ConcurrencyStamp] = @p3, [Email] = @p4, [EmailConfirmed] = @p5, [LockoutEnabled] = @p6, [LockoutEnd] = @p7, [NombreCompleto] = @p8, [NormalizedEmail] = @p9, [NormalizedUserName] = @p10, [PasswordHash] = @p11, [PhoneNumber] = @p12, [PhoneNumberConfirmed] = @p13, [SecurityStamp] = @p14, [TwoFactorEnabled] = @p15, [UserName] = @p16&#xD;
+      OUTPUT 1&#xD;
+      WHERE [Id] = @p17 AND [ConcurrencyStamp] = @p18;&#xD;
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]&#xD;
+      Executed DbCommand (0ms) [Parameters=[@__normalizedUserName_0='?' (Size = 256)], CommandType='Text', CommandTimeout='30']&#xD;
+      SELECT TOP(1) [a].[Id], [a].[AccessFailedCount], [a].[ConcurrencyStamp], [a].[Email], [a].[EmailConfirmed], [a].[LockoutEnabled], [a].[LockoutEnd], [a].[NombreCompleto], [a].[NormalizedEmail], [a].[NormalizedUserName], [a].[PasswordHash], [a].[PhoneNumber], [a].[PhoneNumberConfirmed], [a].[SecurityStamp], [a].[TwoFactorEnabled], [a].[UserName]&#xD;
+      FROM [AspNetUsers] AS [a]&#xD;
+      WHERE [a].[NormalizedUserName] = @__normalizedUserName_0&#xD;
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]&#xD;
+      Executed DbCommand (0ms) [Parameters=[@__user_Id_0='?' (Size = 450)], CommandType='Text', CommandTimeout='30']&#xD;
+      SELECT [a].[Id], [a].[ClaimType], [a].[ClaimValue], [a].[UserId]&#xD;
+      FROM [AspNetUserClaims] AS [a]&#xD;
+      WHERE [a].[UserId] = @__user_Id_0&#xD;
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]&#xD;
+      Executed DbCommand (0ms) [Parameters=[@__userId_0='?' (Size = 450)], CommandType='Text', CommandTimeout='30']&#xD;
+      SELECT [a0].[Name]&#xD;
+      FROM [AspNetUserRoles] AS [a]&#xD;
+      INNER JOIN [AspNetRoles] AS [a0] ON [a].[RoleId] = [a0].[Id]&#xD;
+      WHERE [a].[UserId] = @__userId_0&#xD;
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]&#xD;
+      Executed DbCommand (0ms) [Parameters=[@__normalizedName_0='?' (Size = 256)], CommandType='Text', CommandTimeout='30']&#xD;
+      SELECT TOP(1) [a].[Id], [a].[ConcurrencyStamp], [a].[Name], [a].[NormalizedName]&#xD;
+      FROM [AspNetRoles] AS [a]&#xD;
+      WHERE [a].[NormalizedName] = @__normalizedName_0&#xD;
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]&#xD;
+      Executed DbCommand (0ms) [Parameters=[@__role_Id_0='?' (Size = 450)], CommandType='Text', CommandTimeout='30']&#xD;
+      SELECT [a].[ClaimType], [a].[ClaimValue]&#xD;
+      FROM [AspNetRoleClaims] AS [a]&#xD;
+      WHERE [a].[RoleId] = @__role_Id_0&#xD;
+info: CafeteriaMVC.Controllers.AccountController[0]&#xD;
+      El usuario cliente.qa.14f6c233e27b4be3a06c16873e3ba006@cafeteria.com inici� sesi�n.&#xD;
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]&#xD;
+      Executed DbCommand (0ms) [Parameters=[@__normalizedUserName_0='?' (Size = 256)], CommandType='Text', CommandTimeout='30']&#xD;
+      SELECT TOP(1) [a].[Id], [a].[AccessFailedCount], [a].[ConcurrencyStamp], [a].[Email], [a].[EmailConfirmed], [a].[LockoutEnabled], [a].[LockoutEnd], [a].[NombreCompleto], [a].[NormalizedEmail], [a].[NormalizedUserName], [a].[PasswordHash], [a].[PhoneNumber], [a].[PhoneNumberConfirmed], [a].[SecurityStamp], [a].[TwoFactorEnabled], [a].[UserName]&#xD;
+      FROM [AspNetUsers] AS [a]&#xD;
+      WHERE [a].[NormalizedUserName] = @__normalizedUserName_0&#xD;
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]&#xD;
+      Executed DbCommand (0ms) [Parameters=[@__user_Id_0='?' (Size = 450)], CommandType='Text', CommandTimeout='30']&#xD;
+      SELECT [a].[Id], [a].[ClaimType], [a].[ClaimValue], [a].[UserId]&#xD;
+      FROM [AspNetUserClaims] AS [a]&#xD;
+      WHERE [a].[UserId] = @__user_Id_0&#xD;
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]&#xD;
+      Executed DbCommand (0ms) [Parameters=[@__userId_0='?' (Size = 450)], CommandType='Text', CommandTimeout='30']&#xD;
+      SELECT [a0].[Name]&#xD;
+      FROM [AspNetUserRoles] AS [a]&#xD;
+      INNER JOIN [AspNetRoles] AS [a0] ON [a].[RoleId] = [a0].[Id]&#xD;
+      WHERE [a].[UserId] = @__userId_0&#xD;
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]&#xD;
+      Executed DbCommand (0ms) [Parameters=[@__normalizedName_0='?' (Size = 256)], CommandType='Text', CommandTimeout='30']&#xD;
+      SELECT TOP(1) [a].[Id], [a].[ConcurrencyStamp], [a].[Name], [a].[NormalizedName]&#xD;
+      FROM [AspNetRoles] AS [a]&#xD;
+      WHERE [a].[NormalizedName] = @__normalizedName_0&#xD;
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]&#xD;
+      Executed DbCommand (1ms) [Parameters=[@__role_Id_0='?' (Size = 450)], CommandType='Text', CommandTimeout='30']&#xD;
+      SELECT [a].[ClaimType], [a].[ClaimValue]&#xD;
+      FROM [AspNetRoleClaims] AS [a]&#xD;
+      WHERE [a].[RoleId] = @__role_Id_0&#xD;
+info: CafeteriaMVC.Controllers.AccountController[0]&#xD;
+      El usuario admin@cafeteria.com inici� sesi�n.&#xD;
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]&#xD;
+      Executed DbCommand (1ms) [Parameters=[], CommandType='Text', CommandTimeout='30']&#xD;
+      SELECT CASE&#xD;
+          WHEN EXISTS (&#xD;
+              SELECT 1&#xD;
+              FROM [Categorias] AS [c]) THEN CAST(1 AS bit)&#xD;
+          ELSE CAST(0 AS bit)&#xD;
+      END&#xD;
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]&#xD;
+      Executed DbCommand (0ms) [Parameters=[], CommandType='Text', CommandTimeout='30']&#xD;
+      SELECT [c].[Id], [c].[Descripcion], [c].[Nombre]&#xD;
+      FROM [Categorias] AS [c]&#xD;
+      ORDER BY [c].[Nombre]&#xD;
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]&#xD;
+      Executed DbCommand (0ms) [Parameters=[], CommandType='Text', CommandTimeout='30']&#xD;
+      SELECT [c].[Id], [c].[Descripcion], [c].[Nombre]&#xD;
+      FROM [Categorias] AS [c]&#xD;
+      ORDER BY [c].[Nombre]&#xD;
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]&#xD;
+      Executed DbCommand (0ms) [Parameters=[@__id_0='?' (DbType = Int32)], CommandType='Text', CommandTimeout='30']&#xD;
+      SELECT TOP(1) [p].[Id], [p].[CategoriaId], [p].[Descripcion], [p].[Disponible], [p].[ImagenUrl], [p].[Nombre], [p].[Precio], [c].[Id], [c].[Descripcion], [c].[Nombre]&#xD;
+      FROM [Productos] AS [p]&#xD;
+      INNER JOIN [Categorias] AS [c] ON [p].[CategoriaId] = [c].[Id]&#xD;
+      WHERE [p].[Id] = @__id_0&#xD;
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]&#xD;
+      Executed DbCommand (1ms) [Parameters=[@__normalizedUserName_0='?' (Size = 256)], CommandType='Text', CommandTimeout='30']&#xD;
+      SELECT TOP(1) [a].[Id], [a].[AccessFailedCount], [a].[ConcurrencyStamp], [a].[Email], [a].[EmailConfirmed], [a].[LockoutEnabled], [a].[LockoutEnd], [a].[NombreCompleto], [a].[NormalizedEmail], [a].[NormalizedUserName], [a].[PasswordHash], [a].[PhoneNumber], [a].[PhoneNumberConfirmed], [a].[SecurityStamp], [a].[TwoFactorEnabled], [a].[UserName]&#xD;
+      FROM [AspNetUsers] AS [a]&#xD;
+      WHERE [a].[NormalizedUserName] = @__normalizedUserName_0&#xD;
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]&#xD;
+      Executed DbCommand (0ms) [Parameters=[@__user_Id_0='?' (Size = 450)], CommandType='Text', CommandTimeout='30']&#xD;
+      SELECT [a].[Id], [a].[ClaimType], [a].[ClaimValue], [a].[UserId]&#xD;
+      FROM [AspNetUserClaims] AS [a]&#xD;
+      WHERE [a].[UserId] = @__user_Id_0&#xD;
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]&#xD;
+      Executed DbCommand (0ms) [Parameters=[@__userId_0='?' (Size = 450)], CommandType='Text', CommandTimeout='30']&#xD;
+      SELECT [a0].[Name]&#xD;
+      FROM [AspNetUserRoles] AS [a]&#xD;
+      INNER JOIN [AspNetRoles] AS [a0] ON [a].[RoleId] = [a0].[Id]&#xD;
+      WHERE [a].[UserId] = @__userId_0&#xD;
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]&#xD;
+      Executed DbCommand (0ms) [Parameters=[@__normalizedName_0='?' (Size = 256)], CommandType='Text', CommandTimeout='30']&#xD;
+      SELECT TOP(1) [a].[Id], [a].[ConcurrencyStamp], [a].[Name], [a].[NormalizedName]&#xD;
+      FROM [AspNetRoles] AS [a]&#xD;
+      WHERE [a].[NormalizedName] = @__normalizedName_0&#xD;
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]&#xD;
+      Executed DbCommand (0ms) [Parameters=[@__role_Id_0='?' (Size = 450)], CommandType='Text', CommandTimeout='30']&#xD;
+      SELECT [a].[ClaimType], [a].[ClaimValue]&#xD;
+      FROM [AspNetRoleClaims] AS [a]&#xD;
+      WHERE [a].[RoleId] = @__role_Id_0&#xD;
+info: CafeteriaMVC.Controllers.AccountController[0]&#xD;
+      El usuario admin@cafeteria.com inici� sesi�n.&#xD;
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]&#xD;
+      Executed DbCommand (1ms) [Parameters=[], CommandType='Text', CommandTimeout='30']&#xD;
+      SELECT TOP(1) [c].[Id]&#xD;
+      FROM [Categorias] AS [c]&#xD;
+      WHERE [c].[Nombre] = N'Caf�s Calientes'&#xD;
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]&#xD;
+      Executed DbCommand (0ms) [Parameters=[], CommandType='Text', CommandTimeout='30']&#xD;
+      SELECT CASE&#xD;
+          WHEN EXISTS (&#xD;
+              SELECT 1&#xD;
+              FROM [Categorias] AS [c]) THEN CAST(1 AS bit)&#xD;
+          ELSE CAST(0 AS bit)&#xD;
+      END&#xD;
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]&#xD;
+      Executed DbCommand (0ms) [Parameters=[], CommandType='Text', CommandTimeout='30']&#xD;
+      SELECT [c].[Id], [c].[Descripcion], [c].[Nombre]&#xD;
+      FROM [Categorias] AS [c]&#xD;
+      ORDER BY [c].[Nombre]&#xD;
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]&#xD;
+      Executed DbCommand (1ms) [Parameters=[@__producto_CategoriaId_0='?' (DbType = Int32)], CommandType='Text', CommandTimeout='30']&#xD;
+      SELECT CASE&#xD;
+          WHEN EXISTS (&#xD;
+              SELECT 1&#xD;
+              FROM [Categorias] AS [c]&#xD;
+              WHERE [c].[Id] = @__producto_CategoriaId_0) THEN CAST(1 AS bit)&#xD;
+          ELSE CAST(0 AS bit)&#xD;
+      END&#xD;
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]&#xD;
+      Executed DbCommand (2ms) [Parameters=[@p0='?' (DbType = Int32), @p1='?' (Size = 300), @p2='?' (DbType = Boolean), @p3='?' (Size = 300), @p4='?' (Size = 80), @p5='?' (Precision = 10) (Scale = 2) (DbType = Decimal)], CommandType='Text', CommandTimeout='30']&#xD;
+      SET IMPLICIT_TRANSACTIONS OFF;&#xD;
+      SET NOCOUNT ON;&#xD;
+      INSERT INTO [Productos] ([CategoriaId], [Descripcion], [Disponible], [ImagenUrl], [Nombre], [Precio])&#xD;
+      OUTPUT INSERTED.[Id]&#xD;
+      VALUES (@p0, @p1, @p2, @p3, @p4, @p5);&#xD;
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]&#xD;
+      Executed DbCommand (2ms) [Parameters=[@__nombre_0='?' (Size = 80)], CommandType='Text', CommandTimeout='30']&#xD;
+      SELECT TOP(2) [p].[Id], [p].[CategoriaId], [p].[Descripcion], [p].[Disponible], [p].[ImagenUrl], [p].[Nombre], [p].[Precio]&#xD;
+      FROM [Productos] AS [p]&#xD;
+      WHERE [p].[Nombre] = @__nombre_0&#xD;
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]&#xD;
+      Executed DbCommand (1ms) [Parameters=[], CommandType='Text', CommandTimeout='30']&#xD;
+      SELECT TOP(1) [c].[Id]&#xD;
+      FROM [Categorias] AS [c]&#xD;
+      WHERE [c].[Nombre] = N'Bebidas Fr�as'&#xD;
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]&#xD;
+      Executed DbCommand (1ms) [Parameters=[@__categoriaId_Value_0='?' (DbType = Int32)], CommandType='Text', CommandTimeout='30']&#xD;
+      SELECT [p].[Id], [p].[CategoriaId], [p].[Descripcion], [p].[Disponible], [p].[ImagenUrl], [p].[Nombre], [p].[Precio], [c].[Id], [c].[Descripcion], [c].[Nombre]&#xD;
+      FROM [Productos] AS [p]&#xD;
+      INNER JOIN [Categorias] AS [c] ON [p].[CategoriaId] = [c].[Id]&#xD;
+      WHERE [p].[CategoriaId] = @__categoriaId_Value_0&#xD;
+      ORDER BY [p].[Disponible] DESC, [p].[Nombre]&#xD;
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]&#xD;
+      Executed DbCommand (0ms) [Parameters=[], CommandType='Text', CommandTimeout='30']&#xD;
+      SELECT [c].[Id], [c].[Descripcion], [c].[Nombre]&#xD;
+      FROM [Categorias] AS [c]&#xD;
+      ORDER BY [c].[Nombre]&#xD;
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]&#xD;
+      Executed DbCommand (0ms) [Parameters=[], CommandType='Text', CommandTimeout='30']&#xD;
+      SELECT COUNT(*)&#xD;
+      FROM [Productos] AS [p]&#xD;
+[xUnit.net 00:00:07.20]   Finished:    CafeteriaMVC.Tests&#xD;
+</StdOut>
+    </Output>
+    <CollectorDataEntries>
+      <Collector agentName="FERNANDOPEÑAROD" uri="datacollector://microsoft/CoverletCodeCoverage/1.0" collectorDisplayName="XPlat code coverage">
+        <UriAttachments>
+          <UriAttachment>
+            <A href="FERNANDOPEÑAROD\coverage.cobertura.xml"></A>
+          </UriAttachment>
+        </UriAttachments>
+      </Collector>
+    </CollectorDataEntries>
+  </ResultSummary>
+</TestRun>
