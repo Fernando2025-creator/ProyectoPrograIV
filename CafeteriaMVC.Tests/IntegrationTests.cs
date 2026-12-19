@@ -266,6 +266,254 @@ public class IntegrationTests : IClassFixture<CafeteriaWebApplicationFactory>
         Assert.True(await dbVerificacion.Categorias.AnyAsync(c => c.Id == categoriaId));
     }
 
+    [Fact]
+    public async Task Registro_CasillaTerminos_NoUsaValidacionRangeIncompatible()
+    {
+        var client = CreateClient();
+        var html = Decode(await client.GetStringAsync("/Account/Registro"));
+
+        Assert.Contains("AceptaTerminos", html);
+        Assert.DoesNotContain("data-val-range", html);
+    }
+
+    [Fact]
+    public async Task Registro_SinAceptarTerminos_MuestraError()
+    {
+        var client = CreateClient(allowRedirects: false);
+        var token = await GetTokenAsync(client, "/Account/Registro");
+        var email = $"cliente.terminos.{Guid.NewGuid():N}@cafeteria.com";
+
+        var response = await client.PostAsync("/Account/Registro", Form(
+            ("NombreCompleto", "Cliente Prueba Terminos"),
+            ("Email", email),
+            ("Password", "Cliente123*"),
+            ("ConfirmarPassword", "Cliente123*"),
+            ("AceptaTerminos", "false"),
+            ("__RequestVerificationToken", token)));
+
+        var html = Decode(await response.Content.ReadAsStringAsync());
+
+        Assert.Equal(HttpStatusCode.OK, response.StatusCode);
+        Assert.Contains("Debes aceptar", html);
+
+        using var scope = _factory.Services.CreateScope();
+        var userManager = scope.ServiceProvider.GetRequiredService<UserManager<ApplicationUser>>();
+        Assert.Null(await userManager.FindByEmailAsync(email));
+    }
+
+    [Fact]
+    public async Task Registro_ConTerminosAceptados_CreaCliente()
+    {
+        var client = CreateClient(allowRedirects: false);
+        var token = await GetTokenAsync(client, "/Account/Registro");
+        var email = $"cliente.registro.{Guid.NewGuid():N}@cafeteria.com";
+
+        var response = await client.PostAsync("/Account/Registro", Form(
+            ("NombreCompleto", "Cliente Registro QA"),
+            ("Email", email),
+            ("Password", "Cliente123*"),
+            ("ConfirmarPassword", "Cliente123*"),
+            ("AceptaTerminos", "true"),
+            ("__RequestVerificationToken", token)));
+
+        Assert.Equal(HttpStatusCode.Redirect, response.StatusCode);
+
+        using var scope = _factory.Services.CreateScope();
+        var userManager = scope.ServiceProvider.GetRequiredService<UserManager<ApplicationUser>>();
+        var usuario = await userManager.FindByEmailAsync(email);
+
+        Assert.NotNull(usuario);
+        Assert.True(await userManager.IsInRoleAsync(usuario!, SeedData.RolCliente));
+    }
+
+    [Fact]
+    public async Task Login_NoMuestraCredencialesDemo()
+    {
+        var client = CreateClient();
+        var html = Decode(await client.GetStringAsync("/Account/Login"));
+
+        Assert.DoesNotContain("admin@cafeteria.com", html);
+        Assert.DoesNotContain("Admin123*", html);
+        Assert.DoesNotContain("Cuenta demo", html);
+        Assert.DoesNotContain("usarCredenciales", html);
+    }
+
+    [Fact]
+    public async Task Carrito_AgregarProducto_DevuelveJsonYResumen()
+    {
+        var client = CreateClient();
+
+        int productoId;
+        string nombre;
+        using (var scope = _factory.Services.CreateScope())
+        {
+            var db = scope.ServiceProvider.GetRequiredService<ApplicationDbContext>();
+            var producto = await db.Productos
+                .Where(p => p.Disponible && p.Stock > 0)
+                .OrderBy(p => p.Id)
+                .FirstAsync();
+            productoId = producto.Id;
+            nombre = producto.Nombre;
+        }
+
+        var token = await GetTokenAsync(client, "/");
+        var respuesta = await PostAjaxAsync(client, "/Carrito/Agregar", Form(
+            ("id", productoId.ToString()),
+            ("cantidad", "2"),
+            ("__RequestVerificationToken", token)));
+
+        Assert.Equal(HttpStatusCode.OK, respuesta.StatusCode);
+        var json = await respuesta.Content.ReadAsStringAsync();
+        Assert.Contains("\"ok\":true", json);
+        Assert.Contains("\"cantidad\":2", json);
+
+        var html = Decode(await client.GetStringAsync("/Carrito/Index"));
+        Assert.Contains(nombre, html);
+        Assert.Contains("Bs", html);
+        Assert.Contains("unidades", html);
+    }
+
+    [Fact]
+    public async Task Checkout_Confirmado_DescuenteStockYVacieElCarrito()
+    {
+        var client = CreateClient(allowRedirects: false);
+
+        int productoId;
+        int stockInicial;
+        using (var scope = _factory.Services.CreateScope())
+        {
+            var db = scope.ServiceProvider.GetRequiredService<ApplicationDbContext>();
+            var producto = await db.Productos
+                .Where(p => p.Disponible && p.Stock >= 3)
+                .OrderBy(p => p.Id)
+                .FirstAsync();
+            productoId = producto.Id;
+            stockInicial = producto.Stock;
+        }
+
+        var tokenCatalogo = await GetTokenAsync(client, "/");
+        var agregado = await PostAjaxAsync(client, "/Carrito/Agregar", Form(
+            ("id", productoId.ToString()),
+            ("cantidad", "2"),
+            ("__RequestVerificationToken", tokenCatalogo)));
+        Assert.Contains("\"ok\":true", await agregado.Content.ReadAsStringAsync());
+
+        var tokenCheckout = await GetTokenAsync(client, "/Carrito/Checkout");
+        var response = await client.PostAsync("/Carrito/Checkout", Form(
+            ("Nombre", "Cliente Checkout QA"),
+            ("Email", "checkout.qa@cafeteria.com"),
+            ("Telefono", ""),
+            ("Notas", "Sin azúcar"),
+            ("MetodoPago", "Retiro en tienda"),
+            ("__RequestVerificationToken", tokenCheckout)));
+
+        Assert.Equal(HttpStatusCode.Redirect, response.StatusCode);
+        var ubicacion = response.Headers.Location!.ToString();
+        Assert.Contains("/Carrito/Confirmacion/", ubicacion);
+
+        var coincideId = Regex.Match(ubicacion, @"/(\d+)$");
+        Assert.True(coincideId.Success, "La redirección no incluyó el id del pedido.");
+        var pedidoId = int.Parse(coincideId.Groups[1].Value);
+
+        using (var scope = _factory.Services.CreateScope())
+        {
+            var db = scope.ServiceProvider.GetRequiredService<ApplicationDbContext>();
+            var pedido = await db.Pedidos
+                .Include(p => p.Detalles)
+                .AsNoTracking()
+                .FirstAsync(p => p.Id == pedidoId);
+
+            Assert.Single(pedido.Detalles);
+            Assert.Equal(productoId, pedido.Detalles.First().ProductoId);
+            Assert.Equal(2, pedido.Detalles.First().Cantidad);
+            Assert.StartsWith("CA-", pedido.Codigo);
+            Assert.Equal("Retiro en tienda", pedido.MetodoPago);
+
+            var stockFinal = await db.Productos
+                .Where(p => p.Id == productoId)
+                .Select(p => p.Stock)
+                .SingleAsync();
+            Assert.Equal(stockInicial - 2, stockFinal);
+        }
+
+        var htmlCarrito = Decode(await client.GetStringAsync("/Carrito/Index"));
+        Assert.Contains("Tu carrito está vacío", htmlCarrito);
+    }
+
+    [Fact]
+    public async Task Carrito_ProductoSinStock_DevuelveError()
+    {
+        var client = CreateClient();
+
+        int productoId;
+        int categoriaId;
+        using (var scope = _factory.Services.CreateScope())
+        {
+            var db = scope.ServiceProvider.GetRequiredService<ApplicationDbContext>();
+            categoriaId = await db.Categorias.Select(c => c.Id).FirstAsync();
+            var producto = new Producto
+            {
+                Nombre = $"Sin stock QA {Guid.NewGuid():N}",
+                Descripcion = "Producto temporal sin inventario para la prueba.",
+                Precio = 10m,
+                ImagenUrl = "/images/productos/placeholder.svg",
+                Disponible = true,
+                Stock = 0,
+                CategoriaId = categoriaId
+            };
+            db.Productos.Add(producto);
+            await db.SaveChangesAsync();
+            productoId = producto.Id;
+        }
+
+        try
+        {
+            var token = await GetTokenAsync(client, "/");
+            var respuesta = await PostAjaxAsync(client, "/Carrito/Agregar", Form(
+                ("id", productoId.ToString()),
+                ("cantidad", "1"),
+                ("__RequestVerificationToken", token)));
+
+            Assert.Equal(HttpStatusCode.OK, respuesta.StatusCode);
+            var json = await respuesta.Content.ReadAsStringAsync();
+            Assert.Contains("\"ok\":false", json);
+            Assert.Contains("disponible", json);
+        }
+        finally
+        {
+            using var scope = _factory.Services.CreateScope();
+            var db = scope.ServiceProvider.GetRequiredService<ApplicationDbContext>();
+            var temporal = await db.Productos.FindAsync(productoId);
+            if (temporal is not null)
+            {
+                db.Productos.Remove(temporal);
+                await db.SaveChangesAsync();
+            }
+        }
+    }
+
+    [Fact]
+    public async Task Checkout_SinCarrito_RedirigeAlCarrito()
+    {
+        var client = CreateClient(allowRedirects: false);
+
+        var response = await client.GetAsync("/Carrito/Checkout");
+
+        Assert.Equal(HttpStatusCode.Redirect, response.StatusCode);
+        Assert.Contains("/Carrito", response.Headers.Location!.ToString());
+        Assert.DoesNotContain("Checkout", response.Headers.Location!.ToString());
+    }
+
+    private static async Task<HttpResponseMessage> PostAjaxAsync(
+        HttpClient client,
+        string url,
+        FormUrlEncodedContent content)
+    {
+        using var request = new HttpRequestMessage(HttpMethod.Post, url) { Content = content };
+        request.Headers.Add("X-Requested-With", "XMLHttpRequest");
+        return await client.SendAsync(request);
+    }
+
     private HttpClient CreateClient(bool allowRedirects = true)
     {
         return _factory.CreateClient(new WebApplicationFactoryClientOptions

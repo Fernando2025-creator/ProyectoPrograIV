@@ -79,6 +79,7 @@ namespace CafeteriaMVC.Data
                         Precio = 12,
                         ImagenUrl = "/images/productos/espresso.svg",
                         Disponible = true,
+                        Stock = 18,
                         CategoriaId = calientes.Id
                     },
                     new Producto
@@ -88,6 +89,7 @@ namespace CafeteriaMVC.Data
                         Precio = 18,
                         ImagenUrl = "/images/productos/capuchino.svg",
                         Disponible = true,
+                        Stock = 12,
                         CategoriaId = calientes.Id
                     },
                     new Producto
@@ -97,6 +99,7 @@ namespace CafeteriaMVC.Data
                         Precio = 22,
                         ImagenUrl = "/images/productos/latte-vainilla.svg",
                         Disponible = true,
+                        Stock = 9,
                         CategoriaId = calientes.Id
                     },
                     new Producto
@@ -106,6 +109,7 @@ namespace CafeteriaMVC.Data
                         Precio = 25,
                         ImagenUrl = "/images/productos/mocha.svg",
                         Disponible = true,
+                        Stock = 7,
                         CategoriaId = calientes.Id
                     },
                     new Producto
@@ -115,6 +119,7 @@ namespace CafeteriaMVC.Data
                         Precio = 20,
                         ImagenUrl = "/images/productos/cold-brew.svg",
                         Disponible = true,
+                        Stock = 15,
                         CategoriaId = frias.Id
                     },
                     new Producto
@@ -124,6 +129,7 @@ namespace CafeteriaMVC.Data
                         Precio = 28,
                         ImagenUrl = "/images/productos/frappe-caramelo.svg",
                         Disponible = true,
+                        Stock = 6,
                         CategoriaId = frias.Id
                     },
                     new Producto
@@ -133,6 +139,7 @@ namespace CafeteriaMVC.Data
                         Precio = 26,
                         ImagenUrl = "/images/productos/iced-matcha.svg",
                         Disponible = true,
+                        Stock = 11,
                         CategoriaId = frias.Id
                     },
                     new Producto
@@ -142,6 +149,7 @@ namespace CafeteriaMVC.Data
                         Precio = 15,
                         ImagenUrl = "/images/productos/americano-helado.svg",
                         Disponible = true,
+                        Stock = 14,
                         CategoriaId = frias.Id
                     });
 
@@ -166,3 +174,5 @@ namespace CafeteriaMVC.Data
         }
     }
 }
+
+

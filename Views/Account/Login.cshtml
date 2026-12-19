@@ -16,17 +16,6 @@
                         disfrutar de tu bebida favorita.
                     </p>
                 </div>
-
-                <div class="auth-demo">
-                    <div class="auth-demo-title">
-                        <span>Cuenta demo de administrador</span>
-                        <button type="button" id="usarCredenciales" class="btn btn-crema btn-sm py-1 px-2">
-                            Usar
-                        </button>
-                    </div>
-                    <code><i class="bi bi-envelope me-2"></i>admin@cafeteria.com</code>
-                    <code><i class="bi bi-key me-2"></i>Admin123*</code>
-                </div>
             </aside>
 
             <div class="auth-form">
@@ -80,11 +69,4 @@
 
 @section Scripts {
     <partial name="_ValidationScriptsPartial" />
-    <script>
-        document.getElementById("usarCredenciales").addEventListener("click", function () {
-            document.getElementById("Email").value = "admin@cafeteria.com";
-            document.getElementById("Password").value = "Admin123*";
-            document.getElementById("Password").focus();
-        });
-    </script>
 }

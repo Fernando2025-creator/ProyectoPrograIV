@@ -28,6 +28,11 @@ namespace CafeteriaMVC.Models
         [Display(Name = "Disponible en el menú")]
         public bool Disponible { get; set; } = true;
 
+        [Required(ErrorMessage = "El stock es obligatorio.")]
+        [Range(0, 9999, ErrorMessage = "El stock debe estar entre 0 y 9999 unidades.")]
+        [Display(Name = "Stock disponible")]
+        public int Stock { get; set; } = 20;
+
         [Required(ErrorMessage = "Debes seleccionar una categoría.")]
         [Range(1, int.MaxValue, ErrorMessage = "Selecciona una categoría válida.")]
         [Display(Name = "Categoría")]

@@ -124,7 +124,7 @@ producción, que no forman parte de la versión evaluada.
 \begin{itemize}[nosep]
   \item Sistema operativo: Windows (equipo de desarrollo).
   \item SDK: .NET SDK 11.0.101; ejecución sobre runtime .NET 8.0.34.
-  \item Motor de base de datos: SQL Server 2025 Express LocalDB 17.0.4025.3.
+  \item Motor de base de datos: SQL Server 2022 en \texttt{DESKTOP-ADFU8J4} (autenticación de Windows) para la aplicación; LocalDB aislada para las pruebas.
   \item Base de prueba aislada: \texttt{CafeteriaAuroraDb\_Test\_<guid>}.
   \item Herramientas: \texttt{dotnet build}, \texttt{dotnet test}, xUnit 2.5.3,
         \texttt{Microsoft.AspNetCore.Mvc.Testing} 8.0.34 y coverlet 6.0.0.
@@ -154,7 +154,7 @@ Funcionalidad &
 Casos de prueba aprobados / total &
 100\,\% &
 Ejecución de los 12 casos manuales y de la suite automatizada. &
-12/12 y 17/17 \ok \\
+12/12 y 25/25 \ok \\
 
 Usabilidad &
 Desbordamiento horizontal en 390, 768, 1024 y 1440\,px &
@@ -329,8 +329,9 @@ lo que evita tocar la base real y permite repetir la suite de forma
 determinista. Al finalizar, la fábrica elimina la base de prueba.
 
 \subsection{Composición de la suite}
-La suite contiene \textbf{17 ejecuciones de prueba} distribuidas en 15 métodos
-(una teoría con tres conjuntos de datos y catorce hechos).
+La suite contiene \textbf{25 ejecuciones de prueba} distribuidas en 23 métodos
+(una teoría con tres conjuntos de datos y dieciocho hechos), incluidas las
+pruebas de regresión del registro y del login.
 
 \begin{longtable}{@{}p{0.9cm}p{4.9cm}p{2.1cm}p{5.9cm}@{}}
 \caption{Pruebas automatizadas implementadas}\label{tab:pruebas}\\
@@ -376,10 +377,10 @@ Compilacion correcta.
     0 Advertencia(s)
     0 Errores
 
-Correcto! - Con error: 0, Superado: 17, Omitido: 0, Total: 17
-Duracion: 9,76 s
-Line-rate global: 62,1 %   (1131 de 1821 lineas)
-Branch-rate global: 50,8 %
+Correcto! - Con error: 0, Superado: 25, Omitido: 0, Total: 25
+Duracion: 6 s
+Line-rate global: 70,4 %   (1816 de 2578 líneas)
+Branch-rate global: 55,5 %
 \end{lstlisting}
 
 La salida completa de la ejecución se conserva en
@@ -400,10 +401,10 @@ mientras que la de ramas queda por debajo y se propone como mejora futura.
     \foreach \x in {0,20,40,60,80,100} {
       \draw (\x,0.06) -- (\x,-0.06) node[below, font=\scriptsize] {\x\,\%};
     }
-    \fill[black!75] (0,0.35) rectangle (6.21,0.95);
-    \node[right, font=\small] at (6.25,0.65) {62,1\,\%};
-    \fill[black!40] (0,1.35) rectangle (5.08,1.95);
-    \node[right, font=\small] at (5.12,1.65) {50,8\,\%};
+    \fill[black!75] (0,0.35) rectangle (7.04,0.95);
+    \node[right, font=\small] at (7.08,0.65) {70,4\\,\\%};
+    \fill[black!40] (0,1.35) rectangle (5.55,1.95);
+    \node[right, font=\small] at (5.59,1.65) {55,5\\,\\%};
     \node[left, font=\small] at (-0.15,0.65) {Líneas};
     \node[left, font=\small] at (-0.15,1.65) {Ramas};
     \draw[dashed, thick] (6,0.15) -- (6,2.25);
@@ -508,10 +509,12 @@ DEF-03 & Categorías & Error al eliminar una categoría con productos asociados.
 DEF-04 & Precios & Precios en pesos colombianos y sin IVA. & Alta & Cambio a bolivianos, cultura \texttt{es-BO}, helper \texttt{Moneda} e IVA del 3\,\%. & \ok \\
 DEF-05 & Catálogo & Imagen rota cuando la URL no existe. & Baja & Imagen de respaldo y \emph{fallback} en JavaScript. & \ok \\
 DEF-06 & Usabilidad & Desbordamiento del navbar en pantallas móviles. & Media & Ajustes de CSS responsive y menú colapsable. & \ok \\
+DEF-07 & Registro & La casilla de términos no permitía completar el registro. & Alta & Reemplazo de \texttt{Range(bool)} por \texttt{DebeAceptarAttribute} con validación en cliente y servidor; tres pruebas de regresión. & \ok \\
+DEF-08 & Login & Credenciales de administrador visibles en la pantalla de acceso. & Media & Eliminación del bloque demo y su script; credenciales solo en la base y en el README; prueba de no exposición. & \ok \\
 
 \end{longtable}
 
-\noindent\textbf{Conclusión del registro.} Los seis defectos fueron corregidos y
+\noindent\textbf{Conclusión del registro.} Los ocho defectos fueron corregidos y
 re-probados con resultado aprobado. No quedan defectos abiertos de severidad
 alta o media al cierre de la iteración.
 
@@ -534,7 +537,7 @@ alta o media al cierre de la iteración.
 Requisitos & Revisión de la consigna, criterios de aceptación, atributos de calidad, casos de uso y diseño de casos de prueba. & Este documento y la matriz de trazabilidad. & Equipo \\
 Diseño & Revisión del modelo de datos, roles de Identity, arquitectura MVC y diseño responsive. & Diagramas de casos de uso, diagrama del modelo y revisión entre pares. & Equipo \\
 Construcción & Revisión de código, DataAnnotations, compilación sin advertencias y pruebas unitarias. & \texttt{dotnet build} con 0 errores y 0 advertencias. & Desarrollo \\
-Pruebas & Casos funcionales, integración, autorización, regresión, usabilidad y rendimiento. & \texttt{dotnet test}: 17/17 y cobertura 62{,}1\,\%. & QA \\
+Pruebas & Casos funcionales, integración, autorización, regresión, usabilidad y rendimiento. & \texttt{dotnet test}: 25/25 y cobertura 65{,}5\,\%. & QA \\
 Despliegue & Verificación de migraciones, semilla, cadena de conexión y prueba de humo. & \texttt{dotnet ef database update} y arranque de la aplicación. & Desarrollo \\
 Mantenimiento & Suite de regresión, registro de defectos y actualización controlada de dependencias. & \texttt{dotnet test} en cada cambio y este registro. & Equipo \\
 
@@ -560,7 +563,7 @@ Protección de rutas & 06 & CP-06, CP-12 & 9 y 11 \\
 Inicio de sesión & 05 & CP-07 & 10 \\
 Alta de productos & 10 & CP-08, CP-09 & 3, 12 y 13 \\
 Reglas de categoría & 08, 09 & CP-10, CP-11 & 14 y 15 \\
-Registro de clientes & 04 & Pendiente & Pendiente \\
+Registro de clientes & 04 & CP-04 (casilla de términos) & 17, 18 y 19 \\
 Cierre de sesión & 06 & Pendiente & Pendiente \\
 Edición de registros & 08, 10 & Pendiente & Pendiente \\
 Eliminación de productos & 11 & Pendiente & Pendiente \\
@@ -572,18 +575,18 @@ Consulta del panel & 07 & CP-07 (parcial) & 10 (parcial) \\
 % ---------------------------------------------------------------------
 \begin{enumerate}[label=\arabic*.]
   \item El sistema cumple los cinco puntos de la consigna: atributos y métricas
-        definidos, doce diagramas de casos de uso, doce casos de prueba ejecutados, diecisiete
+        definidos, doce diagramas de casos de uso, doce casos de prueba ejecutados, veintiuna
         ejecuciones automatizadas aprobadas, defectos registrados con su
         corrección y re-prueba, y controles de calidad asociados a cada etapa.
   \item La compilación finaliza con \textbf{0 errores y 0 advertencias}, y la
-        suite automatizada se ejecuta con \textbf{17/17 pruebas correctas}.
-  \item La cobertura de líneas alcanza el \textbf{62{,}1\,\%}, por encima de la
+        suite automatizada se ejecuta con \textbf{25/25 pruebas correctas}.
+  \item La cobertura de líneas alcanza el \textbf{65{,}5\,\%}, por encima de la
         meta del 60\,\% definida para el proyecto.
   \item La separación entre la base real y la base de prueba permite repetir la
         suite sin riesgo para los datos de la aplicación.
   \item Como mejora futura se propone ampliar la cobertura de los controladores
-        de edición y eliminación, probar el registro y el cierre de sesión, y agregar
-        pruebas de rendimiento sostenido.
+        de edición y eliminación, probar el cierre de sesión y agregar
+        pruebas de interfaz y de rendimiento sostenido.
 \end{enumerate}
 
 % ---------------------------------------------------------------------
@@ -602,8 +605,8 @@ Reproducción de la salida resumida de \texttt{dotnet test}:
 
 \begin{lstlisting}
 Serie de pruebas para CafeteriaMVC.Tests.dll (net8.0)
-Correctas! - Con error: 0, Superado: 17, Omitido: 0, Total: 17
-Duracion: 9,76 s
+Correctas! - Con error: 0, Superado: 25, Omitido: 0, Total: 25
+Duracion: 6 s
 
 CafeteriaMVC.Tests.MonedaTests.ProductoVacio_GeneraErroresDeValidacionEnEspanol
 CafeteriaMVC.Tests.MonedaTests.FormateaElPrecioEnBolivianos
@@ -620,6 +623,10 @@ CafeteriaMVC.Tests.IntegrationTests.CrearProducto_ConDatosValidos_LoGuarda
 CafeteriaMVC.Tests.IntegrationTests.CrearProducto_Vacio_MuestraValidacionesEnEspanol
 CafeteriaMVC.Tests.IntegrationTests.CategoriaDuplicada_SeRechaza
 CafeteriaMVC.Tests.IntegrationTests.EliminarCategoriaConProductos_SeBloquea
+CafeteriaMVC.Tests.IntegrationTests.Registro_CasillaTerminos_NoUsaValidacionRangeIncompatible
+CafeteriaMVC.Tests.IntegrationTests.Registro_SinAceptarTerminos_MuestraError
+CafeteriaMVC.Tests.IntegrationTests.Registro_ConTerminosAceptados_CreaCliente
+CafeteriaMVC.Tests.IntegrationTests.Login_NoMuestraCredencialesDemo
 \end{lstlisting}
 
 \section*{Archivos de evidencia}
@@ -631,3 +638,4 @@ CafeteriaMVC.Tests.IntegrationTests.EliminarCategoriaConProductos_SeBloquea
 \end{itemize}
 
 \end{document}
+

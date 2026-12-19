@@ -1,0 +1,12 @@
+@inject CafeteriaMVC.Services.CarritoService Carrito
+@{
+    var cantidad = Carrito.Contar();
+    var activo = ViewContext.RouteData.Values["controller"]?.ToString() == "Carrito";
+}
+<a class="nav-link carrito-link @(activo ? "active" : "")" asp-controller="Carrito" asp-action="Index"
+   aria-label="Ver carrito, @cantidad @(cantidad == 1 ? "producto" : "productos")">
+    <i class="bi bi-bag"></i>
+    <span class="ms-1">Carrito</span>
+    <span id="carrito-badge" class="carrito-badge @(cantidad == 0 ? "d-none" : "")"
+          data-carrito-badge>@cantidad</span>
+</a>

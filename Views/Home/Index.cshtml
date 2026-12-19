@@ -149,7 +149,7 @@
                 <i class="bi bi-search"></i>
                 <label for="busqueda" class="visually-hidden">Buscar productos</label>
                 <input id="busqueda" type="search" name="busqueda" value="@Model.Busqueda"
-                       class="form-control" placeholder="Buscar por nombre..." autocomplete="off" />
+                       class="form-control" placeholder="Buscar por nombre o descripcion..." autocomplete="off" />
                 <button type="submit" class="btn btn-cafe">Buscar</button>
             </form>
         </div>
@@ -212,6 +212,27 @@
                                         <i class="bi bi-arrow-right"></i>
                                     </a>
                                 </div>
+
+                                @if (producto.Disponible && producto.Stock > 0)
+                                {
+                                    <form asp-controller="Carrito" asp-action="Agregar" method="post"
+                                          class="mt-3 js-carrito-form" data-carrito="agregar">
+                                        <input type="hidden" name="id" value="@producto.Id" />
+                                        <input type="hidden" name="cantidad" value="1" />
+                                        <button type="submit" class="btn btn-add-cart w-100">
+                                            <i class="bi bi-bag-plus me-1"></i>Agregar al carrito
+                                        </button>
+                                    </form>
+                                    <div class="stock-line">
+                                        <i class="bi bi-box-seam"></i>@producto.Stock unidades disponibles
+                                    </div>
+                                }
+                                else
+                                {
+                                    <div class="stock-line stock-line--out">
+                                        <i class="bi bi-x-circle"></i>Sin stock para pedir
+                                    </div>
+                                }
                             </div>
                         </article>
                     </div>

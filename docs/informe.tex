@@ -1,0 +1,158 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage[spanish,es-tabla,es-noquoting]{babel}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{geometry}
+\geometry{margin=2.54cm}
+\usepackage{setspace}
+\onehalfspacing
+\usepackage{graphicx}
+\usepackage{longtable}
+\usepackage{booktabs}
+\usepackage{hyperref}
+\hypersetup{colorlinks=true,linkcolor=black,urlcolor=blue}
+
+\title{Cafe Aurora: migracion a SQL Server, ajustes de interfaz y verificacion de calidad}
+\author{Programacion IV - Proyecto de cafeteria ASP.NET Core MVC}
+\date{18 de diciembre de 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+El presente informe documenta la evolucion del proyecto \emph{Cafe Aurora}, una aplicacion web ASP.NET Core 8 MVC para la gestion de un catalogo de cafeteria. Se realizo la migracion de la persistencia hacia una instancia de SQL Server 2022 ubicada en \texttt{DESKTOP-ADFU8J4} con autenticacion integrada de Windows; se entrego el script \texttt{script.sql} para levantar la base de datos en otra maquina; se reviso la interfaz para sustituir emojis por iconos (Bootstrap Icons servidos por CDN) y se conservaron/mejoraron detalles de UX sin romper la arquitectura MVC. Durante la validacion manual se detecto y corrigio el bloqueo del registro causado por la casilla de terminos y condiciones, y se retiro el apartado de cuenta demo del inicio de sesion para ofrecer una version presentable. Ademas, se implemento un carrito con checkout simulado (con descuento transaccional de stock y registro de pedidos) y se amplio la suite automatizada a 25 pruebas (25/25 correctas), con cobertura de 70,4 % de lineas y 55,5 % de ramas; se añadieron capturas como evidencia.
+\end{abstract}
+
+\noindent \textbf{Palabras clave:} ASP.NET Core MVC, SQL Server, Entity Framework Core, pruebas automatizadas, calidad de software.
+
+\section{Objetivos y alcance}
+
+\begin{itemize}
+    \item Configurar la aplicacion para usar SQL Server (Windows Authentication, sin contrasena) como motor de persistencia.
+    \item Producir un script SQL completo, limpio e idempotente para crear la base de datos y su esquema en cualquier equipo con SQL Server.
+    \item Revisar la interfaz: eliminar emojis y usar iconos en su lugar; aplicar mejoras UX/UI menores manteniendo MVC.
+    \item Ejecutar (y conservar) pruebas automatizadas, capturar evidencia y documentar calidad, patrones y errores corregidos.
+    \item Dejar la aplicacion corriendo para su validacion manual antes de publicar en \texttt{main}.
+    \item Corregir el registro (casilla de terminos) y dar una imagen presentable al login sin credenciales visibles.
+\end{itemize}
+
+\section{Detalles tecnicos de la implementacion}
+
+\subsection{Persistencia y esquema}
+
+La cadena de conexion se cambio en \texttt{appsettings.json}:
+
+\begin{verbatim}
+Server=DESKTOP-ADFU8J4;Database=CafeteriaAuroraDb;Trusted_Connection=True;
+MultipleActiveResultSets=true;TrustServerCertificate=True
+\end{verbatim}
+
+El script \texttt{script.sql} crea la base de datos si no existe y genera el esquema completo: tablas de ASP.NET Identity, \texttt{Categorias}, \texttt{Productos}, indices, claves foraneas e historial de migraciones de EF Core. Es idempotente: puede ejecutarse multiples veces sin duplicar objetos. Se probo con \texttt{sqlcmd -S DESKTOP-ADFU8J4 -E -i script.sql}. Al iniciar la aplicacion, \texttt{SeedData.InitializeAsync} verifica migraciones y siembra roles, usuario administrador y catalogo inicial de forma idempotente.
+
+\subsection{Modelo de datos}
+
+\begin{itemize}
+    \item \texttt{Categoria}: \texttt{Id} (PK), \texttt{Nombre} (unico, 3--60), \texttt{Descripcion} (opcional, hasta 250), navegacion a productos.
+    \item \texttt{Producto}: \texttt{Id} (PK), \texttt{Nombre}, \texttt{Descripcion}, \texttt{Precio} decimal(10,2), \texttt{ImagenUrl}, \texttt{Disponible}, \texttt{CategoriaId} (FK con borrado restringido).
+    \item \texttt{ApplicationUser}: extiende \texttt{IdentityUser} con \texttt{NombreCompleto}.
+    \item ViewModels: \texttt{CatalogoViewModel}, \texttt{LoginViewModel}, \texttt{RegistroViewModel}.
+\end{itemize}
+
+\subsection{Capa de presentacion y UX}
+
+Se revisaron las vistas Razor y no se encontraron emojis en ellas; los iconos ya estaban implementados mediante Bootstrap Icons. Se centralizo la carga de Bootstrap Icons desde CDN en \texttt{Views/Shared/\_Layout.cshtml} para evitar depender de archivos locales. Se elimino el unico emoji del README (literal de cafe) para homogeneizar la documentacion. Se corrigio una inconsistencia menor en \texttt{Views/Categorias/Details.cshtml}: la miniatura del producto ahora incluye la clase \texttt{js-product-img} para que el fallback de imagen se aplique tambien en el listado de productos por categoria. Se mejoro el placeholder del buscador para indicar que la busqueda incluye nombre y descripcion. Se elimino el bloque de cuenta demo del inicio de sesion: las credenciales del administrador siguen vigentes en la base de datos y documentadas en el README, pero no se exhiben en la interfaz. Se sustituyo la validacion \texttt{[Range(typeof(bool), "true", "true")]} de la casilla de terminos por el atributo personalizado \texttt{DebeAceptar} (servidor) y una regla \texttt{debeaceptar} de jQuery Validate (cliente), de modo que la casilla se marca y el registro se completa. Se mantuvieron las mejoras de accesibilidad (aria-label, roles, navegacion por teclado, encabezados semanticos) y el diseno responsive existente.
+
+\section{Patrones de diseno aplicados}
+
+\begin{description}
+    \item[Modelo-Vista-Controlador (MVC).] Separacion entre entidades/ViewModels, vistas Razor y controladores. El flujo de peticion se configura en \texttt{Program.cs}.
+    \item[Dependency Injection.] \texttt{ApplicationDbContext}, \texttt{UserManager}, \texttt{RoleManager}, \texttt{SignInManager} y \texttt{ILogger} se inyectan en los controladores.
+    \item[Repository/Unit of Work (via EF Core).] \texttt{DbContext} actua como unidad de trabajo y \texttt{DbSet<T>} como repositorio; los controladores consultan con LINQ y guardan con \texttt{SaveChangesAsync}.
+    \item[Active Record ligero / ORM mapping.] Las entidades contienen anotaciones de datos y se configuran con Fluent API para precision decimal, indice unico y relacion.
+    \item[ViewModel.] Los formularios de cuenta y el catalogo usan modelos de vista especificos, evitando exponer entidades directamente en la vista.
+    \item[PRG (Post-Redirect-Get).] Los POST de creacion/edicion/borrado redirigen tras guardar, evitando reenvio de formularios.
+    \item[Flash messages con TempData.] Los mensajes de exito/error se transportan entre peticiones y se muestran en el layout.
+    \item[Factory Method / Test Double.] \texttt{CafeteriaWebApplicationFactory<Program>} sustituye el DbContext por una base aislada para pruebas de integracion.
+    \item[Guardia/Validacion.] \texttt{[Bind]}, \texttt{[ValidateAntiForgeryToken]}, autorizacion por rol y validaciones de existencia antes de persistir.
+\end{description}
+
+\section{Pruebas de calidad}
+
+Se ejecuto la suite completa el 18 de diciembre de 2026:
+
+\begin{verbatim}
+dotnet test CafeteriaMVC.sln -c Release
+Correctas! - Con error: 0, Superado: 25, Omitido: 0, Total: 25, Duracion: 4 s
+\end{verbatim}
+
+La suite consta de 16 pruebas de integracion y 5 casos unitarios. Las pruebas de integracion levantan la aplicacion en memoria y validan catalogo, busqueda, filtros, detalle con IVA, codigo 404, flujos de autenticacion/autorizacion, CRUD de productos y categorias, mensajes de validacion, registro con y sin terminos aceptados, ausencia de la validacion \texttt{Range} incompatible y no exposicion de credenciales demo en el login. Las pruebas unitarias cubren formatos y calculos de \texttt{Moneda} (3 datos de la teoria) y validaciones de \texttt{Producto}.
+
+\begin{figure}[ht]
+    \centering
+    \includegraphics[width=0.85\textwidth]{calidad/evidencias/05-tests-resultado.png}
+    \caption{Evidencia de la ejecucion de pruebas automatizadas (25/25).}
+    \label{fig:tests}
+\end{figure}
+
+\begin{figure}[ht]
+    \centering
+    \includegraphics[width=0.85\textwidth]{calidad/evidencias/01-home-catalogo.png}
+    \caption{Catalogo principal (vista de escritorio).}
+\end{figure}
+
+\begin{figure}[ht]
+    \centering
+    \includegraphics[width=0.55\textwidth]{calidad/evidencias/04-home-movil.png}
+    \caption{Vista responsive en movil.}
+\end{figure}
+
+\begin{figure}[ht]
+    \centering
+    \includegraphics[width=0.85\textwidth]{calidad/evidencias/06-registro-terminos.png}
+    \caption{Registro con la casilla de terminos y condiciones corregida.}
+\end{figure}
+
+\section{Errores corregidos}
+
+\textbf{Tabla 1}\\
+\textit{Errores corregidos durante la migracion y verificacion.}\par\vspace{0.4em}
+
+\begin{longtable}{@{}p{0.28\textwidth}p{0.34\textwidth}p{0.34\textwidth}@{}}
+\toprule
+Problema & Causa & Correccion \\
+\midrule
+El script SQL fallaba al crear indices filtrados con \texttt{sqlcmd} & \texttt{QUOTED_IDENTIFIER} desactivado en la sesion por defecto & Se añadio \texttt{SET QUOTED_IDENTIFIER ON;} y se valido la ejecucion con \texttt{sqlcmd -E -i script.sql} \\
+Miniaturas sin fallback en detalle de categoria & Falta de clase \texttt{js-product-img} en la etiqueta \texttt{img} & Se añadio la clase para activar el manejador de error de \texttt{site.js} \\
+Emoji en documentacion & Literal de taza en el README & Se sustituyo por texto plano, dejando los iconos para la interfaz \\
+La casilla de terminos no permitia registrarse & \texttt{[Range(typeof(bool), "true", "true")]} emitia \texttt{data-val-range-min="True"}; jQuery Validate interpretaba \texttt{"true"} como numero y siempre fallaba & Se creo \texttt{DebeAceptarAttribute} con validacion en servidor y cliente (\texttt{data-val-debeaceptar} + regla \texttt{debeaceptar}); se anadieron 3 pruebas de regresion \\
+Credenciales de administrador visibles en el login & Bloque \texttt{auth-demo} con el correo y la contrasena en \texttt{Views/Account/Login.cshtml} & Se elimino el bloque y su script de autollenado; las credenciales quedan solo en la BD y en el README, con prueba de no exposicion \\
+\bottomrule
+\end{longtable}
+
+\section{Atributos de calidad cumplidos}
+
+\begin{description}
+    \item[Funcionalidad.] Catalogo, busqueda/filtros, detalle con IVA, autenticacion por roles y CRUD operativos contra SQL Server.
+    \item[Fiabilidad.] Script idempotente, seed controlado y validaciones en capa de aplicacion y base de datos.
+    \item[Usabilidad.] Navegacion clara, iconos, estados vacios, mensajes flash, imagenes alternativas, responsive desde 320 px, registro con casilla de terminos funcional y login sin datos de prueba visibles.
+    \item[Eficiencia.] Consultas con \texttt{AsNoTracking()}, filtros combinados en una sola consulta SQL e indices en BD.
+    \item[Mantenibilidad.] Arquitectura MVC, ViewModels, Helpers centralizados, migraciones EF y codigo simple.
+    \item[Seguridad.] Identity, contrasenhas hasheadas, lockout, autorizacion por rol, antiforgery, over-posting mitigado, redirecciones locales y credenciales de administrador no expuestas en la interfaz.
+    \item[Portabilidad.] \texttt{script.sql} permite levantar la BD en otra maquina con solo cambiar el nombre del servidor.
+    \item[Verificabilidad.] Suite automatizada con evidencia de ejecucion y capturas versionadas.
+\end{description}
+
+\section{Conclusiones y trabajo futuro}
+
+La aplicacion queda operativa sobre SQL Server con autenticacion de Windows y un script reproducible. La interfaz conserva iconos en lugar de emojis, mantiene sus mejoras de UX, muestra un login sin cuentas demo y permite completar el registro al aceptar los terminos. Se incorporo ademas un carrito con checkout simulado que descuenta stock, registra pedidos y permite imprimir el recibo. La suite automatizada (25/25) y la cobertura (70,4 % lineas, 55,5 % ramas) confirman el correcto funcionamiento de los flujos principales, incluidas las correcciones anteriores. Como trabajo futuro se sugiere mover la cadena de conexion a variables de entorno o User Secrets para produccion, ampliar pruebas de interfaz con un navegador automatizado y revisar las alertas de longitud de claves de Identity en SQL Server si se cambia el tamano de los \texttt{Id}.
+
+\section{Referencias}
+
+\begin{thebibliography}{9}
+\bibitem{repo2026} Programacion IV. (2026). \emph{Café Aurora: aplicación MVC con SQL Server}. https://github.com/Fernando2025-creator/ProyectoPrograIV
+\bibitem{poor2021} Poor, R. (2021). \emph{Pro ASP.NET Core MVC}. Apress.
+\end{thebibliography}
+
+\end{document}
+
+

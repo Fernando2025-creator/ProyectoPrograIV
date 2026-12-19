@@ -88,4 +88,12 @@
 
 @section Scripts {
     <partial name="_ValidationScriptsPartial" />
+    <script>
+        // La validacion de jQuery Validate para booleanos no funciona con casillas.
+        // Regla especifica para el campo de terminos y condiciones.
+        $.validator.addMethod("debeaceptar", function (value, element) {
+            return $(element).prop("checked");
+        });
+        $.validator.unobtrusive.adapters.addBool("debeaceptar");
+    </script>
 }

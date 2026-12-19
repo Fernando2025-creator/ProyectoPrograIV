@@ -49,6 +49,7 @@
                             <th>Producto</th>
                             <th>Categoría</th>
                             <th>Precio</th>
+                            <th>Stock</th>
                             <th>Estado</th>
                             <th class="text-end" style="width:170px">Acciones</th>
                         </tr>
@@ -74,6 +75,11 @@
                                     </span>
                                 </td>
                                 <td class="fw-bold">@Moneda.Formatear(producto.Precio)</td>
+                                <td>
+                                    <span class="badge-soft @(producto.Stock == 0 ? "badge-soft-danger" : "")">
+                                        <i class="bi bi-box-seam"></i>@producto.Stock
+                                    </span>
+                                </td>
                                 <td>
                                     @if (producto.Disponible)
                                     {

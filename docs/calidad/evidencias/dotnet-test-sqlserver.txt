@@ -1,0 +1,12 @@
+  Determinando los proyectos que se van a restaurar...
+  Todos los proyectos est├ín actualizados para la restauraci├│n.
+  CafeteriaMVC -> C:\Users\Apsael\Documents\proyecto\bin\Release\net8.0\CafeteriaMVC.dll
+  CafeteriaMVC.Tests -> C:\Users\Apsael\Documents\proyecto\CafeteriaMVC.Tests\bin\Release\net8.0\CafeteriaMVC.Tests.dll
+Serie de pruebas para C:\Users\Apsael\Documents\proyecto\CafeteriaMVC.Tests\bin\Release\net8.0\CafeteriaMVC.Tests.dll (.NETCoreApp,Version=v8.0)
+1 archivos de prueba en total coincidieron con el patr├│n especificado.
+Archivo de resultados: C:\Users\Apsael\AppData\Local\Temp\opencode\qa-results\resultados.trx
+
+Correctas! - Con error:     0, Superado:    25, Omitido:     0, Total:    25, Duraci├│n: 4 s - CafeteriaMVC.Tests.dll (net8.0)
+
+Datos adjuntos:
+  C:\Users\Apsael\AppData\Local\Temp\opencode\qa-results\14a2b88d-13e6-49b5-9e8b-43be60aa115b\coverage.cobertura.xml

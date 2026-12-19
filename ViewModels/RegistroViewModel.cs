@@ -1,4 +1,5 @@
 using System.ComponentModel.DataAnnotations;
+using CafeteriaMVC.Helpers;
 
 namespace CafeteriaMVC.ViewModels
 {
@@ -26,7 +27,7 @@ namespace CafeteriaMVC.ViewModels
         [Compare(nameof(Password), ErrorMessage = "Las contraseñas no coinciden.")]
         public string ConfirmarPassword { get; set; } = string.Empty;
 
-        [Range(typeof(bool), "true", "true", ErrorMessage = "Debes aceptar los términos y condiciones.")]
+        [DebeAceptar]
         [Display(Name = "Acepto los términos y condiciones")]
         public bool AceptaTerminos { get; set; }
     }

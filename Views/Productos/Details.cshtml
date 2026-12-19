@@ -53,6 +53,9 @@
                         <span class="badge-soft badge-soft-danger"><i class="bi bi-x-circle"></i>Agotado</span>
                     }
                     <span class="badge-soft"><i class="bi bi-hash"></i>Código @Model.Id</span>
+                    <span class="badge-soft @(Model.Stock == 0 ? "badge-soft-danger" : "")">
+                        <i class="bi bi-box-seam"></i>@Model.Stock unidades
+                    </span>
                 </div>
 
                 <div class="detail-actions">

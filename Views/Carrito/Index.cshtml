@@ -1,0 +1,122 @@
+@model CarritoViewModel
+@{
+    ViewData["Title"] = "Tu carrito";
+}
+
+<div class="container py-4 py-lg-5 carrito-page">
+    <div class="page-head">
+        <div>
+            <span class="page-eyebrow">Tu selección</span>
+            <h1>Carrito de compras</h1>
+            <p>Revisa las bebidas elegidas y confirma un pedido de demostración. El stock se descuenta al confirmar.</p>
+        </div>
+        <div class="page-head-actions">
+            <a asp-controller="Home" asp-action="Index" class="btn btn-outline-cafe">
+                <i class="bi bi-arrow-left me-1"></i>Seguir explorando
+            </a>
+        </div>
+    </div>
+
+    @if (Model.Items.Count == 0)
+    {
+        <div class="empty-state">
+            <div class="empty-state-icon"><i class="bi bi-bag"></i></div>
+            <h3>Tu carrito está vacío</h3>
+            <p>Agrega una bebida desde el catálogo y aparecerá aquí para revisarla antes de confirmar.</p>
+            <a asp-controller="Home" asp-action="Index" class="btn btn-cafe">
+                <i class="bi bi-cup-hot me-1"></i>Ver la carta
+            </a>
+        </div>
+    }
+    else
+    {
+        <div class="row g-4">
+            <div class="col-lg-8">
+                <div class="panel">
+                    <div class="panel-header">
+                        <h2>Productos seleccionados</h2>
+                        <span class="badge-soft"><i class="bi bi-box-seam"></i>@Model.CantidadTotal unidades</span>
+                    </div>
+                    <div class="panel-body p-0">
+                        @foreach (var item in Model.Items)
+                        {
+                            <div class="carrito-item">
+                                <img src="@item.ImagenUrl" alt="@item.Nombre" class="carrito-item-img js-product-img" />
+                                <div class="carrito-item-info">
+                                    <h3>@item.Nombre</h3>
+                                    <span class="carrito-item-price">@Moneda.Formatear(item.Precio) c/u</span>
+                                    <span class="carrito-item-stock">
+                                        <i class="bi bi-box-seam"></i>@item.StockDisponible disponibles
+                                    </span>
+                                </div>
+
+                                <form asp-action="Actualizar" method="post" class="carrito-qty-form">
+                                    <input type="hidden" name="id" value="@item.ProductoId" />
+                                    <label class="visually-hidden" for="cantidad-@item.ProductoId">Cantidad de @item.Nombre</label>
+                                    <input id="cantidad-@item.ProductoId" type="number" name="cantidad"
+                                           value="@item.Cantidad" min="0" max="@item.StockDisponible"
+                                           class="form-control carrito-qty" />
+                                    <button type="submit" class="btn btn-icon-cafe" title="Actualizar cantidad"
+                                            aria-label="Actualizar cantidad de @item.Nombre">
+                                        <i class="bi bi-arrow-repeat"></i>
+                                    </button>
+                                </form>
+
+                                <strong class="carrito-item-subtotal">@Moneda.Formatear(item.Subtotal)</strong>
+
+                                <form asp-action="Eliminar" method="post">
+                                    <input type="hidden" name="id" value="@item.ProductoId" />
+                                    <button type="submit" class="btn-action danger" title="Eliminar"
+                                            aria-label="Eliminar @item.Nombre del carrito">
+                                        <i class="bi bi-trash"></i>
+                                    </button>
+                                </form>
+                            </div>
+                        }
+                    </div>
+                    <div class="panel-footer d-flex flex-wrap justify-content-between gap-2">
+                        <a asp-controller="Home" asp-action="Index" class="btn btn-outline-cafe">
+                            <i class="bi bi-plus-lg me-1"></i>Agregar más bebidas
+                        </a>
+                        <form asp-action="Vaciar" method="post">
+                            <button type="submit" class="btn btn-outline-cafe">
+                                <i class="bi bi-trash3 me-1"></i>Vaciar carrito
+                            </button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-lg-4">
+                <div class="panel carrito-resumen">
+                    <div class="panel-header">
+                        <h2>Resumen</h2>
+                        <span class="badge-soft"><i class="bi bi-receipt"></i>@Model.CantidadTotal unidades</span>
+                    </div>
+                    <div class="panel-body">
+                        <dl class="summary-list">
+                            <div class="summary-row">
+                                <dt>Subtotal (sin IVA)</dt>
+                                <dd>@Moneda.FormatearConCentavos(Model.Subtotal)</dd>
+                            </div>
+                            <div class="summary-row">
+                                <dt>IVA (3%)</dt>
+                                <dd>@Moneda.FormatearConCentavos(Model.Iva)</dd>
+                            </div>
+                            <div class="summary-row">
+                                <dt>Total</dt>
+                                <dd class="carrito-total">@Moneda.FormatearConCentavos(Model.Total)</dd>
+                            </div>
+                        </dl>
+                        <a asp-action="Checkout" class="btn btn-cafe w-100 mt-3">
+                            <i class="bi bi-credit-card me-1"></i>Continuar al checkout
+                        </a>
+                        <p class="form-text mt-3 text-center mb-0">
+                            <i class="bi bi-info-circle"></i> Checkout de demostración: no se realiza ningún cobro.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    }
+</div>

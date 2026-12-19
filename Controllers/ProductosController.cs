@@ -64,7 +64,7 @@ namespace CafeteriaMVC.Controllers
         [HttpPost]
         [ValidateAntiForgeryToken]
         public async Task<IActionResult> Create(
-            [Bind("Nombre,Descripcion,Precio,ImagenUrl,Disponible,CategoriaId")] Producto producto)
+            [Bind("Nombre,Descripcion,Precio,ImagenUrl,Disponible,Stock,CategoriaId")] Producto producto)
         {
             await ValidarCategoriaAsync(producto);
 
@@ -104,7 +104,7 @@ namespace CafeteriaMVC.Controllers
         [ValidateAntiForgeryToken]
         public async Task<IActionResult> Edit(
             int id,
-            [Bind("Id,Nombre,Descripcion,Precio,ImagenUrl,Disponible,CategoriaId")] Producto producto)
+            [Bind("Id,Nombre,Descripcion,Precio,ImagenUrl,Disponible,Stock,CategoriaId")] Producto producto)
         {
             if (id != producto.Id)
             {
@@ -132,6 +132,7 @@ namespace CafeteriaMVC.Controllers
             productoDb.Precio = producto.Precio;
             productoDb.ImagenUrl = producto.ImagenUrl;
             productoDb.Disponible = producto.Disponible;
+            productoDb.Stock = producto.Stock;
             productoDb.CategoriaId = producto.CategoriaId;
 
             await _context.SaveChangesAsync();

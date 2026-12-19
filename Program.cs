@@ -1,6 +1,7 @@
 using System.Globalization;
 using CafeteriaMVC.Data;
 using CafeteriaMVC.Models;
+using CafeteriaMVC.Services;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Localization;
 using Microsoft.EntityFrameworkCore;
@@ -49,6 +50,18 @@ builder.Services.Configure<RequestLocalizationOptions>(options =>
 
 builder.Services.AddControllersWithViews();
 
+// El carrito vive en sesión; no se persiste en la base de datos.
+builder.Services.AddHttpContextAccessor();
+builder.Services.AddDistributedMemoryCache();
+builder.Services.AddSession(options =>
+{
+    options.IdleTimeout = TimeSpan.FromMinutes(30);
+    options.Cookie.HttpOnly = true;
+    options.Cookie.IsEssential = true;
+    options.Cookie.Name = "CafeteriaAurora.Carrito";
+});
+builder.Services.AddScoped<CarritoService>();
+
 var app = builder.Build();
 
 if (!app.Environment.IsDevelopment())
@@ -63,6 +76,8 @@ app.UseStaticFiles();
 app.UseRequestLocalization();
 
 app.UseRouting();
+
+app.UseSession();
 
 app.UseAuthentication();
 app.UseAuthorization();

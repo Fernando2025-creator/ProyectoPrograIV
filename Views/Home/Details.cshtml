@@ -50,10 +50,35 @@
                     {
                         <span class="badge-soft badge-soft-danger"><i class="bi bi-x-circle"></i>Agotado por ahora</span>
                     }
+                    @if (Model.Stock > 0)
+                    {
+                        <span class="badge-soft"><i class="bi bi-box-seam"></i>@Model.Stock unidades</span>
+                    }
+                    else
+                    {
+                        <span class="badge-soft badge-soft-danger"><i class="bi bi-x-circle"></i>Sin stock</span>
+                    }
                     <span class="badge-soft"><i class="bi bi-cup-hot"></i>Preparado al momento</span>
                 </div>
 
                 <div class="detail-actions">
+                    @if (Model.Disponible && Model.Stock > 0)
+                    {
+                        <form asp-controller="Carrito" asp-action="Agregar" method="post"
+                              class="detalle-carrito-form js-carrito-form" data-carrito="agregar">
+                            <input type="hidden" name="id" value="@Model.Id" />
+                            <label class="visually-hidden" for="cantidad-detalle">Cantidad</label>
+                            <input id="cantidad-detalle" type="number" name="cantidad" value="1"
+                                   min="1" max="@Model.Stock" class="form-control detalle-cantidad" />
+                            <button type="submit" class="btn btn-cafe">
+                                <i class="bi bi-bag-plus me-1"></i>Agregar al carrito
+                            </button>
+                        </form>
+                    }
+                    else
+                    {
+                        <span class="badge-soft badge-soft-danger"><i class="bi bi-x-circle"></i>Sin stock para pedir</span>
+                    }
                     <a asp-controller="Home" asp-action="Index" class="btn btn-cafe">
                         <i class="bi bi-arrow-left me-1"></i>Volver al catálogo
                     </a>

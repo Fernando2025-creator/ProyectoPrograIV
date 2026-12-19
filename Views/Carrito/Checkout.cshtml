@@ -1,0 +1,119 @@
+@model CheckoutViewModel
+@{
+    ViewData["Title"] = "Checkout";
+}
+
+<div class="container py-4 py-lg-5 carrito-page">
+    <div class="page-head">
+        <div>
+            <span class="page-eyebrow">Último paso</span>
+            <h1>Finalizar pedido</h1>
+            <p>Completa tus datos para registrar el pedido simulado. El inventario se actualiza al confirmar.</p>
+        </div>
+        <div class="page-head-actions">
+            <a asp-action="Index" class="btn btn-outline-cafe">
+                <i class="bi bi-arrow-left me-1"></i>Volver al carrito
+            </a>
+        </div>
+    </div>
+
+    <form asp-action="Checkout" method="post" novalidate>
+        <div class="row g-4">
+            <div class="col-lg-7">
+                <div class="panel">
+                    <div class="panel-header">
+                        <h2>Datos del cliente</h2>
+                        <span class="badge-soft"><i class="bi bi-person-check"></i>Demo</span>
+                    </div>
+                    <div class="panel-body">
+                        <div asp-validation-summary="ModelOnly" class="validation-summary-errors"></div>
+
+                        <div class="row g-3">
+                            <div class="col-md-6">
+                                <label asp-for="Nombre" class="form-label"></label>
+                                <input asp-for="Nombre" class="form-control" placeholder="Tu nombre completo" />
+                                <span asp-validation-for="Nombre" class="field-validation-error"></span>
+                            </div>
+                            <div class="col-md-6">
+                                <label asp-for="Email" class="form-label"></label>
+                                <input asp-for="Email" class="form-control" placeholder="nombre@correo.com" />
+                                <span asp-validation-for="Email" class="field-validation-error"></span>
+                            </div>
+                            <div class="col-md-6">
+                                <label asp-for="Telefono" class="form-label"></label>
+                                <input asp-for="Telefono" class="form-control" placeholder="Opcional" />
+                                <span asp-validation-for="Telefono" class="field-validation-error"></span>
+                            </div>
+                            <div class="col-md-6">
+                                <label asp-for="MetodoPago" class="form-label"></label>
+                                <select asp-for="MetodoPago" class="form-select">
+                                    <option value="Retiro en tienda">Retiro en tienda</option>
+                                    <option value="Entrega a domicilio">Entrega a domicilio</option>
+                                    <option value="Pago contraentrega">Pago contraentrega</option>
+                                </select>
+                                <span asp-validation-for="MetodoPago" class="field-validation-error"></span>
+                            </div>
+                            <div class="col-12">
+                                <label asp-for="Notas" class="form-label"></label>
+                                <textarea asp-for="Notas" class="form-control" rows="3"
+                                          placeholder="Ej. Sin azúcar, terminar con canela..."></textarea>
+                                <span asp-validation-for="Notas" class="field-validation-error"></span>
+                            </div>
+                        </div>
+
+                        <div class="alert alert-warning mt-4 mb-0 d-flex align-items-start gap-2">
+                            <i class="bi bi-exclamation-diamond mt-1"></i>
+                            <div>
+                                <strong>Simulación académica.</strong> No se solicitan datos bancarios ni se cobra dinero.
+                                Solo se guarda el pedido y se descuenta el stock real de cada bebida.
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-lg-5">
+                <div class="panel carrito-resumen">
+                    <div class="panel-header">
+                        <h2>Tu pedido</h2>
+                        <span class="badge-soft"><i class="bi bi-cup-hot"></i>@Model.Carrito.CantidadTotal unidades</span>
+                    </div>
+                    <div class="panel-body">
+                        <div class="checkout-items">
+                            @foreach (var item in Model.Carrito.Items)
+                            {
+                                <div class="checkout-item">
+                                    <span>@item.Cantidad × @item.Nombre</span>
+                                    <strong>@Moneda.Formatear(item.Subtotal)</strong>
+                                </div>
+                            }
+                        </div>
+
+                        <dl class="summary-list mt-3">
+                            <div class="summary-row">
+                                <dt>Subtotal (sin IVA)</dt>
+                                <dd>@Moneda.FormatearConCentavos(Model.Carrito.Subtotal)</dd>
+                            </div>
+                            <div class="summary-row">
+                                <dt>IVA (3%)</dt>
+                                <dd>@Moneda.FormatearConCentavos(Model.Carrito.Iva)</dd>
+                            </div>
+                            <div class="summary-row">
+                                <dt>Total a pagar (simulado)</dt>
+                                <dd class="carrito-total">@Moneda.FormatearConCentavos(Model.Carrito.Total)</dd>
+                            </div>
+                        </dl>
+
+                        <button type="submit" class="btn btn-cafe w-100 mt-3 checkout-submit">
+                            <i class="bi bi-check2-circle me-1"></i>Confirmar pedido simulado
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </form>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

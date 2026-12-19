@@ -49,16 +49,25 @@
                                 </div>
 
                                 <div class="row g-3">
-                                    <div class="col-md-6">
+                                    <div class="col-md-4">
                                         <label asp-for="Precio" class="form-label"></label>
                                         <div class="input-group">
                                             <span class="input-group-text">Bs</span>
                                             <input asp-for="Precio" class="form-control" type="number" step="1" min="1" />
                                         </div>
                                         <span asp-validation-for="Precio" class="field-validation-error"></span>
-                                        <div class="form-text">Precio final en bolivianos, con el IVA (3%) incluido.</div>
+                                        <div class="form-text">Precio final con IVA (3%) incluido.</div>
                                     </div>
-                                    <div class="col-md-6 d-flex align-items-end">
+                                    <div class="col-md-4">
+                                        <label asp-for="Stock" class="form-label"></label>
+                                        <div class="input-group">
+                                            <span class="input-group-text"><i class="bi bi-box-seam"></i></span>
+                                            <input asp-for="Stock" class="form-control" type="number" step="1" min="0" />
+                                        </div>
+                                        <span asp-validation-for="Stock" class="field-validation-error"></span>
+                                        <div class="form-text">Unidades disponibles para pedir.</div>
+                                    </div>
+                                    <div class="col-md-4 d-flex align-items-end">
                                         <div class="form-check form-switch mb-2">
                                             <input asp-for="Disponible" class="form-check-input" role="switch" />
                                             <label asp-for="Disponible" class="form-check-label"></label>

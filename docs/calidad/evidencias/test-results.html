@@ -1,0 +1,44 @@
+<!doctype html><html lang="es"><head><meta charset="utf-8">
+<style>
+body{font-family:Consolas,monospace;background:#1e1e1e;color:#d4d4d4;padding:28px;}
+h1{font-family:Segoe UI,sans-serif;color:#fff;font-size:21px;margin:0 0 8px;}
+p{font-family:Segoe UI,sans-serif;color:#9cdcfe;margin:0 0 16px;font-size:13px;}
+pre{background:#111;padding:18px;border-radius:8px;border:1px solid #333;font-size:12.5px;line-height:1.45;white-space:pre-wrap;}
+.ok{color:#4ec9b0;font-weight:bold;} .pass{color:#b5cea8;}
+</style></head><body>
+<h1>Cafeteria Aurora - Evidencia de pruebas automatizadas</h1>
+<p>Comando: dotnet test CafeteriaMVC.sln -c Release --collect:"XPlat Code Coverage" | Fecha: 2026-12-18 | SQL Server: DESKTOP-ADFU8J4</p>
+<pre>Serie de pruebas para CafeteriaMVC.Tests.dll (.NETCoreApp,Version=v8.0)
+1 archivos de prueba en total coincidieron con el patrón especificado.
+
+Integración (20):
+  [PASS] Catalogo_MuestraLosProductosSembrados
+  [PASS] BusquedaPorNombre_DevuelveSoloMatcha
+  [PASS] FiltroPorCategoria_DevuelveCuatroBebidasFrias
+  [PASS] DetalleProducto_MuestraPrecioConIva
+  [PASS] DetalleProductoInexistente_Devuelve404
+  [PASS] Productos_SinSesion_RedirigeAlLogin
+  [PASS] LoginAdmin_PermiteAccederAlPanel
+  [PASS] ClienteAutenticado_NoPuedeAccederAlPanelAdmin
+  [PASS] CrearProducto_ConDatosValidos_LoGuarda
+  [PASS] CrearProducto_Vacio_MuestraValidacionesEnEspanol
+  [PASS] CategoriaDuplicada_SeRechaza
+  [PASS] EliminarCategoriaConProductos_SeBloquea
+  [PASS] Registro_CasillaTerminos_NoUsaValidacionRangeIncompatible
+  [PASS] Registro_SinAceptarTerminos_MuestraError
+  [PASS] Registro_ConTerminosAceptados_CreaCliente
+  [PASS] Login_NoMuestraCredencialesDemo
+  [PASS] Carrito_AgregarProducto_DevuelveJsonYResumen
+  [PASS] Checkout_Confirmado_DescuenteStockYVacieElCarrito
+  [PASS] Carrito_ProductoSinStock_DevuelveError
+  [PASS] Checkout_SinCarrito_RedirigeAlCarrito
+
+Unitarias (5 casos):
+  [PASS] Moneda_CalculaSubtotalEIvaDelTresPorCiento (3 datos de la teoría)
+  [PASS] Moneda_FormateaElPrecioEnBolivianos
+  [PASS] ProductoVacio_GeneraErroresDeValidacionEnEspanol
+
+<span class="ok">Correctas! - Con error: 0, Superado: 25, Omitido: 0, Total: 25, Duración: 4 s</span>
+<span class="pass">Compilación: 0 advertencias, 0 errores</span>
+<span class="pass">Cobertura (coverlet): 70,4 % líneas (1816/2578) | 55,5 % ramas (430/775)</span>
+</pre></body></html>
